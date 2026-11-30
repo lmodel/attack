@@ -26,7 +26,7 @@ status: draft
 
 # Pinned ATT&CK v20.0 bundles
 
-The manifest pins mitre-attack/attack-stix-data at tag `v20.0`, commit `20664a88`, and three bundles: `enterprise-attack/enterprise-attack-20.0.json` (55,271,014 bytes), `mobile-attack/mobile-attack-20.0.json` (6,095,145 bytes) and `ics-attack/ics-attack-20.0.json` (5,266,683 bytes). Each entry gives the address at the tag, the size, the SHA-256 and the git object hash. It also pins the git object hash of MITRE's `LICENSE.txt`, copied beside it.[^manifest.json]
+The manifest pins mitre-attack/attack-stix-data at tag `v20.0`, commit `5bbae6aa`, and three bundles: `enterprise-attack/enterprise-attack-20.0.json` (55,271,014 bytes), `mobile-attack/mobile-attack-20.0.json` (6,095,145 bytes) and `ics-attack/ics-attack-20.0.json` (5,266,683 bytes). Each entry gives the address at the tag, the size, the SHA-256 and the git object hash. It also pins the git object hash of MITRE's `LICENSE.txt`, copied beside it.[^manifest.json]
 
 `scripts/fetch_attack_data.py` downloads each bundle the destination lacks, checks the size and both hashes before it moves the file into place, and deletes a download that does not match. It accepts only https addresses on raw.githubusercontent.com.[^fetch_attack_data.py] `just fetch-attack-data` runs it, and `just test-attack-data` runs it and then validates every object of the bundles.[^project.justfile]
 
