@@ -206,7 +206,7 @@
 	linkml:usage_slot_name "x_mitre_version" .
 <https://w3id.org/lmodel/attack/AttackAsset> a linkml:ClassDefinition ;
 	skos:inScheme "https://w3id.org/lmodel/attack"^^xsd:anyURI ;
-	linkml:annotations _:c14n432 , _:c14n80 ;
+	linkml:annotations _:c14n433 , _:c14n80 ;
 	linkml:class_uri "https://w3id.org/lmodel/attack/AttackAsset"^^xsd:anyURI ;
 	linkml:definition_uri "https://w3id.org/lmodel/attack/AttackAsset"^^xsd:anyURI ;
 	linkml:description "An asset: a device or system in an industrial control system that techniques target. Its ATT&CK ID is A and four digits." ;
@@ -794,7 +794,7 @@
 	linkml:usage_slot_name "x_mitre_version" .
 <https://w3id.org/lmodel/attack/AttackDataComponent> a linkml:ClassDefinition ;
 	skos:inScheme "https://w3id.org/lmodel/attack"^^xsd:anyURI ;
-	linkml:annotations _:c14n312 , _:c14n425 ;
+	linkml:annotations _:c14n312 , _:c14n426 ;
 	linkml:class_uri "https://w3id.org/lmodel/attack/AttackDataComponent"^^xsd:anyURI ;
 	linkml:definition_uri "https://w3id.org/lmodel/attack/AttackDataComponent"^^xsd:anyURI ;
 	linkml:description "A data component: a specific kind of data, such as process creation, with the logs that hold it. Its ATT&CK ID is DC and four digits." ;
@@ -1189,7 +1189,7 @@
 	linkml:definition_uri "https://w3id.org/lmodel/attack/AttackDetectionStrategy"^^xsd:anyURI ;
 	linkml:description "A detection strategy: an approach to detecting a technique, carried out by analytics, one for each platform. Its ATT&CK ID is DET and four digits." ;
 	linkml:is_a <https://w3id.org/lmodel/attack/StixDomainObject> ;
-	linkml:slot_usage _:c14n503 ;
+	linkml:slot_usage _:c14n504 ;
 	linkml:slots <https://w3id.org/lmodel/attack/AttackDetectionStrategy_created_by_ref> , <https://w3id.org/lmodel/attack/AttackDetectionStrategy_external_references> , <https://w3id.org/lmodel/attack/AttackDetectionStrategy_id> , <https://w3id.org/lmodel/attack/AttackDetectionStrategy_name> , <https://w3id.org/lmodel/attack/AttackDetectionStrategy_object_marking_refs> , <https://w3id.org/lmodel/attack/AttackDetectionStrategy_type> , <https://w3id.org/lmodel/attack/AttackDetectionStrategy_x_mitre_analytic_refs> , <https://w3id.org/lmodel/attack/AttackDetectionStrategy_x_mitre_attack_spec_version> , <https://w3id.org/lmodel/attack/AttackDetectionStrategy_x_mitre_domains> , <https://w3id.org/lmodel/attack/AttackDetectionStrategy_x_mitre_modified_by_ref> , <https://w3id.org/lmodel/attack/AttackDetectionStrategy_x_mitre_version> , <https://w3id.org/lmodel/attack/StixCommonObject_created> , <https://w3id.org/lmodel/attack/StixCommonObject_modified> , <https://w3id.org/lmodel/attack/StixCommonObject_spec_version> , <https://w3id.org/lmodel/attack/confidence> , <https://w3id.org/lmodel/attack/extensions> , <https://w3id.org/lmodel/attack/granular_markings> , <https://w3id.org/lmodel/attack/labels> , <https://w3id.org/lmodel/attack/lang> , <https://w3id.org/lmodel/attack/revoked> , <https://w3id.org/lmodel/attack/x_mitre_contributors> , <https://w3id.org/lmodel/attack/x_mitre_deprecated> , <https://w3id.org/lmodel/attack/x_mitre_old_attack_id> .
 <https://w3id.org/lmodel/attack/AttackDetectionStrategy_created_by_ref> a linkml:SlotDefinition ;
 	skos:closeMatch "https://ontology.unifiedcyberontology.org/uco/core/createdBy"^^xsd:anyURI ;
@@ -1672,7 +1672,7 @@
 	linkml:definition_uri "https://w3id.org/lmodel/attack/AttackMalware"^^xsd:anyURI ;
 	linkml:description "Malware: commercial, custom or open-source software an adversary uses for malicious ends. ATT&CK counts it as software, with an ATT&CK ID of S and four digits, and gives its other names in x_mitre_aliases." ;
 	linkml:is_a <https://w3id.org/lmodel/attack/StixMalware> ;
-	linkml:slot_usage _:c14n421 ;
+	linkml:slot_usage _:c14n422 ;
 	linkml:slots <https://w3id.org/lmodel/attack/AttackMalware_created_by_ref> , <https://w3id.org/lmodel/attack/AttackMalware_description> , <https://w3id.org/lmodel/attack/AttackMalware_external_references> , <https://w3id.org/lmodel/attack/AttackMalware_x_mitre_attack_spec_version> , <https://w3id.org/lmodel/attack/AttackMalware_x_mitre_domains> , <https://w3id.org/lmodel/attack/AttackMalware_x_mitre_modified_by_ref> , <https://w3id.org/lmodel/attack/AttackMalware_x_mitre_old_attack_id> , <https://w3id.org/lmodel/attack/AttackMalware_x_mitre_version> , <https://w3id.org/lmodel/attack/StixCommonObject_created> , <https://w3id.org/lmodel/attack/StixCommonObject_modified> , <https://w3id.org/lmodel/attack/StixCommonObject_spec_version> , <https://w3id.org/lmodel/attack/StixMalware_id> , <https://w3id.org/lmodel/attack/StixMalware_is_family> , <https://w3id.org/lmodel/attack/StixMalware_type> , <https://w3id.org/lmodel/attack/aliases> , <https://w3id.org/lmodel/attack/architecture_execution_envs> , <https://w3id.org/lmodel/attack/capabilities> , <https://w3id.org/lmodel/attack/confidence> , <https://w3id.org/lmodel/attack/extensions> , <https://w3id.org/lmodel/attack/first_seen> , <https://w3id.org/lmodel/attack/granular_markings> , <https://w3id.org/lmodel/attack/implementation_languages> , <https://w3id.org/lmodel/attack/kill_chain_phases> , <https://w3id.org/lmodel/attack/labels> , <https://w3id.org/lmodel/attack/lang> , <https://w3id.org/lmodel/attack/last_seen> , <https://w3id.org/lmodel/attack/malware_types> , <https://w3id.org/lmodel/attack/name> , <https://w3id.org/lmodel/attack/object_marking_refs> , <https://w3id.org/lmodel/attack/operating_system_refs> , <https://w3id.org/lmodel/attack/revoked> , <https://w3id.org/lmodel/attack/sample_refs> , <https://w3id.org/lmodel/attack/x_mitre_aliases> , <https://w3id.org/lmodel/attack/x_mitre_contributors> , <https://w3id.org/lmodel/attack/x_mitre_deprecated> , <https://w3id.org/lmodel/attack/x_mitre_platforms> .
 <https://w3id.org/lmodel/attack/AttackMalware_created_by_ref> a linkml:SlotDefinition ;
 	skos:closeMatch "https://ontology.unifiedcyberontology.org/uco/core/createdBy"^^xsd:anyURI ;
@@ -1815,7 +1815,7 @@
 	linkml:definition_uri "https://w3id.org/lmodel/attack/AttackMarkingDefinition"^^xsd:anyURI ;
 	linkml:description "A marking definition for ATT&CK objects, such as MITRE's copyright statement, which every object of MITRE's data names." ;
 	linkml:is_a <https://w3id.org/lmodel/attack/StixMarkingDefinition> ;
-	linkml:slot_usage _:c14n465 ;
+	linkml:slot_usage _:c14n466 ;
 	linkml:slots <https://w3id.org/lmodel/attack/AttackMarkingDefinition_created_by_ref> , <https://w3id.org/lmodel/attack/AttackMarkingDefinition_definition_type> , <https://w3id.org/lmodel/attack/StixMarkingDefinition_created> , <https://w3id.org/lmodel/attack/StixMarkingDefinition_id> , <https://w3id.org/lmodel/attack/StixMarkingDefinition_spec_version> , <https://w3id.org/lmodel/attack/StixMarkingDefinition_type> , <https://w3id.org/lmodel/attack/definition> , <https://w3id.org/lmodel/attack/extensions> , <https://w3id.org/lmodel/attack/external_references> , <https://w3id.org/lmodel/attack/granular_markings> , <https://w3id.org/lmodel/attack/name> , <https://w3id.org/lmodel/attack/object_marking_refs> .
 <https://w3id.org/lmodel/attack/AttackMarkingDefinition_created_by_ref> a linkml:SlotDefinition ;
 	skos:closeMatch "https://ontology.unifiedcyberontology.org/uco/core/createdBy"^^xsd:anyURI ;
@@ -1839,7 +1839,7 @@
 	skos:inScheme "https://w3id.org/lmodel/stix/stix_core"^^xsd:anyURI ;
 	skos:mappingRelation "https://w3id.org/lmodel/stix/definition_type"^^xsd:anyURI ;
 	skos:prefLabel "definition_type" ;
-	linkml:any_of _:c14n280 , _:c14n401 ;
+	linkml:any_of _:c14n280 , _:c14n402 ;
 	linkml:definition_uri "https://w3id.org/lmodel/stix/definition_type"^^xsd:anyURI ;
 	linkml:description "The type of the marking definition, such as statement or tlp." ;
 	linkml:domain <https://w3id.org/lmodel/attack/AttackMarkingDefinition> ;
@@ -1853,7 +1853,7 @@
 	linkml:usage_slot_name "definition_type" .
 <https://w3id.org/lmodel/attack/AttackMatrix> a linkml:ClassDefinition ;
 	skos:inScheme "https://w3id.org/lmodel/attack"^^xsd:anyURI ;
-	linkml:annotations _:c14n361 , _:c14n410 ;
+	linkml:annotations _:c14n361 , _:c14n411 ;
 	linkml:class_uri "https://w3id.org/lmodel/attack/AttackMatrix"^^xsd:anyURI ;
 	linkml:definition_uri "https://w3id.org/lmodel/attack/AttackMatrix"^^xsd:anyURI ;
 	linkml:description "A matrix: the tactics of a domain, in order, under which its techniques are laid out. Its first external reference names the domain." ;
@@ -2232,7 +2232,7 @@
 	linkml:class_uri "https://w3id.org/lmodel/attack/AttackMutableElement"^^xsd:anyURI ;
 	linkml:definition_uri "https://w3id.org/lmodel/attack/AttackMutableElement"^^xsd:anyURI ;
 	linkml:description "A part of an analytic a defender may tune, and why it can vary." ;
-	linkml:slot_usage _:c14n462 ;
+	linkml:slot_usage _:c14n463 ;
 	linkml:slots <https://w3id.org/lmodel/attack/AttackMutableElement_description> , <https://w3id.org/lmodel/attack/AttackMutableElement_field> .
 <https://w3id.org/lmodel/attack/AttackMutableElement_description> a linkml:SlotDefinition ;
 	skos:closeMatch "https://ontology.unifiedcyberontology.org/uco/core/description"^^xsd:anyURI ;
@@ -2366,7 +2366,7 @@
 	linkml:usage_slot_name "related_asset_sectors" .
 <https://w3id.org/lmodel/attack/AttackRelationship> a linkml:ClassDefinition ;
 	skos:inScheme "https://w3id.org/lmodel/attack"^^xsd:anyURI ;
-	sh:rule _:c14n105 , _:c14n314 , _:c14n353 , _:c14n357 , _:c14n365 , _:c14n414 , _:c14n581 , _:c14n71 ;
+	sh:rule _:c14n105 , _:c14n314 , _:c14n353 , _:c14n357 , _:c14n366 , _:c14n415 , _:c14n581 , _:c14n71 ;
 	linkml:annotations _:c14n350 ;
 	linkml:class_uri "https://w3id.org/lmodel/attack/AttackRelationship"^^xsd:anyURI ;
 	linkml:definition_uri "https://w3id.org/lmodel/attack/AttackRelationship"^^xsd:anyURI ;
@@ -2432,7 +2432,7 @@
 	linkml:permissible_values <https://w3id.org/lmodel/attack/Administrator> , <https://w3id.org/lmodel/attack/Remote%20Desktop%20Users> , <https://w3id.org/lmodel/attack/SYSTEM> , <https://w3id.org/lmodel/attack/User> , <https://w3id.org/lmodel/attack/root> .
 <https://w3id.org/lmodel/attack/AttackTactic> a linkml:ClassDefinition ;
 	skos:inScheme "https://w3id.org/lmodel/attack"^^xsd:anyURI ;
-	linkml:annotations _:c14n288 , _:c14n388 ;
+	linkml:annotations _:c14n288 , _:c14n389 ;
 	linkml:class_uri "https://w3id.org/lmodel/attack/AttackTactic"^^xsd:anyURI ;
 	linkml:definition_uri "https://w3id.org/lmodel/attack/AttackTactic"^^xsd:anyURI ;
 	linkml:description "A tactic: an adversary's goal, the reason for a technique. Its ATT&CK ID is TA and four digits." ;
@@ -2657,7 +2657,7 @@
 	linkml:definition_uri "https://w3id.org/lmodel/attack/AttackTechnique"^^xsd:anyURI ;
 	linkml:description "A technique: how an adversary achieves a tactic's goal. Its ATT&CK ID is T and four digits, and a sub-technique's adds a full stop and three digits." ;
 	linkml:is_a <https://w3id.org/lmodel/attack/StixAttackPattern> ;
-	linkml:slot_usage _:c14n470 ;
+	linkml:slot_usage _:c14n471 ;
 	linkml:slots <https://w3id.org/lmodel/attack/AttackTechnique_external_references> , <https://w3id.org/lmodel/attack/AttackTechnique_kill_chain_phases> , <https://w3id.org/lmodel/attack/AttackTechnique_x_mitre_attack_spec_version> , <https://w3id.org/lmodel/attack/AttackTechnique_x_mitre_domains> , <https://w3id.org/lmodel/attack/AttackTechnique_x_mitre_is_subtechnique> , <https://w3id.org/lmodel/attack/AttackTechnique_x_mitre_version> , <https://w3id.org/lmodel/attack/StixAttackPattern_id> , <https://w3id.org/lmodel/attack/StixAttackPattern_name> , <https://w3id.org/lmodel/attack/StixAttackPattern_type> , <https://w3id.org/lmodel/attack/StixCommonObject_created> , <https://w3id.org/lmodel/attack/StixCommonObject_modified> , <https://w3id.org/lmodel/attack/StixCommonObject_spec_version> , <https://w3id.org/lmodel/attack/aliases> , <https://w3id.org/lmodel/attack/confidence> , <https://w3id.org/lmodel/attack/created_by_ref> , <https://w3id.org/lmodel/attack/description> , <https://w3id.org/lmodel/attack/extensions> , <https://w3id.org/lmodel/attack/granular_markings> , <https://w3id.org/lmodel/attack/labels> , <https://w3id.org/lmodel/attack/lang> , <https://w3id.org/lmodel/attack/object_marking_refs> , <https://w3id.org/lmodel/attack/revoked> , <https://w3id.org/lmodel/attack/x_mitre_contributors> , <https://w3id.org/lmodel/attack/x_mitre_data_sources> , <https://w3id.org/lmodel/attack/x_mitre_defense_bypassed> , <https://w3id.org/lmodel/attack/x_mitre_deprecated> , <https://w3id.org/lmodel/attack/x_mitre_detection> , <https://w3id.org/lmodel/attack/x_mitre_effective_permissions> , <https://w3id.org/lmodel/attack/x_mitre_impact_type> , <https://w3id.org/lmodel/attack/x_mitre_modified_by_ref> , <https://w3id.org/lmodel/attack/x_mitre_network_requirements> , <https://w3id.org/lmodel/attack/x_mitre_old_attack_id> , <https://w3id.org/lmodel/attack/x_mitre_permissions_required> , <https://w3id.org/lmodel/attack/x_mitre_platforms> , <https://w3id.org/lmodel/attack/x_mitre_remote_support> , <https://w3id.org/lmodel/attack/x_mitre_system_requirements> , <https://w3id.org/lmodel/attack/x_mitre_tactic_type> .
 <https://w3id.org/lmodel/attack/AttackTechnique_external_references> a linkml:SlotDefinition ;
 	skos:closeMatch "https://ontology.unifiedcyberontology.org/uco/core/externalReference"^^xsd:anyURI ;
@@ -2763,12 +2763,12 @@
 	linkml:usage_slot_name "x_mitre_version" .
 <https://w3id.org/lmodel/attack/AttackTool> a linkml:ClassDefinition ;
 	skos:inScheme "https://w3id.org/lmodel/attack"^^xsd:anyURI ;
-	linkml:annotations _:c14n301 , _:c14n494 ;
+	linkml:annotations _:c14n301 , _:c14n495 ;
 	linkml:class_uri "https://w3id.org/lmodel/attack/AttackTool"^^xsd:anyURI ;
 	linkml:definition_uri "https://w3id.org/lmodel/attack/AttackTool"^^xsd:anyURI ;
 	linkml:description "A tool: software, often legitimate, that an adversary uses, such as a penetration-testing or administration tool. ATT&CK counts it as software, with an ATT&CK ID of S and four digits." ;
 	linkml:is_a <https://w3id.org/lmodel/attack/StixTool> ;
-	linkml:slot_usage _:c14n493 ;
+	linkml:slot_usage _:c14n494 ;
 	linkml:slots <https://w3id.org/lmodel/attack/AttackTool_created_by_ref> , <https://w3id.org/lmodel/attack/AttackTool_description> , <https://w3id.org/lmodel/attack/AttackTool_external_references> , <https://w3id.org/lmodel/attack/AttackTool_x_mitre_attack_spec_version> , <https://w3id.org/lmodel/attack/AttackTool_x_mitre_domains> , <https://w3id.org/lmodel/attack/AttackTool_x_mitre_modified_by_ref> , <https://w3id.org/lmodel/attack/AttackTool_x_mitre_old_attack_id> , <https://w3id.org/lmodel/attack/AttackTool_x_mitre_version> , <https://w3id.org/lmodel/attack/StixCommonObject_created> , <https://w3id.org/lmodel/attack/StixCommonObject_modified> , <https://w3id.org/lmodel/attack/StixCommonObject_spec_version> , <https://w3id.org/lmodel/attack/StixTool_id> , <https://w3id.org/lmodel/attack/StixTool_name> , <https://w3id.org/lmodel/attack/StixTool_type> , <https://w3id.org/lmodel/attack/aliases> , <https://w3id.org/lmodel/attack/confidence> , <https://w3id.org/lmodel/attack/extensions> , <https://w3id.org/lmodel/attack/granular_markings> , <https://w3id.org/lmodel/attack/kill_chain_phases> , <https://w3id.org/lmodel/attack/labels> , <https://w3id.org/lmodel/attack/lang> , <https://w3id.org/lmodel/attack/object_marking_refs> , <https://w3id.org/lmodel/attack/revoked> , <https://w3id.org/lmodel/attack/tool_types> , <https://w3id.org/lmodel/attack/tool_version> , <https://w3id.org/lmodel/attack/x_mitre_aliases> , <https://w3id.org/lmodel/attack/x_mitre_contributors> , <https://w3id.org/lmodel/attack/x_mitre_deprecated> , <https://w3id.org/lmodel/attack/x_mitre_platforms> .
 <https://w3id.org/lmodel/attack/AttackTool_created_by_ref> a linkml:SlotDefinition ;
 	skos:closeMatch "https://ontology.unifiedcyberontology.org/uco/core/createdBy"^^xsd:anyURI ;
@@ -2906,7 +2906,7 @@
 	linkml:usage_slot_name "x_mitre_version" .
 <https://w3id.org/lmodel/attack/Office%20365> skos:note "Not in the ADM's platform list. Three revoked Enterprise techniques of the v20.0 data still carry it." .
 <https://w3id.org/lmodel/attack/StixAccountType> skos:inScheme "https://w3id.org/lmodel/stix/stix_vocabularies"^^xsd:anyURI ;
-	linkml:annotations _:c14n293 , _:c14n430 ;
+	linkml:annotations _:c14n293 , _:c14n431 ;
 	linkml:definition_uri "https://w3id.org/lmodel/stix/StixAccountType"^^xsd:anyURI ;
 	linkml:description "Types of user account. An open vocabulary: a slot that names it also takes any other string." ;
 	linkml:permissible_values <https://w3id.org/lmodel/attack/facebook> , <https://w3id.org/lmodel/attack/ldap> , <https://w3id.org/lmodel/attack/nis> , <https://w3id.org/lmodel/attack/openid> , <https://w3id.org/lmodel/attack/radius> , <https://w3id.org/lmodel/attack/skype> , <https://w3id.org/lmodel/attack/tacacs> , <https://w3id.org/lmodel/attack/twitter> , <https://w3id.org/lmodel/attack/unix> , <https://w3id.org/lmodel/attack/windows-domain> , <https://w3id.org/lmodel/attack/windows-local> .
@@ -2921,7 +2921,7 @@
 	linkml:class_uri "https://w3id.org/lmodel/stix/StixAlternateDataStream"^^xsd:anyURI ;
 	linkml:definition_uri "https://w3id.org/lmodel/stix/StixAlternateDataStream"^^xsd:anyURI ;
 	linkml:description "An NTFS alternate data stream of a file." ;
-	linkml:slot_usage _:c14n383 ;
+	linkml:slot_usage _:c14n384 ;
 	linkml:slots <https://w3id.org/lmodel/attack/StixAlternateDataStream_name> , <https://w3id.org/lmodel/attack/hashes> , <https://w3id.org/lmodel/attack/size> .
 <https://w3id.org/lmodel/attack/StixAlternateDataStream_name> a linkml:SlotDefinition ;
 	skos:closeMatch "https://ontology.unifiedcyberontology.org/uco/core/name"^^xsd:anyURI ;
@@ -2952,7 +2952,7 @@
 	skos:inScheme "https://w3id.org/lmodel/stix/stix_sco"^^xsd:anyURI ;
 	skos:mappingRelation "https://w3id.org/lmodel/stix/contains_refs"^^xsd:anyURI ;
 	skos:prefLabel "contains_refs" ;
-	linkml:any_of _:c14n461 , _:c14n480 ;
+	linkml:any_of _:c14n462 , _:c14n481 ;
 	linkml:definition_uri "https://w3id.org/lmodel/stix/contains_refs"^^xsd:anyURI ;
 	linkml:description "References to other cyber-observable objects that this one contains." ;
 	linkml:domain <https://w3id.org/lmodel/attack/StixArchiveExtension> ;
@@ -3028,7 +3028,7 @@
 	linkml:slot_uri "https://w3id.org/lmodel/stix/type"^^xsd:anyURI ;
 	linkml:usage_slot_name "type" .
 <https://w3id.org/lmodel/attack/StixAttackMotivation> skos:inScheme "https://w3id.org/lmodel/stix/stix_vocabularies"^^xsd:anyURI ;
-	linkml:annotations _:c14n227 , _:c14n417 ;
+	linkml:annotations _:c14n227 , _:c14n418 ;
 	linkml:definition_uri "https://w3id.org/lmodel/stix/StixAttackMotivation"^^xsd:anyURI ;
 	linkml:description "Reasons, motivations or purposes behind an attack. An open vocabulary: a slot that names it also takes any other string." ;
 	linkml:permissible_values <https://w3id.org/lmodel/attack/accidental> , <https://w3id.org/lmodel/attack/coercion> , <https://w3id.org/lmodel/attack/dominance> , <https://w3id.org/lmodel/attack/ideology> , <https://w3id.org/lmodel/attack/notoriety> , <https://w3id.org/lmodel/attack/organizational-gain> , <https://w3id.org/lmodel/attack/personal-gain> , <https://w3id.org/lmodel/attack/personal-satisfaction> , <https://w3id.org/lmodel/attack/revenge> , <https://w3id.org/lmodel/attack/unpredictable> .
@@ -3092,19 +3092,19 @@
 	linkml:slot_uri "https://w3id.org/lmodel/stix/type"^^xsd:anyURI ;
 	linkml:usage_slot_name "type" .
 <https://w3id.org/lmodel/attack/StixAttackResourceLevel> skos:inScheme "https://w3id.org/lmodel/stix/stix_vocabularies"^^xsd:anyURI ;
-	linkml:annotations _:c14n403 , _:c14n566 ;
+	linkml:annotations _:c14n404 , _:c14n566 ;
 	linkml:definition_uri "https://w3id.org/lmodel/stix/StixAttackResourceLevel"^^xsd:anyURI ;
 	linkml:description "Levels of the resources that an actor may have, from an individual to a government. An open vocabulary: a slot that names it also takes any other string." ;
 	linkml:permissible_values <https://w3id.org/lmodel/attack/club> , <https://w3id.org/lmodel/attack/contest> , <https://w3id.org/lmodel/attack/government> , <https://w3id.org/lmodel/attack/individual> , <https://w3id.org/lmodel/attack/organization> , <https://w3id.org/lmodel/attack/team> .
 <https://w3id.org/lmodel/attack/StixAutonomousSystem> a linkml:ClassDefinition ;
 	skos:closeMatch "uco-observable:AutonomousSystem"^^xsd:anyURI ;
 	skos:inScheme "https://w3id.org/lmodel/stix/stix_sco"^^xsd:anyURI ;
-	linkml:annotations _:c14n448 ;
+	linkml:annotations _:c14n449 ;
 	linkml:class_uri "https://w3id.org/lmodel/stix/StixAutonomousSystem"^^xsd:anyURI ;
 	linkml:definition_uri "https://w3id.org/lmodel/stix/StixAutonomousSystem"^^xsd:anyURI ;
 	linkml:description "The AS object represents the properties of an Autonomous Systems (AS)." ;
 	linkml:is_a <https://w3id.org/lmodel/attack/StixCyberObservableObject> ;
-	linkml:slot_usage _:c14n498 ;
+	linkml:slot_usage _:c14n499 ;
 	linkml:slots <https://w3id.org/lmodel/attack/StixAutonomousSystem_id> , <https://w3id.org/lmodel/attack/StixAutonomousSystem_number> , <https://w3id.org/lmodel/attack/StixAutonomousSystem_type> , <https://w3id.org/lmodel/attack/defanged> , <https://w3id.org/lmodel/attack/extensions> , <https://w3id.org/lmodel/attack/granular_markings> , <https://w3id.org/lmodel/attack/name> , <https://w3id.org/lmodel/attack/object_marking_refs> , <https://w3id.org/lmodel/attack/rir> , <https://w3id.org/lmodel/attack/spec_version> .
 <https://w3id.org/lmodel/attack/StixAutonomousSystem_id> a linkml:SlotDefinition ;
 	skos:inScheme "https://w3id.org/lmodel/stix/stix_core"^^xsd:anyURI ;
@@ -3158,7 +3158,7 @@
 <https://w3id.org/lmodel/attack/StixBundle> a linkml:ClassDefinition ;
 	skos:closeMatch "uco-core:Bundle"^^xsd:anyURI ;
 	skos:inScheme "https://w3id.org/lmodel/stix"^^xsd:anyURI ;
-	linkml:annotations _:c14n428 ;
+	linkml:annotations _:c14n429 ;
 	linkml:class_uri "https://w3id.org/lmodel/stix/StixBundle"^^xsd:anyURI ;
 	linkml:definition_uri "https://w3id.org/lmodel/stix/StixBundle"^^xsd:anyURI ;
 	linkml:description "A bundle: a collection of STIX objects grouped together in one container. A bundle is a container for transport, not a STIX object, so it carries no spec_version." ;
@@ -3219,7 +3219,7 @@
 	linkml:usage_slot_name "type" .
 <https://w3id.org/lmodel/attack/StixCampaign> a linkml:ClassDefinition ;
 	skos:inScheme "https://w3id.org/lmodel/stix/stix_sdo"^^xsd:anyURI ;
-	linkml:annotations _:c14n446 ;
+	linkml:annotations _:c14n447 ;
 	linkml:class_uri "https://w3id.org/lmodel/stix/StixCampaign"^^xsd:anyURI ;
 	linkml:definition_uri "https://w3id.org/lmodel/stix/StixCampaign"^^xsd:anyURI ;
 	linkml:description "A Campaign is a grouping of adversary behavior that describes a set of malicious activities or attacks that occur over a period of time against a specific set of targets." ;
@@ -3339,7 +3339,7 @@
 	linkml:definition_uri "https://w3id.org/lmodel/stix/StixCourseOfAction"^^xsd:anyURI ;
 	linkml:description "A Course of Action is an action taken either to prevent an attack or to respond to an attack that is in progress." ;
 	linkml:is_a <https://w3id.org/lmodel/attack/StixDomainObject> ;
-	linkml:slot_usage _:c14n384 ;
+	linkml:slot_usage _:c14n385 ;
 	linkml:slots <https://w3id.org/lmodel/attack/StixCommonObject_created> , <https://w3id.org/lmodel/attack/StixCommonObject_modified> , <https://w3id.org/lmodel/attack/StixCommonObject_spec_version> , <https://w3id.org/lmodel/attack/StixCourseOfAction_id> , <https://w3id.org/lmodel/attack/StixCourseOfAction_name> , <https://w3id.org/lmodel/attack/StixCourseOfAction_type> , <https://w3id.org/lmodel/attack/confidence> , <https://w3id.org/lmodel/attack/created_by_ref> , <https://w3id.org/lmodel/attack/description> , <https://w3id.org/lmodel/attack/extensions> , <https://w3id.org/lmodel/attack/external_references> , <https://w3id.org/lmodel/attack/granular_markings> , <https://w3id.org/lmodel/attack/labels> , <https://w3id.org/lmodel/attack/lang> , <https://w3id.org/lmodel/attack/object_marking_refs> , <https://w3id.org/lmodel/attack/revoked> .
 <https://w3id.org/lmodel/attack/StixCourseOfAction_id> a linkml:SlotDefinition ;
 	skos:inScheme "https://w3id.org/lmodel/stix/stix_core"^^xsd:anyURI ;
@@ -3398,14 +3398,14 @@
 	linkml:definition_uri "https://w3id.org/lmodel/stix/StixCyberObservableObject"^^xsd:anyURI ;
 	linkml:description "A STIX Cyber-observable Object (SCO): a fact observed on a network or host, such as a file, an address or a process." ;
 	linkml:is_a <https://w3id.org/lmodel/attack/StixObject> ;
-	linkml:slot_usage _:c14n474 ;
+	linkml:slot_usage _:c14n475 ;
 	linkml:slots <https://w3id.org/lmodel/attack/defanged> , <https://w3id.org/lmodel/attack/extensions> , <https://w3id.org/lmodel/attack/granular_markings> , <https://w3id.org/lmodel/attack/id> , <https://w3id.org/lmodel/attack/object_marking_refs> , <https://w3id.org/lmodel/attack/spec_version> , <https://w3id.org/lmodel/attack/type> .
 <https://w3id.org/lmodel/attack/StixDictionary> a linkml:ClassDefinition ;
 	skos:inScheme "https://w3id.org/lmodel/stix/stix_core"^^xsd:anyURI ;
 	linkml:class_uri "https://w3id.org/lmodel/stix/StixDictionary"^^xsd:anyURI ;
 	linkml:definition_uri "https://w3id.org/lmodel/stix/StixDictionary"^^xsd:anyURI ;
 	linkml:description "A dictionary of key and value pairs that STIX leaves open." ;
-	linkml:extra_slots _:c14n453 ;
+	linkml:extra_slots _:c14n454 ;
 	linkml:slot_usage _:c14n564 .
 <https://w3id.org/lmodel/attack/StixDirectory> a linkml:ClassDefinition ;
 	skos:closeMatch "uco-observable:Directory"^^xsd:anyURI ;
@@ -3415,7 +3415,7 @@
 	linkml:definition_uri "https://w3id.org/lmodel/stix/StixDirectory"^^xsd:anyURI ;
 	linkml:description "The Directory Object represents the properties common to a file system directory." ;
 	linkml:is_a <https://w3id.org/lmodel/attack/StixCyberObservableObject> ;
-	linkml:slot_usage _:c14n484 ;
+	linkml:slot_usage _:c14n485 ;
 	linkml:slots <https://w3id.org/lmodel/attack/StixDirectory_contains_refs> , <https://w3id.org/lmodel/attack/StixDirectory_id> , <https://w3id.org/lmodel/attack/StixDirectory_path> , <https://w3id.org/lmodel/attack/StixDirectory_type> , <https://w3id.org/lmodel/attack/atime> , <https://w3id.org/lmodel/attack/ctime> , <https://w3id.org/lmodel/attack/defanged> , <https://w3id.org/lmodel/attack/extensions> , <https://w3id.org/lmodel/attack/granular_markings> , <https://w3id.org/lmodel/attack/mtime> , <https://w3id.org/lmodel/attack/object_marking_refs> , <https://w3id.org/lmodel/attack/path_enc> , <https://w3id.org/lmodel/attack/spec_version> .
 <https://w3id.org/lmodel/attack/StixDirectory_contains_refs> a linkml:SlotDefinition ;
 	skos:inScheme "https://w3id.org/lmodel/stix/stix_sco"^^xsd:anyURI ;
@@ -3515,7 +3515,7 @@
 	skos:inScheme "https://w3id.org/lmodel/stix/stix_sco"^^xsd:anyURI ;
 	skos:mappingRelation "https://w3id.org/lmodel/stix/resolves_to_refs"^^xsd:anyURI ;
 	skos:prefLabel "resolves_to_refs" ;
-	linkml:any_of _:c14n104 , _:c14n123 , _:c14n435 ;
+	linkml:any_of _:c14n104 , _:c14n123 , _:c14n436 ;
 	linkml:definition_uri "https://w3id.org/lmodel/stix/resolves_to_refs"^^xsd:anyURI ;
 	linkml:description "References to the cyber-observable objects that this one resolves to." ;
 	linkml:domain <https://w3id.org/lmodel/attack/StixDomainName> ;
@@ -3573,7 +3573,7 @@
 <https://w3id.org/lmodel/attack/StixEmailAddress> a linkml:ClassDefinition ;
 	skos:closeMatch "uco-observable:EmailAddress"^^xsd:anyURI ;
 	skos:inScheme "https://w3id.org/lmodel/stix/stix_sco"^^xsd:anyURI ;
-	linkml:annotations _:c14n377 ;
+	linkml:annotations _:c14n378 ;
 	linkml:class_uri "https://w3id.org/lmodel/stix/StixEmailAddress"^^xsd:anyURI ;
 	linkml:definition_uri "https://w3id.org/lmodel/stix/StixEmailAddress"^^xsd:anyURI ;
 	linkml:description "The Email Address Object represents a single email address." ;
@@ -3690,7 +3690,7 @@
 	linkml:slot_uri "https://w3id.org/lmodel/stix/type"^^xsd:anyURI ;
 	linkml:usage_slot_name "type" .
 <https://w3id.org/lmodel/attack/StixEncryptionAlgorithm> skos:inScheme "https://w3id.org/lmodel/stix/stix_vocabularies"^^xsd:anyURI ;
-	linkml:annotations _:c14n345 , _:c14n418 ;
+	linkml:annotations _:c14n345 , _:c14n419 ;
 	linkml:definition_uri "https://w3id.org/lmodel/stix/StixEncryptionAlgorithm"^^xsd:anyURI ;
 	linkml:description "Encryption algorithms for sharing defanged or confidential artifacts. A closed enumeration: no other value is valid." ;
 	linkml:permissible_values <https://w3id.org/lmodel/attack/AES-256-GCM> , <https://w3id.org/lmodel/attack/ChaCha20-Poly1305> , <https://w3id.org/lmodel/attack/mime-type-indicated> .
@@ -3700,7 +3700,7 @@
 	linkml:definition_uri "https://w3id.org/lmodel/stix/StixExifTags"^^xsd:anyURI ;
 	linkml:description "The EXIF tags of an image file, as a dictionary of tag names to string or integer values." ;
 	linkml:extra_slots _:c14n11 ;
-	linkml:slot_usage _:c14n497 .
+	linkml:slot_usage _:c14n498 .
 <https://w3id.org/lmodel/attack/StixExtension> a linkml:ClassDefinition ;
 	skos:inScheme "https://w3id.org/lmodel/stix/stix_core"^^xsd:anyURI ;
 	linkml:class_uri "https://w3id.org/lmodel/stix/StixExtension"^^xsd:anyURI ;
@@ -3816,7 +3816,7 @@
 	linkml:slot_uri "https://w3id.org/lmodel/stix/version"^^xsd:anyURI ;
 	linkml:usage_slot_name "version" .
 <https://w3id.org/lmodel/attack/StixExtensionType> skos:inScheme "https://w3id.org/lmodel/stix/stix_vocabularies"^^xsd:anyURI ;
-	linkml:annotations _:c14n456 , _:c14n579 ;
+	linkml:annotations _:c14n457 , _:c14n579 ;
 	linkml:definition_uri "https://w3id.org/lmodel/stix/StixExtensionType"^^xsd:anyURI ;
 	linkml:description "The kinds of extension that an extension definition can define. A closed enumeration: no other value is valid." ;
 	linkml:permissible_values <https://w3id.org/lmodel/attack/new-sco> , <https://w3id.org/lmodel/attack/new-sdo> , <https://w3id.org/lmodel/attack/new-sro> , <https://w3id.org/lmodel/attack/property-extension> , <https://w3id.org/lmodel/attack/toplevel-property-extension> .
@@ -3841,12 +3841,12 @@
 	linkml:definition_uri "https://w3id.org/lmodel/stix/StixExtensions"^^xsd:anyURI ;
 	linkml:description "A dictionary of extensions, keyed by an extension definition's identifier." ;
 	linkml:extra_slots _:c14n515 ;
-	linkml:slot_usage _:c14n422 .
+	linkml:slot_usage _:c14n423 .
 <https://w3id.org/lmodel/attack/StixExternalReference> a linkml:ClassDefinition ;
 	skos:closeMatch "uco-core:ExternalReference"^^xsd:anyURI ;
 	skos:inScheme "https://w3id.org/lmodel/stix/stix_core"^^xsd:anyURI ;
 	sh:rule _:c14n161 , _:c14n299 ;
-	linkml:any_of _:c14n224 , _:c14n426 , _:c14n9 ;
+	linkml:any_of _:c14n224 , _:c14n427 , _:c14n9 ;
 	linkml:class_uri "https://w3id.org/lmodel/stix/StixExternalReference"^^xsd:anyURI ;
 	linkml:definition_uri "https://w3id.org/lmodel/stix/StixExternalReference"^^xsd:anyURI ;
 	linkml:description "External references are used to describe pointers to information represented outside of STIX." ;
@@ -3871,7 +3871,7 @@
 	skos:closeMatch "uco-observable:File"^^xsd:anyURI ;
 	skos:inScheme "https://w3id.org/lmodel/stix/stix_sco"^^xsd:anyURI ;
 	linkml:annotations _:c14n598 ;
-	linkml:any_of _:c14n38 , _:c14n419 ;
+	linkml:any_of _:c14n38 , _:c14n420 ;
 	linkml:class_uri "https://w3id.org/lmodel/stix/StixFile"^^xsd:anyURI ;
 	linkml:definition_uri "https://w3id.org/lmodel/stix/StixFile"^^xsd:anyURI ;
 	linkml:description "The File Object represents the properties of a file." ;
@@ -3884,7 +3884,7 @@
 	linkml:definition_uri "https://w3id.org/lmodel/stix/StixFileExtensions"^^xsd:anyURI ;
 	linkml:description "The extensions of a file: the predefined ntfs-ext, raster-image-ext, pdf-ext, archive-ext and windows-pebinary-ext, and extensions that an extension definition defines." ;
 	linkml:extra_slots _:c14n563 ;
-	linkml:slot_usage _:c14n438 .
+	linkml:slot_usage _:c14n439 .
 <https://w3id.org/lmodel/attack/StixFile_extensions> a linkml:SlotDefinition ;
 	skos:inScheme "https://w3id.org/lmodel/stix/stix_core"^^xsd:anyURI ;
 	skos:mappingRelation "https://w3id.org/lmodel/stix/extensions"^^xsd:anyURI ;
@@ -3967,7 +3967,7 @@
 <https://w3id.org/lmodel/attack/StixGrouping> a linkml:ClassDefinition ;
 	skos:closeMatch "uco-core:Grouping"^^xsd:anyURI ;
 	skos:inScheme "https://w3id.org/lmodel/stix/stix_sdo"^^xsd:anyURI ;
-	linkml:annotations _:c14n499 ;
+	linkml:annotations _:c14n500 ;
 	linkml:class_uri "https://w3id.org/lmodel/stix/StixGrouping"^^xsd:anyURI ;
 	linkml:definition_uri "https://w3id.org/lmodel/stix/StixGrouping"^^xsd:anyURI ;
 	linkml:description "A Grouping object explicitly asserts that the referenced STIX Objects have a shared content." ;
@@ -3975,7 +3975,7 @@
 	linkml:slot_usage _:c14n67 ;
 	linkml:slots <https://w3id.org/lmodel/attack/StixCommonObject_created> , <https://w3id.org/lmodel/attack/StixCommonObject_modified> , <https://w3id.org/lmodel/attack/StixCommonObject_spec_version> , <https://w3id.org/lmodel/attack/StixGrouping_context> , <https://w3id.org/lmodel/attack/StixGrouping_id> , <https://w3id.org/lmodel/attack/StixGrouping_object_refs> , <https://w3id.org/lmodel/attack/StixGrouping_type> , <https://w3id.org/lmodel/attack/confidence> , <https://w3id.org/lmodel/attack/created_by_ref> , <https://w3id.org/lmodel/attack/description> , <https://w3id.org/lmodel/attack/extensions> , <https://w3id.org/lmodel/attack/external_references> , <https://w3id.org/lmodel/attack/granular_markings> , <https://w3id.org/lmodel/attack/labels> , <https://w3id.org/lmodel/attack/lang> , <https://w3id.org/lmodel/attack/name> , <https://w3id.org/lmodel/attack/object_marking_refs> , <https://w3id.org/lmodel/attack/revoked> .
 <https://w3id.org/lmodel/attack/StixGroupingContext> skos:inScheme "https://w3id.org/lmodel/stix/stix_vocabularies"^^xsd:anyURI ;
-	linkml:annotations _:c14n322 , _:c14n463 ;
+	linkml:annotations _:c14n322 , _:c14n464 ;
 	linkml:definition_uri "https://w3id.org/lmodel/stix/StixGroupingContext"^^xsd:anyURI ;
 	linkml:description "Contexts of a grouping. An open vocabulary: a slot that names it also takes any other string." ;
 	linkml:permissible_values <https://w3id.org/lmodel/attack/malware-analysis> , <https://w3id.org/lmodel/attack/suspicious-activity> , <https://w3id.org/lmodel/attack/unspecified> .
@@ -4058,7 +4058,7 @@
 	linkml:definition_uri "https://w3id.org/lmodel/stix/StixHashes"^^xsd:anyURI ;
 	linkml:description "A dictionary of hashes. Each key names a hash algorithm, from the hash-algorithm-ov vocabulary (StixHashAlgorithm) or a custom one, and each value is the hash as a string." ;
 	linkml:extra_slots _:c14n157 ;
-	linkml:slot_usage _:c14n460 .
+	linkml:slot_usage _:c14n461 .
 <https://w3id.org/lmodel/attack/StixHttpRequestExtension> a linkml:ClassDefinition ;
 	skos:inScheme "https://w3id.org/lmodel/stix/stix_sco"^^xsd:anyURI ;
 	linkml:annotations _:c14n19 ;
@@ -4104,7 +4104,7 @@
 	linkml:class_uri "https://w3id.org/lmodel/stix/StixIcmpExtension"^^xsd:anyURI ;
 	linkml:definition_uri "https://w3id.org/lmodel/stix/StixIcmpExtension"^^xsd:anyURI ;
 	linkml:description "The ICMP extension specifies a default extension for capturing network traffic properties specific to ICMP." ;
-	linkml:slot_usage _:c14n491 ;
+	linkml:slot_usage _:c14n492 ;
 	linkml:slots <https://w3id.org/lmodel/attack/StixIcmpExtension_icmp_code_hex> , <https://w3id.org/lmodel/attack/StixIcmpExtension_icmp_type_hex> .
 <https://w3id.org/lmodel/attack/StixIcmpExtension_icmp_code_hex> a linkml:SlotDefinition ;
 	skos:inScheme "https://w3id.org/lmodel/stix/stix_sco"^^xsd:anyURI ;
@@ -4202,7 +4202,7 @@
 	linkml:slot_uri "https://w3id.org/lmodel/stix/type"^^xsd:anyURI ;
 	linkml:usage_slot_name "type" .
 <https://w3id.org/lmodel/attack/StixImplementationLanguage> skos:inScheme "https://w3id.org/lmodel/stix/stix_vocabularies"^^xsd:anyURI ;
-	linkml:annotations _:c14n386 , _:c14n457 ;
+	linkml:annotations _:c14n387 , _:c14n458 ;
 	linkml:definition_uri "https://w3id.org/lmodel/stix/StixImplementationLanguage"^^xsd:anyURI ;
 	linkml:description "Programming languages in which malware may be implemented. An open vocabulary: a slot that names it also takes any other string." ;
 	linkml:permissible_values <https://w3id.org/lmodel/attack/applescript> , <https://w3id.org/lmodel/attack/bash> , <https://w3id.org/lmodel/attack/c%23> , <https://w3id.org/lmodel/attack/c%2B%2B> , <https://w3id.org/lmodel/attack/c> , <https://w3id.org/lmodel/attack/go> , <https://w3id.org/lmodel/attack/java> , <https://w3id.org/lmodel/attack/javascript> , <https://w3id.org/lmodel/attack/lua> , <https://w3id.org/lmodel/attack/objective-c> , <https://w3id.org/lmodel/attack/perl> , <https://w3id.org/lmodel/attack/php> , <https://w3id.org/lmodel/attack/powershell> , <https://w3id.org/lmodel/attack/python> , <https://w3id.org/lmodel/attack/ruby> , <https://w3id.org/lmodel/attack/scala> , <https://w3id.org/lmodel/attack/swift> , <https://w3id.org/lmodel/attack/typescript> , <https://w3id.org/lmodel/attack/visual-basic> , <https://w3id.org/lmodel/attack/x86-32> , <https://w3id.org/lmodel/attack/x86-64> .
@@ -4213,7 +4213,7 @@
 	linkml:definition_uri "https://w3id.org/lmodel/stix/StixIncident"^^xsd:anyURI ;
 	linkml:description "The Incident object in STIX 2.1 is a stub, to be expanded in future STIX 2 releases." ;
 	linkml:is_a <https://w3id.org/lmodel/attack/StixDomainObject> ;
-	linkml:slot_usage _:c14n413 ;
+	linkml:slot_usage _:c14n414 ;
 	linkml:slots <https://w3id.org/lmodel/attack/StixCommonObject_created> , <https://w3id.org/lmodel/attack/StixCommonObject_modified> , <https://w3id.org/lmodel/attack/StixCommonObject_spec_version> , <https://w3id.org/lmodel/attack/StixIncident_id> , <https://w3id.org/lmodel/attack/StixIncident_name> , <https://w3id.org/lmodel/attack/StixIncident_type> , <https://w3id.org/lmodel/attack/confidence> , <https://w3id.org/lmodel/attack/created_by_ref> , <https://w3id.org/lmodel/attack/description> , <https://w3id.org/lmodel/attack/extensions> , <https://w3id.org/lmodel/attack/external_references> , <https://w3id.org/lmodel/attack/granular_markings> , <https://w3id.org/lmodel/attack/labels> , <https://w3id.org/lmodel/attack/lang> , <https://w3id.org/lmodel/attack/object_marking_refs> , <https://w3id.org/lmodel/attack/revoked> .
 <https://w3id.org/lmodel/attack/StixIncident_id> a linkml:SlotDefinition ;
 	skos:inScheme "https://w3id.org/lmodel/stix/stix_core"^^xsd:anyURI ;
@@ -4272,10 +4272,10 @@
 	linkml:definition_uri "https://w3id.org/lmodel/stix/StixIndicator"^^xsd:anyURI ;
 	linkml:description "Indicators contain a pattern that can be used to detect suspicious or malicious cyber activity." ;
 	linkml:is_a <https://w3id.org/lmodel/attack/StixDomainObject> ;
-	linkml:slot_usage _:c14n451 ;
+	linkml:slot_usage _:c14n452 ;
 	linkml:slots <https://w3id.org/lmodel/attack/StixCommonObject_created> , <https://w3id.org/lmodel/attack/StixCommonObject_modified> , <https://w3id.org/lmodel/attack/StixCommonObject_spec_version> , <https://w3id.org/lmodel/attack/StixIndicator_id> , <https://w3id.org/lmodel/attack/StixIndicator_pattern> , <https://w3id.org/lmodel/attack/StixIndicator_pattern_type> , <https://w3id.org/lmodel/attack/StixIndicator_type> , <https://w3id.org/lmodel/attack/StixIndicator_valid_from> , <https://w3id.org/lmodel/attack/confidence> , <https://w3id.org/lmodel/attack/created_by_ref> , <https://w3id.org/lmodel/attack/description> , <https://w3id.org/lmodel/attack/extensions> , <https://w3id.org/lmodel/attack/external_references> , <https://w3id.org/lmodel/attack/granular_markings> , <https://w3id.org/lmodel/attack/indicator_types> , <https://w3id.org/lmodel/attack/kill_chain_phases> , <https://w3id.org/lmodel/attack/labels> , <https://w3id.org/lmodel/attack/lang> , <https://w3id.org/lmodel/attack/name> , <https://w3id.org/lmodel/attack/object_marking_refs> , <https://w3id.org/lmodel/attack/pattern_version> , <https://w3id.org/lmodel/attack/revoked> , <https://w3id.org/lmodel/attack/valid_until> .
 <https://w3id.org/lmodel/attack/StixIndicatorType> skos:inScheme "https://w3id.org/lmodel/stix/stix_vocabularies"^^xsd:anyURI ;
-	linkml:annotations _:c14n264 , _:c14n447 ;
+	linkml:annotations _:c14n264 , _:c14n448 ;
 	linkml:definition_uri "https://w3id.org/lmodel/stix/StixIndicatorType"^^xsd:anyURI ;
 	linkml:description "High-level categories of indicator. An open vocabulary: a slot that names it also takes any other string." ;
 	linkml:permissible_values <https://w3id.org/lmodel/attack/anomalous-activity> , <https://w3id.org/lmodel/attack/anonymization> , <https://w3id.org/lmodel/attack/attribution> , <https://w3id.org/lmodel/attack/benign> , <https://w3id.org/lmodel/attack/compromised> , <https://w3id.org/lmodel/attack/malicious-activity> , <https://w3id.org/lmodel/attack/unknown> .
@@ -4374,7 +4374,7 @@
 	linkml:slot_usage _:c14n242 ;
 	linkml:slots <https://w3id.org/lmodel/attack/StixCommonObject_created> , <https://w3id.org/lmodel/attack/StixCommonObject_modified> , <https://w3id.org/lmodel/attack/StixCommonObject_spec_version> , <https://w3id.org/lmodel/attack/StixInfrastructure_id> , <https://w3id.org/lmodel/attack/StixInfrastructure_name> , <https://w3id.org/lmodel/attack/StixInfrastructure_type> , <https://w3id.org/lmodel/attack/aliases> , <https://w3id.org/lmodel/attack/confidence> , <https://w3id.org/lmodel/attack/created_by_ref> , <https://w3id.org/lmodel/attack/description> , <https://w3id.org/lmodel/attack/extensions> , <https://w3id.org/lmodel/attack/external_references> , <https://w3id.org/lmodel/attack/first_seen> , <https://w3id.org/lmodel/attack/granular_markings> , <https://w3id.org/lmodel/attack/infrastructure_types> , <https://w3id.org/lmodel/attack/kill_chain_phases> , <https://w3id.org/lmodel/attack/labels> , <https://w3id.org/lmodel/attack/lang> , <https://w3id.org/lmodel/attack/last_seen> , <https://w3id.org/lmodel/attack/object_marking_refs> , <https://w3id.org/lmodel/attack/revoked> .
 <https://w3id.org/lmodel/attack/StixInfrastructureType> skos:inScheme "https://w3id.org/lmodel/stix/stix_vocabularies"^^xsd:anyURI ;
-	linkml:annotations _:c14n440 , _:c14n92 ;
+	linkml:annotations _:c14n441 , _:c14n92 ;
 	linkml:definition_uri "https://w3id.org/lmodel/stix/StixInfrastructureType"^^xsd:anyURI ;
 	linkml:description "Types of infrastructure. An open vocabulary: a slot that names it also takes any other string." ;
 	linkml:permissible_values <https://w3id.org/lmodel/attack/amplification> , <https://w3id.org/lmodel/attack/anonymization> , <https://w3id.org/lmodel/attack/botnet> , <https://w3id.org/lmodel/attack/command-and-control> , <https://w3id.org/lmodel/attack/control-system> , <https://w3id.org/lmodel/attack/exfiltration> , <https://w3id.org/lmodel/attack/firewall> , <https://w3id.org/lmodel/attack/hosting-malware> , <https://w3id.org/lmodel/attack/hosting-target-lists> , <https://w3id.org/lmodel/attack/phishing> , <https://w3id.org/lmodel/attack/reconnaissance> , <https://w3id.org/lmodel/attack/routers-switches> , <https://w3id.org/lmodel/attack/staging> , <https://w3id.org/lmodel/attack/unknown> , <https://w3id.org/lmodel/attack/workstation> .
@@ -4495,7 +4495,7 @@
 	linkml:definition_uri "https://w3id.org/lmodel/stix/StixIpv4Address"^^xsd:anyURI ;
 	linkml:description "The IPv4 Address Object represents one or more IPv4 addresses expressed using CIDR notation." ;
 	linkml:is_a <https://w3id.org/lmodel/attack/StixCyberObservableObject> ;
-	linkml:slot_usage _:c14n405 ;
+	linkml:slot_usage _:c14n406 ;
 	linkml:slots <https://w3id.org/lmodel/attack/StixIpv4Address_id> , <https://w3id.org/lmodel/attack/StixIpv4Address_resolves_to_refs> , <https://w3id.org/lmodel/attack/StixIpv4Address_type> , <https://w3id.org/lmodel/attack/StixIpv4Address_value> , <https://w3id.org/lmodel/attack/belongs_to_refs> , <https://w3id.org/lmodel/attack/defanged> , <https://w3id.org/lmodel/attack/extensions> , <https://w3id.org/lmodel/attack/granular_markings> , <https://w3id.org/lmodel/attack/object_marking_refs> , <https://w3id.org/lmodel/attack/spec_version> .
 <https://w3id.org/lmodel/attack/StixIpv4Address_id> a linkml:SlotDefinition ;
 	skos:inScheme "https://w3id.org/lmodel/stix/stix_core"^^xsd:anyURI ;
@@ -4680,7 +4680,7 @@
 	linkml:usage_slot_name "phase_name" .
 <https://w3id.org/lmodel/attack/StixLanguageContent> a linkml:ClassDefinition ;
 	skos:inScheme "https://w3id.org/lmodel/stix/stix_core"^^xsd:anyURI ;
-	linkml:annotations _:c14n500 ;
+	linkml:annotations _:c14n501 ;
 	linkml:class_uri "https://w3id.org/lmodel/stix/StixLanguageContent"^^xsd:anyURI ;
 	linkml:definition_uri "https://w3id.org/lmodel/stix/StixLanguageContent"^^xsd:anyURI ;
 	linkml:description "The language-content object represents text content for STIX Objects represented in languages other than that of the original object." ;
@@ -4764,9 +4764,9 @@
 <https://w3id.org/lmodel/attack/StixLocation> a linkml:ClassDefinition ;
 	skos:closeMatch "uco-location:Location"^^xsd:anyURI ;
 	skos:inScheme "https://w3id.org/lmodel/stix/stix_sdo"^^xsd:anyURI ;
-	sh:rule _:c14n30 , _:c14n396 , _:c14n443 ;
+	sh:rule _:c14n30 , _:c14n397 , _:c14n444 ;
 	linkml:annotations _:c14n592 ;
-	linkml:any_of _:c14n144 , _:c14n433 , _:c14n535 ;
+	linkml:any_of _:c14n144 , _:c14n434 , _:c14n535 ;
 	linkml:class_uri "https://w3id.org/lmodel/stix/StixLocation"^^xsd:anyURI ;
 	linkml:definition_uri "https://w3id.org/lmodel/stix/StixLocation"^^xsd:anyURI ;
 	linkml:description "A geographic location, given as a region, a civic address, a latitude and longitude, or any mix of them." ;
@@ -4815,7 +4815,7 @@
 	linkml:definition_uri "https://w3id.org/lmodel/stix/StixMacAddress"^^xsd:anyURI ;
 	linkml:description "The MAC Address Object represents a single Media Access Control (MAC) address." ;
 	linkml:is_a <https://w3id.org/lmodel/attack/StixCyberObservableObject> ;
-	linkml:slot_usage _:c14n378 ;
+	linkml:slot_usage _:c14n379 ;
 	linkml:slots <https://w3id.org/lmodel/attack/StixMacAddress_id> , <https://w3id.org/lmodel/attack/StixMacAddress_type> , <https://w3id.org/lmodel/attack/StixMacAddress_value> , <https://w3id.org/lmodel/attack/defanged> , <https://w3id.org/lmodel/attack/extensions> , <https://w3id.org/lmodel/attack/granular_markings> , <https://w3id.org/lmodel/attack/object_marking_refs> , <https://w3id.org/lmodel/attack/spec_version> .
 <https://w3id.org/lmodel/attack/StixMacAddress_id> a linkml:SlotDefinition ;
 	skos:inScheme "https://w3id.org/lmodel/stix/stix_core"^^xsd:anyURI ;
@@ -4884,7 +4884,7 @@
 	linkml:definition_uri "https://w3id.org/lmodel/stix/StixMalwareAnalysis"^^xsd:anyURI ;
 	linkml:description "Malware Analysis captures the metadata and results of a particular analysis performed (static or dynamic) on the malware instance or family." ;
 	linkml:is_a <https://w3id.org/lmodel/attack/StixDomainObject> ;
-	linkml:slot_usage _:c14n472 ;
+	linkml:slot_usage _:c14n473 ;
 	linkml:slots <https://w3id.org/lmodel/attack/StixCommonObject_created> , <https://w3id.org/lmodel/attack/StixCommonObject_modified> , <https://w3id.org/lmodel/attack/StixCommonObject_spec_version> , <https://w3id.org/lmodel/attack/StixMalwareAnalysis_id> , <https://w3id.org/lmodel/attack/StixMalwareAnalysis_product> , <https://w3id.org/lmodel/attack/StixMalwareAnalysis_type> , <https://w3id.org/lmodel/attack/analysis_definition_version> , <https://w3id.org/lmodel/attack/analysis_ended> , <https://w3id.org/lmodel/attack/analysis_engine_version> , <https://w3id.org/lmodel/attack/analysis_sco_refs> , <https://w3id.org/lmodel/attack/analysis_started> , <https://w3id.org/lmodel/attack/confidence> , <https://w3id.org/lmodel/attack/configuration_version> , <https://w3id.org/lmodel/attack/created_by_ref> , <https://w3id.org/lmodel/attack/extensions> , <https://w3id.org/lmodel/attack/external_references> , <https://w3id.org/lmodel/attack/granular_markings> , <https://w3id.org/lmodel/attack/host_vm_ref> , <https://w3id.org/lmodel/attack/installed_software_refs> , <https://w3id.org/lmodel/attack/labels> , <https://w3id.org/lmodel/attack/lang> , <https://w3id.org/lmodel/attack/modules> , <https://w3id.org/lmodel/attack/object_marking_refs> , <https://w3id.org/lmodel/attack/operating_system_ref> , <https://w3id.org/lmodel/attack/result> , <https://w3id.org/lmodel/attack/result_name> , <https://w3id.org/lmodel/attack/revoked> , <https://w3id.org/lmodel/attack/sample_ref> , <https://w3id.org/lmodel/attack/submitted> , <https://w3id.org/lmodel/attack/version> .
 <https://w3id.org/lmodel/attack/StixMalwareAnalysis_id> a linkml:SlotDefinition ;
 	skos:inScheme "https://w3id.org/lmodel/stix/stix_core"^^xsd:anyURI ;
@@ -5084,8 +5084,8 @@
 <https://w3id.org/lmodel/attack/StixMimePart> a linkml:ClassDefinition ;
 	skos:closeMatch "uco-observable:MimePartType"^^xsd:anyURI ;
 	skos:inScheme "https://w3id.org/lmodel/stix/stix_sco"^^xsd:anyURI ;
-	sh:rule _:c14n420 ;
-	linkml:any_of _:c14n103 , _:c14n506 ;
+	sh:rule _:c14n421 ;
+	linkml:any_of _:c14n103 , _:c14n507 ;
 	linkml:class_uri "https://w3id.org/lmodel/stix/StixMimePart"^^xsd:anyURI ;
 	linkml:definition_uri "https://w3id.org/lmodel/stix/StixMimePart"^^xsd:anyURI ;
 	linkml:description "One MIME part of a multipart email body." ;
@@ -5324,8 +5324,8 @@
 <https://w3id.org/lmodel/attack/StixNtfsExtension> a linkml:ClassDefinition ;
 	skos:closeMatch "uco-observable:NTFSFileFacet"^^xsd:anyURI ;
 	skos:inScheme "https://w3id.org/lmodel/stix/stix_sco"^^xsd:anyURI ;
-	linkml:annotations _:c14n368 ;
-	linkml:any_of _:c14n437 , _:c14n87 ;
+	linkml:annotations _:c14n369 ;
+	linkml:any_of _:c14n438 , _:c14n87 ;
 	linkml:class_uri "https://w3id.org/lmodel/stix/StixNtfsExtension"^^xsd:anyURI ;
 	linkml:definition_uri "https://w3id.org/lmodel/stix/StixNtfsExtension"^^xsd:anyURI ;
 	linkml:description "The NTFS file extension specifies a default extension for capturing properties specific to the storage of the file on the NTFS file system." ;
@@ -5470,7 +5470,7 @@
 	linkml:class_uri "https://w3id.org/lmodel/stix/StixObservedObjects"^^xsd:anyURI ;
 	linkml:definition_uri "https://w3id.org/lmodel/stix/StixObservedObjects"^^xsd:anyURI ;
 	linkml:description "The cyber-observable objects of an observed data object, keyed by an index such as \"0\". STIX 2.1 deprecates this form in favour of object_refs." ;
-	linkml:extra_slots _:c14n429 ;
+	linkml:extra_slots _:c14n430 ;
 	linkml:slot_usage _:c14n81 .
 <https://w3id.org/lmodel/attack/StixOpinion> a linkml:ClassDefinition ;
 	skos:inScheme "https://w3id.org/lmodel/stix/stix_sdo"^^xsd:anyURI ;
@@ -5558,13 +5558,13 @@
 	linkml:class_uri "https://w3id.org/lmodel/stix/StixPdfDocumentInfo"^^xsd:anyURI ;
 	linkml:definition_uri "https://w3id.org/lmodel/stix/StixPdfDocumentInfo"^^xsd:anyURI ;
 	linkml:description "The document information dictionary of a PDF file, as a dictionary of string values." ;
-	linkml:extra_slots _:c14n382 ;
+	linkml:extra_slots _:c14n383 ;
 	linkml:slot_usage _:c14n344 .
 <https://w3id.org/lmodel/attack/StixPdfExtension> a linkml:ClassDefinition ;
 	skos:closeMatch "uco-observable:PDFFileFacet"^^xsd:anyURI ;
 	skos:inScheme "https://w3id.org/lmodel/stix/stix_sco"^^xsd:anyURI ;
 	linkml:annotations _:c14n20 ;
-	linkml:any_of _:c14n416 , _:c14n537 , _:c14n571 , _:c14n572 , _:c14n587 ;
+	linkml:any_of _:c14n417 , _:c14n537 , _:c14n571 , _:c14n572 , _:c14n587 ;
 	linkml:class_uri "https://w3id.org/lmodel/stix/StixPdfExtension"^^xsd:anyURI ;
 	linkml:definition_uri "https://w3id.org/lmodel/stix/StixPdfExtension"^^xsd:anyURI ;
 	linkml:description "The PDF file extension specifies a default extension for capturing properties specific to PDF files." ;
@@ -5574,7 +5574,7 @@
 	skos:closeMatch "uco-observable:Process"^^xsd:anyURI ;
 	skos:inScheme "https://w3id.org/lmodel/stix/stix_sco"^^xsd:anyURI ;
 	linkml:annotations _:c14n265 ;
-	linkml:any_of _:c14n163 , _:c14n272 , _:c14n304 , _:c14n316 , _:c14n34 , _:c14n360 , _:c14n367 , _:c14n385 , _:c14n473 , _:c14n492 , _:c14n520 , _:c14n601 ;
+	linkml:any_of _:c14n163 , _:c14n272 , _:c14n304 , _:c14n316 , _:c14n34 , _:c14n360 , _:c14n368 , _:c14n386 , _:c14n474 , _:c14n493 , _:c14n520 , _:c14n601 ;
 	linkml:class_uri "https://w3id.org/lmodel/stix/StixProcess"^^xsd:anyURI ;
 	linkml:definition_uri "https://w3id.org/lmodel/stix/StixProcess"^^xsd:anyURI ;
 	linkml:description "The Process Object represents common properties of an instance of a computer program as executed on an operating system." ;
@@ -5586,7 +5586,7 @@
 	linkml:class_uri "https://w3id.org/lmodel/stix/StixProcessExtensions"^^xsd:anyURI ;
 	linkml:definition_uri "https://w3id.org/lmodel/stix/StixProcessExtensions"^^xsd:anyURI ;
 	linkml:description "The extensions of a process: the predefined windows-process-ext and windows-service-ext, and extensions that an extension definition defines." ;
-	linkml:extra_slots _:c14n488 ;
+	linkml:extra_slots _:c14n489 ;
 	linkml:slot_usage _:c14n594 .
 <https://w3id.org/lmodel/attack/StixProcess_extensions> a linkml:SlotDefinition ;
 	skos:inScheme "https://w3id.org/lmodel/stix/stix_core"^^xsd:anyURI ;
@@ -5639,7 +5639,7 @@
 	linkml:slot_uri "https://w3id.org/lmodel/stix/type"^^xsd:anyURI ;
 	linkml:usage_slot_name "type" .
 <https://w3id.org/lmodel/attack/StixProcessorArchitecture> skos:inScheme "https://w3id.org/lmodel/stix/stix_vocabularies"^^xsd:anyURI ;
-	linkml:annotations _:c14n328 , _:c14n466 ;
+	linkml:annotations _:c14n328 , _:c14n467 ;
 	linkml:definition_uri "https://w3id.org/lmodel/stix/StixProcessorArchitecture"^^xsd:anyURI ;
 	linkml:description "Processor architectures. An open vocabulary: a slot that names it also takes any other string." ;
 	linkml:permissible_values <https://w3id.org/lmodel/attack/alpha> , <https://w3id.org/lmodel/attack/arm> , <https://w3id.org/lmodel/attack/ia-64> , <https://w3id.org/lmodel/attack/mips> , <https://w3id.org/lmodel/attack/powerpc> , <https://w3id.org/lmodel/attack/sparc> , <https://w3id.org/lmodel/attack/x86-64> , <https://w3id.org/lmodel/attack/x86> .
@@ -5647,11 +5647,11 @@
 	skos:closeMatch "uco-observable:RasterPictureFacet"^^xsd:anyURI ;
 	skos:inScheme "https://w3id.org/lmodel/stix/stix_sco"^^xsd:anyURI ;
 	linkml:annotations _:c14n550 ;
-	linkml:any_of _:c14n124 , _:c14n296 , _:c14n486 , _:c14n554 ;
+	linkml:any_of _:c14n124 , _:c14n296 , _:c14n487 , _:c14n554 ;
 	linkml:class_uri "https://w3id.org/lmodel/stix/StixRasterImageExtension"^^xsd:anyURI ;
 	linkml:definition_uri "https://w3id.org/lmodel/stix/StixRasterImageExtension"^^xsd:anyURI ;
 	linkml:description "The Raster Image file extension specifies a default extension for capturing properties specific to image files." ;
-	linkml:slot_usage _:c14n481 ;
+	linkml:slot_usage _:c14n482 ;
 	linkml:slots <https://w3id.org/lmodel/attack/bits_per_pixel> , <https://w3id.org/lmodel/attack/exif_tags> , <https://w3id.org/lmodel/attack/image_height> , <https://w3id.org/lmodel/attack/image_width> .
 <https://w3id.org/lmodel/attack/StixRegion> skos:inScheme "https://w3id.org/lmodel/stix/stix_vocabularies"^^xsd:anyURI ;
 	linkml:annotations _:c14n169 , _:c14n228 ;
@@ -5666,7 +5666,7 @@
 	linkml:definition_uri "https://w3id.org/lmodel/stix/StixRelationship"^^xsd:anyURI ;
 	linkml:description "The Relationship object is used to link together two SDOs in order to describe how they are related to each other." ;
 	linkml:is_a <https://w3id.org/lmodel/attack/StixRelationshipObject> ;
-	linkml:slot_usage _:c14n439 ;
+	linkml:slot_usage _:c14n440 ;
 	linkml:slots <https://w3id.org/lmodel/attack/StixCommonObject_created> , <https://w3id.org/lmodel/attack/StixCommonObject_modified> , <https://w3id.org/lmodel/attack/StixCommonObject_spec_version> , <https://w3id.org/lmodel/attack/StixRelationship_id> , <https://w3id.org/lmodel/attack/StixRelationship_relationship_type> , <https://w3id.org/lmodel/attack/StixRelationship_source_ref> , <https://w3id.org/lmodel/attack/StixRelationship_target_ref> , <https://w3id.org/lmodel/attack/StixRelationship_type> , <https://w3id.org/lmodel/attack/confidence> , <https://w3id.org/lmodel/attack/created_by_ref> , <https://w3id.org/lmodel/attack/description> , <https://w3id.org/lmodel/attack/extensions> , <https://w3id.org/lmodel/attack/external_references> , <https://w3id.org/lmodel/attack/granular_markings> , <https://w3id.org/lmodel/attack/labels> , <https://w3id.org/lmodel/attack/lang> , <https://w3id.org/lmodel/attack/object_marking_refs> , <https://w3id.org/lmodel/attack/revoked> , <https://w3id.org/lmodel/attack/start_time> , <https://w3id.org/lmodel/attack/stop_time> .
 <https://w3id.org/lmodel/attack/StixRelationshipObject> a linkml:ClassDefinition ;
 	skos:inScheme "https://w3id.org/lmodel/stix/stix_core"^^xsd:anyURI ;
@@ -5675,7 +5675,7 @@
 	linkml:definition_uri "https://w3id.org/lmodel/stix/StixRelationshipObject"^^xsd:anyURI ;
 	linkml:description "A STIX Relationship Object (SRO): a relationship or a sighting that links other objects." ;
 	linkml:is_a <https://w3id.org/lmodel/attack/StixCommonObject> ;
-	linkml:slot_usage _:c14n411 ;
+	linkml:slot_usage _:c14n412 ;
 	linkml:slots <https://w3id.org/lmodel/attack/StixCommonObject_created> , <https://w3id.org/lmodel/attack/StixCommonObject_modified> , <https://w3id.org/lmodel/attack/StixCommonObject_spec_version> , <https://w3id.org/lmodel/attack/confidence> , <https://w3id.org/lmodel/attack/created_by_ref> , <https://w3id.org/lmodel/attack/extensions> , <https://w3id.org/lmodel/attack/external_references> , <https://w3id.org/lmodel/attack/granular_markings> , <https://w3id.org/lmodel/attack/id> , <https://w3id.org/lmodel/attack/labels> , <https://w3id.org/lmodel/attack/lang> , <https://w3id.org/lmodel/attack/object_marking_refs> , <https://w3id.org/lmodel/attack/revoked> , <https://w3id.org/lmodel/attack/type> .
 <https://w3id.org/lmodel/attack/StixRelationship_id> a linkml:SlotDefinition ;
 	skos:inScheme "https://w3id.org/lmodel/stix/stix_core"^^xsd:anyURI ;
@@ -6059,7 +6059,7 @@
 	linkml:slot_usage _:c14n33 ;
 	linkml:slots <https://w3id.org/lmodel/attack/StixCommonObject_created> , <https://w3id.org/lmodel/attack/StixCommonObject_modified> , <https://w3id.org/lmodel/attack/StixCommonObject_spec_version> , <https://w3id.org/lmodel/attack/StixThreatActor_id> , <https://w3id.org/lmodel/attack/StixThreatActor_name> , <https://w3id.org/lmodel/attack/StixThreatActor_roles> , <https://w3id.org/lmodel/attack/StixThreatActor_type> , <https://w3id.org/lmodel/attack/aliases> , <https://w3id.org/lmodel/attack/confidence> , <https://w3id.org/lmodel/attack/created_by_ref> , <https://w3id.org/lmodel/attack/description> , <https://w3id.org/lmodel/attack/extensions> , <https://w3id.org/lmodel/attack/external_references> , <https://w3id.org/lmodel/attack/first_seen> , <https://w3id.org/lmodel/attack/goals> , <https://w3id.org/lmodel/attack/granular_markings> , <https://w3id.org/lmodel/attack/labels> , <https://w3id.org/lmodel/attack/lang> , <https://w3id.org/lmodel/attack/last_seen> , <https://w3id.org/lmodel/attack/object_marking_refs> , <https://w3id.org/lmodel/attack/personal_motivations> , <https://w3id.org/lmodel/attack/primary_motivation> , <https://w3id.org/lmodel/attack/resource_level> , <https://w3id.org/lmodel/attack/revoked> , <https://w3id.org/lmodel/attack/secondary_motivations> , <https://w3id.org/lmodel/attack/sophistication> , <https://w3id.org/lmodel/attack/threat_actor_types> .
 <https://w3id.org/lmodel/attack/StixThreatActorRole> skos:inScheme "https://w3id.org/lmodel/stix/stix_vocabularies"^^xsd:anyURI ;
-	linkml:annotations _:c14n505 , _:c14n96 ;
+	linkml:annotations _:c14n506 , _:c14n96 ;
 	linkml:definition_uri "https://w3id.org/lmodel/stix/StixThreatActorRole"^^xsd:anyURI ;
 	linkml:description "Roles that a threat actor may play. An open vocabulary: a slot that names it also takes any other string." ;
 	linkml:permissible_values <https://w3id.org/lmodel/attack/agent> , <https://w3id.org/lmodel/attack/director> , <https://w3id.org/lmodel/attack/independent> , <https://w3id.org/lmodel/attack/infrastructure-architect> , <https://w3id.org/lmodel/attack/infrastructure-operator> , <https://w3id.org/lmodel/attack/malware-author> , <https://w3id.org/lmodel/attack/sponsor> .
@@ -6069,7 +6069,7 @@
 	linkml:description "Skill levels of a threat actor. An open vocabulary: a slot that names it also takes any other string." ;
 	linkml:permissible_values <https://w3id.org/lmodel/attack/advanced> , <https://w3id.org/lmodel/attack/expert> , <https://w3id.org/lmodel/attack/innovator> , <https://w3id.org/lmodel/attack/intermediate> , <https://w3id.org/lmodel/attack/minimal> , <https://w3id.org/lmodel/attack/none> , <https://w3id.org/lmodel/attack/strategic> .
 <https://w3id.org/lmodel/attack/StixThreatActorType> skos:inScheme "https://w3id.org/lmodel/stix/stix_vocabularies"^^xsd:anyURI ;
-	linkml:annotations _:c14n251 , _:c14n408 ;
+	linkml:annotations _:c14n251 , _:c14n409 ;
 	linkml:definition_uri "https://w3id.org/lmodel/stix/StixThreatActorType"^^xsd:anyURI ;
 	linkml:description "Types of threat actor. An open vocabulary: a slot that names it also takes any other string." ;
 	linkml:permissible_values <https://w3id.org/lmodel/attack/activist> , <https://w3id.org/lmodel/attack/competitor> , <https://w3id.org/lmodel/attack/crime-syndicate> , <https://w3id.org/lmodel/attack/criminal> , <https://w3id.org/lmodel/attack/hacker> , <https://w3id.org/lmodel/attack/insider-accidental> , <https://w3id.org/lmodel/attack/insider-disgruntled> , <https://w3id.org/lmodel/attack/nation-state> , <https://w3id.org/lmodel/attack/sensationalist> , <https://w3id.org/lmodel/attack/spy> , <https://w3id.org/lmodel/attack/terrorist> , <https://w3id.org/lmodel/attack/unknown> .
@@ -6178,7 +6178,7 @@
 	linkml:slot_usage _:c14n6 ;
 	linkml:slots <https://w3id.org/lmodel/attack/StixCommonObject_created> , <https://w3id.org/lmodel/attack/StixCommonObject_modified> , <https://w3id.org/lmodel/attack/StixCommonObject_spec_version> , <https://w3id.org/lmodel/attack/StixTool_id> , <https://w3id.org/lmodel/attack/StixTool_name> , <https://w3id.org/lmodel/attack/StixTool_type> , <https://w3id.org/lmodel/attack/aliases> , <https://w3id.org/lmodel/attack/confidence> , <https://w3id.org/lmodel/attack/created_by_ref> , <https://w3id.org/lmodel/attack/description> , <https://w3id.org/lmodel/attack/extensions> , <https://w3id.org/lmodel/attack/external_references> , <https://w3id.org/lmodel/attack/granular_markings> , <https://w3id.org/lmodel/attack/kill_chain_phases> , <https://w3id.org/lmodel/attack/labels> , <https://w3id.org/lmodel/attack/lang> , <https://w3id.org/lmodel/attack/object_marking_refs> , <https://w3id.org/lmodel/attack/revoked> , <https://w3id.org/lmodel/attack/tool_types> , <https://w3id.org/lmodel/attack/tool_version> .
 <https://w3id.org/lmodel/attack/StixToolType> skos:inScheme "https://w3id.org/lmodel/stix/stix_vocabularies"^^xsd:anyURI ;
-	linkml:annotations _:c14n409 , _:c14n507 ;
+	linkml:annotations _:c14n410 , _:c14n508 ;
 	linkml:definition_uri "https://w3id.org/lmodel/stix/StixToolType"^^xsd:anyURI ;
 	linkml:description "Categories of tool that may be used to perform attacks. An open vocabulary: a slot that names it also takes any other string." ;
 	linkml:permissible_values <https://w3id.org/lmodel/attack/credential-exploitation> , <https://w3id.org/lmodel/attack/denial-of-service> , <https://w3id.org/lmodel/attack/exploitation> , <https://w3id.org/lmodel/attack/information-gathering> , <https://w3id.org/lmodel/attack/network-capture> , <https://w3id.org/lmodel/attack/remote-access> , <https://w3id.org/lmodel/attack/unknown> , <https://w3id.org/lmodel/attack/vulnerability-scanning> .
@@ -6240,7 +6240,7 @@
 	linkml:class_uri "https://w3id.org/lmodel/stix/StixUnixAccountExtension"^^xsd:anyURI ;
 	linkml:definition_uri "https://w3id.org/lmodel/stix/StixUnixAccountExtension"^^xsd:anyURI ;
 	linkml:description "The UNIX account extension of a user account: its group, its other groups, its home directory and its shell." ;
-	linkml:slot_usage _:c14n477 ;
+	linkml:slot_usage _:c14n478 ;
 	linkml:slots <https://w3id.org/lmodel/attack/gid> , <https://w3id.org/lmodel/attack/groups> , <https://w3id.org/lmodel/attack/home_dir> , <https://w3id.org/lmodel/attack/shell> .
 <https://w3id.org/lmodel/attack/StixUrl> a linkml:ClassDefinition ;
 	skos:closeMatch "uco-observable:URL"^^xsd:anyURI ;
@@ -6305,7 +6305,7 @@
 	skos:closeMatch "uco-observable:UserAccount"^^xsd:anyURI ;
 	skos:inScheme "https://w3id.org/lmodel/stix/stix_sco"^^xsd:anyURI ;
 	linkml:annotations _:c14n69 ;
-	linkml:any_of _:c14n110 , _:c14n153 , _:c14n194 , _:c14n213 , _:c14n254 , _:c14n27 , _:c14n315 , _:c14n341 , _:c14n390 , _:c14n444 , _:c14n469 , _:c14n502 , _:c14n536 , _:c14n539 , _:c14n77 ;
+	linkml:any_of _:c14n110 , _:c14n153 , _:c14n194 , _:c14n213 , _:c14n254 , _:c14n27 , _:c14n315 , _:c14n341 , _:c14n391 , _:c14n445 , _:c14n470 , _:c14n503 , _:c14n536 , _:c14n539 , _:c14n77 ;
 	linkml:class_uri "https://w3id.org/lmodel/stix/StixUserAccount"^^xsd:anyURI ;
 	linkml:definition_uri "https://w3id.org/lmodel/stix/StixUserAccount"^^xsd:anyURI ;
 	linkml:description "The User Account Object represents an instance of any type of user account, including but not limited to operating system, device, messaging service, and social media platform accounts." ;
@@ -6317,7 +6317,7 @@
 	linkml:class_uri "https://w3id.org/lmodel/stix/StixUserAccountExtensions"^^xsd:anyURI ;
 	linkml:definition_uri "https://w3id.org/lmodel/stix/StixUserAccountExtensions"^^xsd:anyURI ;
 	linkml:description "The extensions of a user account: the predefined unix-account-ext, and extensions that an extension definition defines." ;
-	linkml:extra_slots _:c14n479 ;
+	linkml:extra_slots _:c14n480 ;
 	linkml:slot_usage _:c14n335 .
 <https://w3id.org/lmodel/attack/StixUserAccount_extensions> a linkml:SlotDefinition ;
 	skos:inScheme "https://w3id.org/lmodel/stix/stix_core"^^xsd:anyURI ;
@@ -6371,7 +6371,7 @@
 	linkml:usage_slot_name "type" .
 <https://w3id.org/lmodel/attack/StixVulnerability> a linkml:ClassDefinition ;
 	skos:inScheme "https://w3id.org/lmodel/stix/stix_sdo"^^xsd:anyURI ;
-	linkml:annotations _:c14n424 ;
+	linkml:annotations _:c14n425 ;
 	linkml:class_uri "https://w3id.org/lmodel/stix/StixVulnerability"^^xsd:anyURI ;
 	linkml:definition_uri "https://w3id.org/lmodel/stix/StixVulnerability"^^xsd:anyURI ;
 	linkml:description "A Vulnerability is a mistake in software that can be directly used by a hacker to gain access to a system or network." ;
@@ -6429,7 +6429,7 @@
 	linkml:slot_uri "https://w3id.org/lmodel/stix/type"^^xsd:anyURI ;
 	linkml:usage_slot_name "type" .
 <https://w3id.org/lmodel/attack/StixWindowsIntegrityLevel> skos:inScheme "https://w3id.org/lmodel/stix/stix_vocabularies"^^xsd:anyURI ;
-	linkml:annotations _:c14n398 , _:c14n455 ;
+	linkml:annotations _:c14n399 , _:c14n456 ;
 	linkml:definition_uri "https://w3id.org/lmodel/stix/StixWindowsIntegrityLevel"^^xsd:anyURI ;
 	linkml:description "Windows integrity levels. A closed enumeration: no other value is valid." ;
 	linkml:permissible_values <https://w3id.org/lmodel/attack/high> , <https://w3id.org/lmodel/attack/low> , <https://w3id.org/lmodel/attack/medium> , <https://w3id.org/lmodel/attack/system> .
@@ -6437,7 +6437,7 @@
 	skos:closeMatch "uco-observable:WindowsPEBinaryFileFacet"^^xsd:anyURI ;
 	skos:inScheme "https://w3id.org/lmodel/stix/stix_sco"^^xsd:anyURI ;
 	linkml:annotations _:c14n93 ;
-	linkml:any_of _:c14n111 , _:c14n165 , _:c14n166 , _:c14n185 , _:c14n237 , _:c14n279 , _:c14n337 , _:c14n436 , _:c14n450 , _:c14n90 , _:c14n95 ;
+	linkml:any_of _:c14n111 , _:c14n165 , _:c14n166 , _:c14n185 , _:c14n237 , _:c14n279 , _:c14n337 , _:c14n437 , _:c14n451 , _:c14n90 , _:c14n95 ;
 	linkml:class_uri "https://w3id.org/lmodel/stix/StixWindowsPeBinaryExtension"^^xsd:anyURI ;
 	linkml:definition_uri "https://w3id.org/lmodel/stix/StixWindowsPeBinaryExtension"^^xsd:anyURI ;
 	linkml:description "The Windows PE Binary File extension specifies a default extension for capturing properties specific to Windows portable executable (PE) files." ;
@@ -6447,7 +6447,7 @@
 	skos:inScheme "https://w3id.org/lmodel/stix/stix_sco"^^xsd:anyURI ;
 	skos:mappingRelation "https://w3id.org/lmodel/stix/pe_type"^^xsd:anyURI ;
 	skos:prefLabel "pe_type" ;
-	linkml:any_of _:c14n132 , _:c14n412 ;
+	linkml:any_of _:c14n132 , _:c14n413 ;
 	linkml:definition_uri "https://w3id.org/lmodel/stix/pe_type"^^xsd:anyURI ;
 	linkml:description "The type of the PE binary, such as exe or dll." ;
 	linkml:domain <https://w3id.org/lmodel/attack/StixWindowsPeBinaryExtension> ;
@@ -6467,7 +6467,7 @@
 <https://w3id.org/lmodel/attack/StixWindowsPeOptionalHeader> a linkml:ClassDefinition ;
 	skos:closeMatch "uco-observable:WindowsPEOptionalHeader"^^xsd:anyURI ;
 	skos:inScheme "https://w3id.org/lmodel/stix/stix_sco"^^xsd:anyURI ;
-	linkml:any_of _:c14n128 , _:c14n137 , _:c14n16 , _:c14n164 , _:c14n168 , _:c14n181 , _:c14n193 , _:c14n200 , _:c14n208 , _:c14n226 , _:c14n234 , _:c14n269 , _:c14n282 , _:c14n310 , _:c14n334 , _:c14n347 , _:c14n358 , _:c14n369 , _:c14n375 , _:c14n393 , _:c14n395 , _:c14n399 , _:c14n40 , _:c14n487 , _:c14n495 , _:c14n570 , _:c14n58 , _:c14n580 , _:c14n588 , _:c14n64 , _:c14n79 ;
+	linkml:any_of _:c14n128 , _:c14n137 , _:c14n16 , _:c14n164 , _:c14n168 , _:c14n181 , _:c14n193 , _:c14n200 , _:c14n208 , _:c14n226 , _:c14n234 , _:c14n269 , _:c14n282 , _:c14n310 , _:c14n334 , _:c14n347 , _:c14n358 , _:c14n370 , _:c14n376 , _:c14n394 , _:c14n396 , _:c14n40 , _:c14n400 , _:c14n488 , _:c14n496 , _:c14n570 , _:c14n58 , _:c14n580 , _:c14n588 , _:c14n64 , _:c14n79 ;
 	linkml:class_uri "https://w3id.org/lmodel/stix/StixWindowsPeOptionalHeader"^^xsd:anyURI ;
 	linkml:definition_uri "https://w3id.org/lmodel/stix/StixWindowsPeOptionalHeader"^^xsd:anyURI ;
 	linkml:description "The optional header of a Windows PE binary." ;
@@ -6508,7 +6508,7 @@
 	linkml:slot_usage _:c14n106 ;
 	linkml:slots <https://w3id.org/lmodel/attack/aslr_enabled> , <https://w3id.org/lmodel/attack/dep_enabled> , <https://w3id.org/lmodel/attack/integrity_level> , <https://w3id.org/lmodel/attack/owner_sid> , <https://w3id.org/lmodel/attack/priority> , <https://w3id.org/lmodel/attack/startup_info> , <https://w3id.org/lmodel/attack/window_title> .
 <https://w3id.org/lmodel/attack/StixWindowsRegistryDatatype> skos:inScheme "https://w3id.org/lmodel/stix/stix_vocabularies"^^xsd:anyURI ;
-	linkml:annotations _:c14n380 , _:c14n512 ;
+	linkml:annotations _:c14n381 , _:c14n512 ;
 	linkml:definition_uri "https://w3id.org/lmodel/stix/StixWindowsRegistryDatatype"^^xsd:anyURI ;
 	linkml:description "Data types of a Windows registry value. A closed enumeration: no other value is valid." ;
 	linkml:permissible_values <https://w3id.org/lmodel/attack/REG_BINARY> , <https://w3id.org/lmodel/attack/REG_DWORD> , <https://w3id.org/lmodel/attack/REG_DWORD_BIG_ENDIAN> , <https://w3id.org/lmodel/attack/REG_DWORD_LITTLE_ENDIAN> , <https://w3id.org/lmodel/attack/REG_EXPAND_SZ> , <https://w3id.org/lmodel/attack/REG_FULL_RESOURCE_DESCRIPTION> , <https://w3id.org/lmodel/attack/REG_INVALID_TYPE> , <https://w3id.org/lmodel/attack/REG_LINK> , <https://w3id.org/lmodel/attack/REG_MULTI_SZ> , <https://w3id.org/lmodel/attack/REG_NONE> , <https://w3id.org/lmodel/attack/REG_QWORD> , <https://w3id.org/lmodel/attack/REG_RESOURCE_LIST> , <https://w3id.org/lmodel/attack/REG_RESOURCE_REQUIREMENTS_LIST> , <https://w3id.org/lmodel/attack/REG_SZ> .
@@ -6521,7 +6521,7 @@
 	linkml:definition_uri "https://w3id.org/lmodel/stix/StixWindowsRegistryKey"^^xsd:anyURI ;
 	linkml:description "The Registry Key Object represents the properties of a Windows registry key." ;
 	linkml:is_a <https://w3id.org/lmodel/attack/StixCyberObservableObject> ;
-	linkml:slot_usage _:c14n445 ;
+	linkml:slot_usage _:c14n446 ;
 	linkml:slots <https://w3id.org/lmodel/attack/StixWindowsRegistryKey_id> , <https://w3id.org/lmodel/attack/StixWindowsRegistryKey_type> , <https://w3id.org/lmodel/attack/creator_user_ref> , <https://w3id.org/lmodel/attack/defanged> , <https://w3id.org/lmodel/attack/extensions> , <https://w3id.org/lmodel/attack/granular_markings> , <https://w3id.org/lmodel/attack/key> , <https://w3id.org/lmodel/attack/modified_time> , <https://w3id.org/lmodel/attack/number_of_subkeys> , <https://w3id.org/lmodel/attack/object_marking_refs> , <https://w3id.org/lmodel/attack/spec_version> , <https://w3id.org/lmodel/attack/values> .
 <https://w3id.org/lmodel/attack/StixWindowsRegistryKey_id> a linkml:SlotDefinition ;
 	skos:inScheme "https://w3id.org/lmodel/stix/stix_core"^^xsd:anyURI ;
@@ -6560,24 +6560,24 @@
 <https://w3id.org/lmodel/attack/StixWindowsRegistryValue> a linkml:ClassDefinition ;
 	skos:closeMatch "uco-observable:WindowsRegistryValue"^^xsd:anyURI ;
 	skos:inScheme "https://w3id.org/lmodel/stix/stix_sco"^^xsd:anyURI ;
-	linkml:any_of _:c14n12 , _:c14n485 , _:c14n514 ;
+	linkml:any_of _:c14n12 , _:c14n486 , _:c14n514 ;
 	linkml:class_uri "https://w3id.org/lmodel/stix/StixWindowsRegistryValue"^^xsd:anyURI ;
 	linkml:definition_uri "https://w3id.org/lmodel/stix/StixWindowsRegistryValue"^^xsd:anyURI ;
 	linkml:description "A value found under a Windows registry key." ;
-	linkml:slot_usage _:c14n366 ;
+	linkml:slot_usage _:c14n367 ;
 	linkml:slots <https://w3id.org/lmodel/attack/data> , <https://w3id.org/lmodel/attack/data_type> , <https://w3id.org/lmodel/attack/name> .
 <https://w3id.org/lmodel/attack/StixWindowsServiceExtension> a linkml:ClassDefinition ;
 	skos:closeMatch "uco-observable:WindowsServiceFacet"^^xsd:anyURI ;
 	skos:inScheme "https://w3id.org/lmodel/stix/stix_sco"^^xsd:anyURI ;
 	linkml:annotations _:c14n253 ;
-	linkml:any_of _:c14n108 , _:c14n184 , _:c14n323 , _:c14n373 , _:c14n441 , _:c14n46 , _:c14n467 , _:c14n54 ;
+	linkml:any_of _:c14n108 , _:c14n184 , _:c14n323 , _:c14n374 , _:c14n442 , _:c14n46 , _:c14n468 , _:c14n54 ;
 	linkml:class_uri "https://w3id.org/lmodel/stix/StixWindowsServiceExtension"^^xsd:anyURI ;
 	linkml:definition_uri "https://w3id.org/lmodel/stix/StixWindowsServiceExtension"^^xsd:anyURI ;
 	linkml:description "The Windows Service extension specifies a default extension for capturing properties specific to Windows services." ;
 	linkml:slot_usage _:c14n585 ;
 	linkml:slots <https://w3id.org/lmodel/attack/descriptions> , <https://w3id.org/lmodel/attack/display_name> , <https://w3id.org/lmodel/attack/group_name> , <https://w3id.org/lmodel/attack/service_dll_refs> , <https://w3id.org/lmodel/attack/service_name> , <https://w3id.org/lmodel/attack/service_status> , <https://w3id.org/lmodel/attack/service_type> , <https://w3id.org/lmodel/attack/start_type> .
 <https://w3id.org/lmodel/attack/StixWindowsServiceStartType> skos:inScheme "https://w3id.org/lmodel/stix/stix_vocabularies"^^xsd:anyURI ;
-	linkml:annotations _:c14n256 , _:c14n389 ;
+	linkml:annotations _:c14n256 , _:c14n390 ;
 	linkml:definition_uri "https://w3id.org/lmodel/stix/StixWindowsServiceStartType"^^xsd:anyURI ;
 	linkml:description "Start types of a Windows service. A closed enumeration: no other value is valid." ;
 	linkml:permissible_values <https://w3id.org/lmodel/attack/SERVICE_AUTO_START> , <https://w3id.org/lmodel/attack/SERVICE_BOOT_START> , <https://w3id.org/lmodel/attack/SERVICE_DEMAND_START> , <https://w3id.org/lmodel/attack/SERVICE_DISABLED> , <https://w3id.org/lmodel/attack/SERVICE_SYSTEM_ALERT> .
@@ -6595,7 +6595,7 @@
 	skos:closeMatch "uco-observable:X509Certificate"^^xsd:anyURI ;
 	skos:inScheme "https://w3id.org/lmodel/stix/stix_sco"^^xsd:anyURI ;
 	linkml:annotations _:c14n159 ;
-	linkml:any_of _:c14n10 , _:c14n152 , _:c14n155 , _:c14n196 , _:c14n211 , _:c14n248 , _:c14n32 , _:c14n387 , _:c14n454 , _:c14n475 , _:c14n50 , _:c14n541 , _:c14n75 ;
+	linkml:any_of _:c14n10 , _:c14n152 , _:c14n155 , _:c14n196 , _:c14n211 , _:c14n248 , _:c14n32 , _:c14n388 , _:c14n455 , _:c14n476 , _:c14n50 , _:c14n541 , _:c14n75 ;
 	linkml:class_uri "https://w3id.org/lmodel/stix/StixX509Certificate"^^xsd:anyURI ;
 	linkml:definition_uri "https://w3id.org/lmodel/stix/StixX509Certificate"^^xsd:anyURI ;
 	linkml:description "The X509 Certificate Object represents the properties of an X.509 certificate." ;
@@ -6639,7 +6639,7 @@
 <https://w3id.org/lmodel/attack/StixX509V3Extensions> a linkml:ClassDefinition ;
 	skos:closeMatch "uco-observable:X509V3ExtensionsFacet"^^xsd:anyURI ;
 	skos:inScheme "https://w3id.org/lmodel/stix/stix_sco"^^xsd:anyURI ;
-	linkml:any_of _:c14n158 , _:c14n203 , _:c14n262 , _:c14n306 , _:c14n363 , _:c14n381 , _:c14n404 , _:c14n407 , _:c14n427 , _:c14n431 , _:c14n45 , _:c14n510 , _:c14n558 , _:c14n573 , _:c14n68 , _:c14n85 ;
+	linkml:any_of _:c14n158 , _:c14n203 , _:c14n262 , _:c14n306 , _:c14n364 , _:c14n382 , _:c14n405 , _:c14n408 , _:c14n428 , _:c14n432 , _:c14n45 , _:c14n510 , _:c14n558 , _:c14n573 , _:c14n68 , _:c14n85 ;
 	linkml:class_uri "https://w3id.org/lmodel/stix/StixX509V3Extensions"^^xsd:anyURI ;
 	linkml:definition_uri "https://w3id.org/lmodel/stix/StixX509V3Extensions"^^xsd:anyURI ;
 	linkml:description "The standard X.509 v3 extensions of a certificate." ;
@@ -6707,7 +6707,7 @@
 <https://w3id.org/lmodel/attack/account_type> a linkml:SlotDefinition ;
 	skos:inScheme "https://w3id.org/lmodel/stix/stix_sco"^^xsd:anyURI ;
 	skos:mappingRelation "https://w3id.org/lmodel/stix/account_type"^^xsd:anyURI ;
-	linkml:any_of _:c14n392 , _:c14n402 ;
+	linkml:any_of _:c14n393 , _:c14n403 ;
 	linkml:definition_uri "https://w3id.org/lmodel/stix/account_type"^^xsd:anyURI ;
 	linkml:description "The type of the account, such as unix or ldap." ;
 	linkml:domain_of <https://w3id.org/lmodel/attack/StixUserAccount> ;
@@ -6831,7 +6831,7 @@
 <https://w3id.org/lmodel/attack/architecture_execution_envs> a linkml:SlotDefinition ;
 	skos:inScheme "https://w3id.org/lmodel/stix/stix_sdo"^^xsd:anyURI ;
 	skos:mappingRelation "https://w3id.org/lmodel/stix/architecture_execution_envs"^^xsd:anyURI ;
-	linkml:any_of _:c14n250 , _:c14n489 ;
+	linkml:any_of _:c14n250 , _:c14n490 ;
 	linkml:definition_uri "https://w3id.org/lmodel/stix/architecture_execution_envs"^^xsd:anyURI ;
 	linkml:description "The processor architectures, such as x86 or ARM, that the malware runs on." ;
 	linkml:domain_of <https://w3id.org/lmodel/attack/StixMalware> ;
@@ -6867,7 +6867,7 @@
 	rdfs:seeAlso "https://attack.mitre.org/resources/versions/"^^xsd:anyURI , "https://lmodel.github.io/attack"^^xsd:anyURI , "https://mitre-attack.github.io/attack-data-model/schemas/"^^xsd:anyURI ;
 	skos:note "Some of the ADM's rules are beyond the validator, such as the order of a list or a rule across a bundle. tests/attack_rules.py checks them over the examples and the bundles, and docs/index.md lists them; the annotations attack_id_pattern, attack_domains, attack_excluded_domains and attack_tactic give the values those rules read." , "The ATT&CK Data Model (ADM), mitre-attack/attack-data-model, defines the STIX extensions ATT&CK uses. MITRE marks every release of its v4.11 line as a pre-release, published under npm's next tag, while npm's latest is v4.10.1. The schema follows v4.11.7 all the same, because the schema fixes of v4.11.1 to v4.11.6 match the v20.0 data, which post-dates them." , "The schema follows the data MITRE publishes. Where the v20.0 data departs from the ADM, the schema accepts the data, and tests/test_upstream.py lists each departure with its reason." , "The version is the ATT&CK release the schema renders, and source is that release of mitre-attack/attack-stix-data, at the commit in the annotations. tests/data/attack-stix-data/manifest.json pins its bundles by hash, and scripts/check_upstream_release.py reports a newer release." ;
 	sh:declare _:c14n284 , _:c14n3 , _:c14n546 ;
-	linkml:annotations _:c14n178 , _:c14n205 , _:c14n352 , _:c14n370 , _:c14n468 , _:c14n508 ;
+	linkml:annotations _:c14n178 , _:c14n205 , _:c14n352 , _:c14n362 , _:c14n371 , _:c14n469 ;
 	linkml:classes <https://w3id.org/lmodel/attack/AttackAnalytic> , <https://w3id.org/lmodel/attack/AttackAsset> , <https://w3id.org/lmodel/attack/AttackBundle> , <https://w3id.org/lmodel/attack/AttackCampaign> , <https://w3id.org/lmodel/attack/AttackCollection> , <https://w3id.org/lmodel/attack/AttackDataComponent> , <https://w3id.org/lmodel/attack/AttackDataSource> , <https://w3id.org/lmodel/attack/AttackDetectionStrategy> , <https://w3id.org/lmodel/attack/AttackGroup> , <https://w3id.org/lmodel/attack/AttackIdentity> , <https://w3id.org/lmodel/attack/AttackKillChainPhase> , <https://w3id.org/lmodel/attack/AttackLogSource> , <https://w3id.org/lmodel/attack/AttackLogSourceReference> , <https://w3id.org/lmodel/attack/AttackMalware> , <https://w3id.org/lmodel/attack/AttackMarkingDefinition> , <https://w3id.org/lmodel/attack/AttackMatrix> , <https://w3id.org/lmodel/attack/AttackMitigation> , <https://w3id.org/lmodel/attack/AttackMutableElement> , <https://w3id.org/lmodel/attack/AttackObjectVersionReference> , <https://w3id.org/lmodel/attack/AttackRelatedAsset> , <https://w3id.org/lmodel/attack/AttackRelationship> , <https://w3id.org/lmodel/attack/AttackTactic> , <https://w3id.org/lmodel/attack/AttackTechnique> , <https://w3id.org/lmodel/attack/AttackTool> , <https://w3id.org/lmodel/attack/StixAlternateDataStream> , <https://w3id.org/lmodel/attack/StixArchiveExtension> , <https://w3id.org/lmodel/attack/StixArtifact> , <https://w3id.org/lmodel/attack/StixAttackPattern> , <https://w3id.org/lmodel/attack/StixAutonomousSystem> , <https://w3id.org/lmodel/attack/StixBundle> , <https://w3id.org/lmodel/attack/StixCampaign> , <https://w3id.org/lmodel/attack/StixCommonObject> , <https://w3id.org/lmodel/attack/StixCourseOfAction> , <https://w3id.org/lmodel/attack/StixCyberObservableObject> , <https://w3id.org/lmodel/attack/StixDictionary> , <https://w3id.org/lmodel/attack/StixDirectory> , <https://w3id.org/lmodel/attack/StixDomainName> , <https://w3id.org/lmodel/attack/StixDomainObject> , <https://w3id.org/lmodel/attack/StixEmailAddress> , <https://w3id.org/lmodel/attack/StixEmailMessage> , <https://w3id.org/lmodel/attack/StixExifTags> , <https://w3id.org/lmodel/attack/StixExtension> , <https://w3id.org/lmodel/attack/StixExtensionDefinition> , <https://w3id.org/lmodel/attack/StixExtensions> , <https://w3id.org/lmodel/attack/StixExternalReference> , <https://w3id.org/lmodel/attack/StixFile> , <https://w3id.org/lmodel/attack/StixFileExtensions> , <https://w3id.org/lmodel/attack/StixGranularMarking> , <https://w3id.org/lmodel/attack/StixGrouping> , <https://w3id.org/lmodel/attack/StixHashes> , <https://w3id.org/lmodel/attack/StixHttpRequestExtension> , <https://w3id.org/lmodel/attack/StixIcmpExtension> , <https://w3id.org/lmodel/attack/StixIdentity> , <https://w3id.org/lmodel/attack/StixIncident> , <https://w3id.org/lmodel/attack/StixIndicator> , <https://w3id.org/lmodel/attack/StixInfrastructure> , <https://w3id.org/lmodel/attack/StixIntrusionSet> , <https://w3id.org/lmodel/attack/StixIpv4Address> , <https://w3id.org/lmodel/attack/StixIpv6Address> , <https://w3id.org/lmodel/attack/StixKillChainPhase> , <https://w3id.org/lmodel/attack/StixLanguageContent> , <https://w3id.org/lmodel/attack/StixLanguageContents> , <https://w3id.org/lmodel/attack/StixLocation> , <https://w3id.org/lmodel/attack/StixMacAddress> , <https://w3id.org/lmodel/attack/StixMalware> , <https://w3id.org/lmodel/attack/StixMalwareAnalysis> , <https://w3id.org/lmodel/attack/StixMarkingDefinition> , <https://w3id.org/lmodel/attack/StixMimePart> , <https://w3id.org/lmodel/attack/StixMutex> , <https://w3id.org/lmodel/attack/StixNetworkTraffic> , <https://w3id.org/lmodel/attack/StixNetworkTrafficExtensions> , <https://w3id.org/lmodel/attack/StixNote> , <https://w3id.org/lmodel/attack/StixNtfsExtension> , <https://w3id.org/lmodel/attack/StixObject> , <https://w3id.org/lmodel/attack/StixObservedData> , <https://w3id.org/lmodel/attack/StixObservedObjects> , <https://w3id.org/lmodel/attack/StixOpinion> , <https://w3id.org/lmodel/attack/StixPdfDocumentInfo> , <https://w3id.org/lmodel/attack/StixPdfExtension> , <https://w3id.org/lmodel/attack/StixProcess> , <https://w3id.org/lmodel/attack/StixProcessExtensions> , <https://w3id.org/lmodel/attack/StixRasterImageExtension> , <https://w3id.org/lmodel/attack/StixRelationship> , <https://w3id.org/lmodel/attack/StixRelationshipObject> , <https://w3id.org/lmodel/attack/StixReport> , <https://w3id.org/lmodel/attack/StixSighting> , <https://w3id.org/lmodel/attack/StixSocketExtension> , <https://w3id.org/lmodel/attack/StixSocketOptions> , <https://w3id.org/lmodel/attack/StixSoftware> , <https://w3id.org/lmodel/attack/StixStatementMarking> , <https://w3id.org/lmodel/attack/StixTcpExtension> , <https://w3id.org/lmodel/attack/StixThreatActor> , <https://w3id.org/lmodel/attack/StixTlpMarking> , <https://w3id.org/lmodel/attack/StixTool> , <https://w3id.org/lmodel/attack/StixUnixAccountExtension> , <https://w3id.org/lmodel/attack/StixUrl> , <https://w3id.org/lmodel/attack/StixUserAccount> , <https://w3id.org/lmodel/attack/StixUserAccountExtensions> , <https://w3id.org/lmodel/attack/StixVulnerability> , <https://w3id.org/lmodel/attack/StixWindowsPeBinaryExtension> , <https://w3id.org/lmodel/attack/StixWindowsPeOptionalHeader> , <https://w3id.org/lmodel/attack/StixWindowsPeSection> , <https://w3id.org/lmodel/attack/StixWindowsProcessExtension> , <https://w3id.org/lmodel/attack/StixWindowsRegistryKey> , <https://w3id.org/lmodel/attack/StixWindowsRegistryValue> , <https://w3id.org/lmodel/attack/StixWindowsServiceExtension> , <https://w3id.org/lmodel/attack/StixX509Certificate> , <https://w3id.org/lmodel/attack/StixX509V3Extensions> ;
 	linkml:default_prefix "attack" ;
 	linkml:default_range <https://w3id.org/lmodel/attack/string> ;
@@ -6878,7 +6878,7 @@
 	linkml:metamodel_version "1.12.0" ;
 	linkml:slots <https://w3id.org/lmodel/attack/AttackAnalytic_created_by_ref> , <https://w3id.org/lmodel/attack/AttackAnalytic_description> , <https://w3id.org/lmodel/attack/AttackAnalytic_external_references> , <https://w3id.org/lmodel/attack/AttackAnalytic_id> , <https://w3id.org/lmodel/attack/AttackAnalytic_name> , <https://w3id.org/lmodel/attack/AttackAnalytic_object_marking_refs> , <https://w3id.org/lmodel/attack/AttackAnalytic_type> , <https://w3id.org/lmodel/attack/AttackAnalytic_x_mitre_attack_spec_version> , <https://w3id.org/lmodel/attack/AttackAnalytic_x_mitre_domains> , <https://w3id.org/lmodel/attack/AttackAnalytic_x_mitre_platforms> , <https://w3id.org/lmodel/attack/AttackAnalytic_x_mitre_version> , <https://w3id.org/lmodel/attack/AttackAsset_created_by_ref> , <https://w3id.org/lmodel/attack/AttackAsset_external_references> , <https://w3id.org/lmodel/attack/AttackAsset_id> , <https://w3id.org/lmodel/attack/AttackAsset_name> , <https://w3id.org/lmodel/attack/AttackAsset_object_marking_refs> , <https://w3id.org/lmodel/attack/AttackAsset_type> , <https://w3id.org/lmodel/attack/AttackAsset_x_mitre_attack_spec_version> , <https://w3id.org/lmodel/attack/AttackAsset_x_mitre_domains> , <https://w3id.org/lmodel/attack/AttackAsset_x_mitre_version> , <https://w3id.org/lmodel/attack/AttackCampaign_aliases> , <https://w3id.org/lmodel/attack/AttackCampaign_created_by_ref> , <https://w3id.org/lmodel/attack/AttackCampaign_description> , <https://w3id.org/lmodel/attack/AttackCampaign_external_references> , <https://w3id.org/lmodel/attack/AttackCampaign_first_seen> , <https://w3id.org/lmodel/attack/AttackCampaign_last_seen> , <https://w3id.org/lmodel/attack/AttackCampaign_object_marking_refs> , <https://w3id.org/lmodel/attack/AttackCampaign_revoked> , <https://w3id.org/lmodel/attack/AttackCampaign_x_mitre_attack_spec_version> , <https://w3id.org/lmodel/attack/AttackCampaign_x_mitre_domains> , <https://w3id.org/lmodel/attack/AttackCampaign_x_mitre_first_seen_citation> , <https://w3id.org/lmodel/attack/AttackCampaign_x_mitre_last_seen_citation> , <https://w3id.org/lmodel/attack/AttackCampaign_x_mitre_modified_by_ref> , <https://w3id.org/lmodel/attack/AttackCampaign_x_mitre_version> , <https://w3id.org/lmodel/attack/AttackCollection_created_by_ref> , <https://w3id.org/lmodel/attack/AttackCollection_description> , <https://w3id.org/lmodel/attack/AttackCollection_id> , <https://w3id.org/lmodel/attack/AttackCollection_name> , <https://w3id.org/lmodel/attack/AttackCollection_object_marking_refs> , <https://w3id.org/lmodel/attack/AttackCollection_type> , <https://w3id.org/lmodel/attack/AttackCollection_x_mitre_attack_spec_version> , <https://w3id.org/lmodel/attack/AttackCollection_x_mitre_contents> , <https://w3id.org/lmodel/attack/AttackCollection_x_mitre_version> , <https://w3id.org/lmodel/attack/AttackDataComponent_created_by_ref> , <https://w3id.org/lmodel/attack/AttackDataComponent_description> , <https://w3id.org/lmodel/attack/AttackDataComponent_id> , <https://w3id.org/lmodel/attack/AttackDataComponent_name> , <https://w3id.org/lmodel/attack/AttackDataComponent_object_marking_refs> , <https://w3id.org/lmodel/attack/AttackDataComponent_type> , <https://w3id.org/lmodel/attack/AttackDataComponent_x_mitre_attack_spec_version> , <https://w3id.org/lmodel/attack/AttackDataComponent_x_mitre_domains> , <https://w3id.org/lmodel/attack/AttackDataComponent_x_mitre_modified_by_ref> , <https://w3id.org/lmodel/attack/AttackDataComponent_x_mitre_version> , <https://w3id.org/lmodel/attack/AttackDataSource_created_by_ref> , <https://w3id.org/lmodel/attack/AttackDataSource_description> , <https://w3id.org/lmodel/attack/AttackDataSource_external_references> , <https://w3id.org/lmodel/attack/AttackDataSource_id> , <https://w3id.org/lmodel/attack/AttackDataSource_name> , <https://w3id.org/lmodel/attack/AttackDataSource_object_marking_refs> , <https://w3id.org/lmodel/attack/AttackDataSource_type> , <https://w3id.org/lmodel/attack/AttackDataSource_x_mitre_attack_spec_version> , <https://w3id.org/lmodel/attack/AttackDataSource_x_mitre_collection_layers> , <https://w3id.org/lmodel/attack/AttackDataSource_x_mitre_domains> , <https://w3id.org/lmodel/attack/AttackDataSource_x_mitre_modified_by_ref> , <https://w3id.org/lmodel/attack/AttackDataSource_x_mitre_version> , <https://w3id.org/lmodel/attack/AttackDetectionStrategy_created_by_ref> , <https://w3id.org/lmodel/attack/AttackDetectionStrategy_external_references> , <https://w3id.org/lmodel/attack/AttackDetectionStrategy_id> , <https://w3id.org/lmodel/attack/AttackDetectionStrategy_name> , <https://w3id.org/lmodel/attack/AttackDetectionStrategy_object_marking_refs> , <https://w3id.org/lmodel/attack/AttackDetectionStrategy_type> , <https://w3id.org/lmodel/attack/AttackDetectionStrategy_x_mitre_analytic_refs> , <https://w3id.org/lmodel/attack/AttackDetectionStrategy_x_mitre_attack_spec_version> , <https://w3id.org/lmodel/attack/AttackDetectionStrategy_x_mitre_domains> , <https://w3id.org/lmodel/attack/AttackDetectionStrategy_x_mitre_modified_by_ref> , <https://w3id.org/lmodel/attack/AttackDetectionStrategy_x_mitre_version> , <https://w3id.org/lmodel/attack/AttackGroup_external_references> , <https://w3id.org/lmodel/attack/AttackGroup_x_mitre_attack_spec_version> , <https://w3id.org/lmodel/attack/AttackGroup_x_mitre_domains> , <https://w3id.org/lmodel/attack/AttackGroup_x_mitre_version> , <https://w3id.org/lmodel/attack/AttackIdentity_identity_class> , <https://w3id.org/lmodel/attack/AttackIdentity_object_marking_refs> , <https://w3id.org/lmodel/attack/AttackIdentity_x_mitre_attack_spec_version> , <https://w3id.org/lmodel/attack/AttackKillChainPhase_kill_chain_name> , <https://w3id.org/lmodel/attack/AttackKillChainPhase_phase_name> , <https://w3id.org/lmodel/attack/AttackLogSourceReference_channel> , <https://w3id.org/lmodel/attack/AttackLogSourceReference_name> , <https://w3id.org/lmodel/attack/AttackLogSourceReference_x_mitre_data_component_ref> , <https://w3id.org/lmodel/attack/AttackLogSource_channel> , <https://w3id.org/lmodel/attack/AttackLogSource_name> , <https://w3id.org/lmodel/attack/AttackMalware_created_by_ref> , <https://w3id.org/lmodel/attack/AttackMalware_description> , <https://w3id.org/lmodel/attack/AttackMalware_external_references> , <https://w3id.org/lmodel/attack/AttackMalware_x_mitre_attack_spec_version> , <https://w3id.org/lmodel/attack/AttackMalware_x_mitre_domains> , <https://w3id.org/lmodel/attack/AttackMalware_x_mitre_modified_by_ref> , <https://w3id.org/lmodel/attack/AttackMalware_x_mitre_old_attack_id> , <https://w3id.org/lmodel/attack/AttackMalware_x_mitre_version> , <https://w3id.org/lmodel/attack/AttackMarkingDefinition_created_by_ref> , <https://w3id.org/lmodel/attack/AttackMarkingDefinition_definition_type> , <https://w3id.org/lmodel/attack/AttackMatrix_created_by_ref> , <https://w3id.org/lmodel/attack/AttackMatrix_description> , <https://w3id.org/lmodel/attack/AttackMatrix_external_references> , <https://w3id.org/lmodel/attack/AttackMatrix_id> , <https://w3id.org/lmodel/attack/AttackMatrix_name> , <https://w3id.org/lmodel/attack/AttackMatrix_object_marking_refs> , <https://w3id.org/lmodel/attack/AttackMatrix_tactic_refs> , <https://w3id.org/lmodel/attack/AttackMatrix_type> , <https://w3id.org/lmodel/attack/AttackMatrix_x_mitre_attack_spec_version> , <https://w3id.org/lmodel/attack/AttackMatrix_x_mitre_domains> , <https://w3id.org/lmodel/attack/AttackMatrix_x_mitre_modified_by_ref> , <https://w3id.org/lmodel/attack/AttackMatrix_x_mitre_version> , <https://w3id.org/lmodel/attack/AttackMitigation_created_by_ref> , <https://w3id.org/lmodel/attack/AttackMitigation_description> , <https://w3id.org/lmodel/attack/AttackMitigation_external_references> , <https://w3id.org/lmodel/attack/AttackMitigation_object_marking_refs> , <https://w3id.org/lmodel/attack/AttackMitigation_x_mitre_attack_spec_version> , <https://w3id.org/lmodel/attack/AttackMitigation_x_mitre_domains> , <https://w3id.org/lmodel/attack/AttackMitigation_x_mitre_modified_by_ref> , <https://w3id.org/lmodel/attack/AttackMitigation_x_mitre_old_attack_id> , <https://w3id.org/lmodel/attack/AttackMitigation_x_mitre_version> , <https://w3id.org/lmodel/attack/AttackMutableElement_description> , <https://w3id.org/lmodel/attack/AttackMutableElement_field> , <https://w3id.org/lmodel/attack/AttackObjectVersionReference_object_modified> , <https://w3id.org/lmodel/attack/AttackObjectVersionReference_object_ref> , <https://w3id.org/lmodel/attack/AttackRelatedAsset_description> , <https://w3id.org/lmodel/attack/AttackRelatedAsset_name> , <https://w3id.org/lmodel/attack/AttackRelatedAsset_related_asset_sectors> , <https://w3id.org/lmodel/attack/AttackRelationship_relationship_type> , <https://w3id.org/lmodel/attack/AttackRelationship_x_mitre_attack_spec_version> , <https://w3id.org/lmodel/attack/AttackRelationship_x_mitre_modified_by_ref> , <https://w3id.org/lmodel/attack/AttackTactic_created_by_ref> , <https://w3id.org/lmodel/attack/AttackTactic_description> , <https://w3id.org/lmodel/attack/AttackTactic_external_references> , <https://w3id.org/lmodel/attack/AttackTactic_id> , <https://w3id.org/lmodel/attack/AttackTactic_name> , <https://w3id.org/lmodel/attack/AttackTactic_object_marking_refs> , <https://w3id.org/lmodel/attack/AttackTactic_type> , <https://w3id.org/lmodel/attack/AttackTactic_x_mitre_attack_spec_version> , <https://w3id.org/lmodel/attack/AttackTactic_x_mitre_domains> , <https://w3id.org/lmodel/attack/AttackTactic_x_mitre_modified_by_ref> , <https://w3id.org/lmodel/attack/AttackTactic_x_mitre_shortname> , <https://w3id.org/lmodel/attack/AttackTactic_x_mitre_version> , <https://w3id.org/lmodel/attack/AttackTechnique_external_references> , <https://w3id.org/lmodel/attack/AttackTechnique_kill_chain_phases> , <https://w3id.org/lmodel/attack/AttackTechnique_x_mitre_attack_spec_version> , <https://w3id.org/lmodel/attack/AttackTechnique_x_mitre_domains> , <https://w3id.org/lmodel/attack/AttackTechnique_x_mitre_is_subtechnique> , <https://w3id.org/lmodel/attack/AttackTechnique_x_mitre_version> , <https://w3id.org/lmodel/attack/AttackTool_created_by_ref> , <https://w3id.org/lmodel/attack/AttackTool_description> , <https://w3id.org/lmodel/attack/AttackTool_external_references> , <https://w3id.org/lmodel/attack/AttackTool_x_mitre_attack_spec_version> , <https://w3id.org/lmodel/attack/AttackTool_x_mitre_domains> , <https://w3id.org/lmodel/attack/AttackTool_x_mitre_modified_by_ref> , <https://w3id.org/lmodel/attack/AttackTool_x_mitre_old_attack_id> , <https://w3id.org/lmodel/attack/AttackTool_x_mitre_version> , <https://w3id.org/lmodel/attack/StixAlternateDataStream_name> , <https://w3id.org/lmodel/attack/StixArchiveExtension_contains_refs> , <https://w3id.org/lmodel/attack/StixArtifact_id> , <https://w3id.org/lmodel/attack/StixArtifact_mime_type> , <https://w3id.org/lmodel/attack/StixArtifact_type> , <https://w3id.org/lmodel/attack/StixAttackPattern_id> , <https://w3id.org/lmodel/attack/StixAttackPattern_name> , <https://w3id.org/lmodel/attack/StixAttackPattern_type> , <https://w3id.org/lmodel/attack/StixAutonomousSystem_id> , <https://w3id.org/lmodel/attack/StixAutonomousSystem_number> , <https://w3id.org/lmodel/attack/StixAutonomousSystem_type> , <https://w3id.org/lmodel/attack/StixBundle_id> , <https://w3id.org/lmodel/attack/StixBundle_objects> , <https://w3id.org/lmodel/attack/StixBundle_type> , <https://w3id.org/lmodel/attack/StixCampaign_id> , <https://w3id.org/lmodel/attack/StixCampaign_name> , <https://w3id.org/lmodel/attack/StixCampaign_type> , <https://w3id.org/lmodel/attack/StixCommonObject_created> , <https://w3id.org/lmodel/attack/StixCommonObject_modified> , <https://w3id.org/lmodel/attack/StixCommonObject_spec_version> , <https://w3id.org/lmodel/attack/StixCourseOfAction_id> , <https://w3id.org/lmodel/attack/StixCourseOfAction_name> , <https://w3id.org/lmodel/attack/StixCourseOfAction_type> , <https://w3id.org/lmodel/attack/StixDirectory_contains_refs> , <https://w3id.org/lmodel/attack/StixDirectory_id> , <https://w3id.org/lmodel/attack/StixDirectory_path> , <https://w3id.org/lmodel/attack/StixDirectory_type> , <https://w3id.org/lmodel/attack/StixDomainName_id> , <https://w3id.org/lmodel/attack/StixDomainName_resolves_to_refs> , <https://w3id.org/lmodel/attack/StixDomainName_type> , <https://w3id.org/lmodel/attack/StixDomainName_value> , <https://w3id.org/lmodel/attack/StixEmailAddress_id> , <https://w3id.org/lmodel/attack/StixEmailAddress_type> , <https://w3id.org/lmodel/attack/StixEmailAddress_value> , <https://w3id.org/lmodel/attack/StixEmailMessage_id> , <https://w3id.org/lmodel/attack/StixEmailMessage_is_multipart> , <https://w3id.org/lmodel/attack/StixEmailMessage_type> , <https://w3id.org/lmodel/attack/StixExtensionDefinition_extension_types> , <https://w3id.org/lmodel/attack/StixExtensionDefinition_id> , <https://w3id.org/lmodel/attack/StixExtensionDefinition_name> , <https://w3id.org/lmodel/attack/StixExtensionDefinition_schema> , <https://w3id.org/lmodel/attack/StixExtensionDefinition_type> , <https://w3id.org/lmodel/attack/StixExtensionDefinition_version> , <https://w3id.org/lmodel/attack/StixExtension_extension_type> , <https://w3id.org/lmodel/attack/StixExternalReference_source_name> , <https://w3id.org/lmodel/attack/StixFile_extensions> , <https://w3id.org/lmodel/attack/StixFile_id> , <https://w3id.org/lmodel/attack/StixFile_type> , <https://w3id.org/lmodel/attack/StixGranularMarking_selectors> , <https://w3id.org/lmodel/attack/StixGrouping_context> , <https://w3id.org/lmodel/attack/StixGrouping_id> , <https://w3id.org/lmodel/attack/StixGrouping_object_refs> , <https://w3id.org/lmodel/attack/StixGrouping_type> , <https://w3id.org/lmodel/attack/StixHttpRequestExtension_request_method> , <https://w3id.org/lmodel/attack/StixHttpRequestExtension_request_value> , <https://w3id.org/lmodel/attack/StixIcmpExtension_icmp_code_hex> , <https://w3id.org/lmodel/attack/StixIcmpExtension_icmp_type_hex> , <https://w3id.org/lmodel/attack/StixIdentity_id> , <https://w3id.org/lmodel/attack/StixIdentity_name> , <https://w3id.org/lmodel/attack/StixIdentity_type> , <https://w3id.org/lmodel/attack/StixIncident_id> , <https://w3id.org/lmodel/attack/StixIncident_name> , <https://w3id.org/lmodel/attack/StixIncident_type> , <https://w3id.org/lmodel/attack/StixIndicator_id> , <https://w3id.org/lmodel/attack/StixIndicator_pattern> , <https://w3id.org/lmodel/attack/StixIndicator_pattern_type> , <https://w3id.org/lmodel/attack/StixIndicator_type> , <https://w3id.org/lmodel/attack/StixIndicator_valid_from> , <https://w3id.org/lmodel/attack/StixInfrastructure_id> , <https://w3id.org/lmodel/attack/StixInfrastructure_name> , <https://w3id.org/lmodel/attack/StixInfrastructure_type> , <https://w3id.org/lmodel/attack/StixIntrusionSet_id> , <https://w3id.org/lmodel/attack/StixIntrusionSet_name> , <https://w3id.org/lmodel/attack/StixIntrusionSet_type> , <https://w3id.org/lmodel/attack/StixIpv4Address_id> , <https://w3id.org/lmodel/attack/StixIpv4Address_resolves_to_refs> , <https://w3id.org/lmodel/attack/StixIpv4Address_type> , <https://w3id.org/lmodel/attack/StixIpv4Address_value> , <https://w3id.org/lmodel/attack/StixIpv6Address_id> , <https://w3id.org/lmodel/attack/StixIpv6Address_resolves_to_refs> , <https://w3id.org/lmodel/attack/StixIpv6Address_type> , <https://w3id.org/lmodel/attack/StixIpv6Address_value> , <https://w3id.org/lmodel/attack/StixKillChainPhase_kill_chain_name> , <https://w3id.org/lmodel/attack/StixKillChainPhase_phase_name> , <https://w3id.org/lmodel/attack/StixLanguageContent_contents> , <https://w3id.org/lmodel/attack/StixLanguageContent_id> , <https://w3id.org/lmodel/attack/StixLanguageContent_object_ref> , <https://w3id.org/lmodel/attack/StixLanguageContent_type> , <https://w3id.org/lmodel/attack/StixLocation_id> , <https://w3id.org/lmodel/attack/StixLocation_type> , <https://w3id.org/lmodel/attack/StixMacAddress_id> , <https://w3id.org/lmodel/attack/StixMacAddress_type> , <https://w3id.org/lmodel/attack/StixMacAddress_value> , <https://w3id.org/lmodel/attack/StixMalwareAnalysis_id> , <https://w3id.org/lmodel/attack/StixMalwareAnalysis_product> , <https://w3id.org/lmodel/attack/StixMalwareAnalysis_type> , <https://w3id.org/lmodel/attack/StixMalware_id> , <https://w3id.org/lmodel/attack/StixMalware_is_family> , <https://w3id.org/lmodel/attack/StixMalware_type> , <https://w3id.org/lmodel/attack/StixMarkingDefinition_created> , <https://w3id.org/lmodel/attack/StixMarkingDefinition_id> , <https://w3id.org/lmodel/attack/StixMarkingDefinition_spec_version> , <https://w3id.org/lmodel/attack/StixMarkingDefinition_type> , <https://w3id.org/lmodel/attack/StixMutex_id> , <https://w3id.org/lmodel/attack/StixMutex_name> , <https://w3id.org/lmodel/attack/StixMutex_type> , <https://w3id.org/lmodel/attack/StixNetworkTraffic_extensions> , <https://w3id.org/lmodel/attack/StixNetworkTraffic_id> , <https://w3id.org/lmodel/attack/StixNetworkTraffic_protocols> , <https://w3id.org/lmodel/attack/StixNetworkTraffic_type> , <https://w3id.org/lmodel/attack/StixNote_content> , <https://w3id.org/lmodel/attack/StixNote_id> , <https://w3id.org/lmodel/attack/StixNote_object_refs> , <https://w3id.org/lmodel/attack/StixNote_type> , <https://w3id.org/lmodel/attack/StixObservedData_first_observed> , <https://w3id.org/lmodel/attack/StixObservedData_id> , <https://w3id.org/lmodel/attack/StixObservedData_last_observed> , <https://w3id.org/lmodel/attack/StixObservedData_number_observed> , <https://w3id.org/lmodel/attack/StixObservedData_object_refs> , <https://w3id.org/lmodel/attack/StixObservedData_objects> , <https://w3id.org/lmodel/attack/StixObservedData_type> , <https://w3id.org/lmodel/attack/StixOpinion_id> , <https://w3id.org/lmodel/attack/StixOpinion_object_refs> , <https://w3id.org/lmodel/attack/StixOpinion_opinion> , <https://w3id.org/lmodel/attack/StixOpinion_type> , <https://w3id.org/lmodel/attack/StixProcess_extensions> , <https://w3id.org/lmodel/attack/StixProcess_id> , <https://w3id.org/lmodel/attack/StixProcess_type> , <https://w3id.org/lmodel/attack/StixRelationship_id> , <https://w3id.org/lmodel/attack/StixRelationship_relationship_type> , <https://w3id.org/lmodel/attack/StixRelationship_source_ref> , <https://w3id.org/lmodel/attack/StixRelationship_target_ref> , <https://w3id.org/lmodel/attack/StixRelationship_type> , <https://w3id.org/lmodel/attack/StixReport_id> , <https://w3id.org/lmodel/attack/StixReport_name> , <https://w3id.org/lmodel/attack/StixReport_object_refs> , <https://w3id.org/lmodel/attack/StixReport_published> , <https://w3id.org/lmodel/attack/StixReport_type> , <https://w3id.org/lmodel/attack/StixSighting_id> , <https://w3id.org/lmodel/attack/StixSighting_sighting_of_ref> , <https://w3id.org/lmodel/attack/StixSighting_type> , <https://w3id.org/lmodel/attack/StixSocketExtension_address_family> , <https://w3id.org/lmodel/attack/StixSoftware_id> , <https://w3id.org/lmodel/attack/StixSoftware_name> , <https://w3id.org/lmodel/attack/StixSoftware_type> , <https://w3id.org/lmodel/attack/StixStatementMarking_statement> , <https://w3id.org/lmodel/attack/StixThreatActor_id> , <https://w3id.org/lmodel/attack/StixThreatActor_name> , <https://w3id.org/lmodel/attack/StixThreatActor_roles> , <https://w3id.org/lmodel/attack/StixThreatActor_type> , <https://w3id.org/lmodel/attack/StixTlpMarking_tlp> , <https://w3id.org/lmodel/attack/StixTool_id> , <https://w3id.org/lmodel/attack/StixTool_name> , <https://w3id.org/lmodel/attack/StixTool_type> , <https://w3id.org/lmodel/attack/StixUrl_id> , <https://w3id.org/lmodel/attack/StixUrl_type> , <https://w3id.org/lmodel/attack/StixUrl_value> , <https://w3id.org/lmodel/attack/StixUserAccount_extensions> , <https://w3id.org/lmodel/attack/StixUserAccount_id> , <https://w3id.org/lmodel/attack/StixUserAccount_type> , <https://w3id.org/lmodel/attack/StixVulnerability_id> , <https://w3id.org/lmodel/attack/StixVulnerability_name> , <https://w3id.org/lmodel/attack/StixVulnerability_type> , <https://w3id.org/lmodel/attack/StixWindowsPeBinaryExtension_pe_type> , <https://w3id.org/lmodel/attack/StixWindowsPeSection_name> , <https://w3id.org/lmodel/attack/StixWindowsRegistryKey_id> , <https://w3id.org/lmodel/attack/StixWindowsRegistryKey_type> , <https://w3id.org/lmodel/attack/StixX509Certificate_id> , <https://w3id.org/lmodel/attack/StixX509Certificate_type> , <https://w3id.org/lmodel/attack/abstract> , <https://w3id.org/lmodel/attack/account_created> , <https://w3id.org/lmodel/attack/account_expires> , <https://w3id.org/lmodel/attack/account_first_login> , <https://w3id.org/lmodel/attack/account_last_login> , <https://w3id.org/lmodel/attack/account_login> , <https://w3id.org/lmodel/attack/account_type> , <https://w3id.org/lmodel/attack/additional_header_fields> , <https://w3id.org/lmodel/attack/address_family> , <https://w3id.org/lmodel/attack/address_of_entry_point> , <https://w3id.org/lmodel/attack/administrative_area> , <https://w3id.org/lmodel/attack/aliases> , <https://w3id.org/lmodel/attack/alternate_data_streams> , <https://w3id.org/lmodel/attack/analysis_definition_version> , <https://w3id.org/lmodel/attack/analysis_ended> , <https://w3id.org/lmodel/attack/analysis_engine_version> , <https://w3id.org/lmodel/attack/analysis_sco_refs> , <https://w3id.org/lmodel/attack/analysis_started> , <https://w3id.org/lmodel/attack/architecture_execution_envs> , <https://w3id.org/lmodel/attack/aslr_enabled> , <https://w3id.org/lmodel/attack/atime> , <https://w3id.org/lmodel/attack/authority_key_identifier> , <https://w3id.org/lmodel/attack/authors> , <https://w3id.org/lmodel/attack/base_of_code> , <https://w3id.org/lmodel/attack/base_of_data> , <https://w3id.org/lmodel/attack/basic_constraints> , <https://w3id.org/lmodel/attack/bcc_refs> , <https://w3id.org/lmodel/attack/belongs_to_ref> , <https://w3id.org/lmodel/attack/belongs_to_refs> , <https://w3id.org/lmodel/attack/bits_per_pixel> , <https://w3id.org/lmodel/attack/body> , <https://w3id.org/lmodel/attack/body_multipart> , <https://w3id.org/lmodel/attack/body_raw_ref> , <https://w3id.org/lmodel/attack/can_escalate_privs> , <https://w3id.org/lmodel/attack/capabilities> , <https://w3id.org/lmodel/attack/cc_refs> , <https://w3id.org/lmodel/attack/certificate_policies> , <https://w3id.org/lmodel/attack/channel> , <https://w3id.org/lmodel/attack/characteristics_hex> , <https://w3id.org/lmodel/attack/checksum_hex> , <https://w3id.org/lmodel/attack/child_refs> , <https://w3id.org/lmodel/attack/city> , <https://w3id.org/lmodel/attack/command_line> , <https://w3id.org/lmodel/attack/comment> , <https://w3id.org/lmodel/attack/confidence> , <https://w3id.org/lmodel/attack/configuration_version> , <https://w3id.org/lmodel/attack/contact_information> , <https://w3id.org/lmodel/attack/contains_refs> , <https://w3id.org/lmodel/attack/content> , <https://w3id.org/lmodel/attack/content_disposition> , <https://w3id.org/lmodel/attack/content_ref> , <https://w3id.org/lmodel/attack/content_type> , <https://w3id.org/lmodel/attack/contents> , <https://w3id.org/lmodel/attack/context> , <https://w3id.org/lmodel/attack/count> , <https://w3id.org/lmodel/attack/country> , <https://w3id.org/lmodel/attack/cpe> , <https://w3id.org/lmodel/attack/created> , <https://w3id.org/lmodel/attack/created_by_ref> , <https://w3id.org/lmodel/attack/created_time> , <https://w3id.org/lmodel/attack/creator_user_ref> , <https://w3id.org/lmodel/attack/credential> , <https://w3id.org/lmodel/attack/credential_last_changed> , <https://w3id.org/lmodel/attack/crl_distribution_points> , <https://w3id.org/lmodel/attack/ctime> , <https://w3id.org/lmodel/attack/cwd> , <https://w3id.org/lmodel/attack/data> , <https://w3id.org/lmodel/attack/data_type> , <https://w3id.org/lmodel/attack/decryption_key> , <https://w3id.org/lmodel/attack/defanged> , <https://w3id.org/lmodel/attack/definition> , <https://w3id.org/lmodel/attack/definition_type> , <https://w3id.org/lmodel/attack/dep_enabled> , <https://w3id.org/lmodel/attack/description> , <https://w3id.org/lmodel/attack/descriptions> , <https://w3id.org/lmodel/attack/display_name> , <https://w3id.org/lmodel/attack/dll_characteristics_hex> , <https://w3id.org/lmodel/attack/document_info_dict> , <https://w3id.org/lmodel/attack/dst_byte_count> , <https://w3id.org/lmodel/attack/dst_flags_hex> , <https://w3id.org/lmodel/attack/dst_packets> , <https://w3id.org/lmodel/attack/dst_payload_ref> , <https://w3id.org/lmodel/attack/dst_port> , <https://w3id.org/lmodel/attack/dst_ref> , <https://w3id.org/lmodel/attack/email_date> , <https://w3id.org/lmodel/attack/encapsulated_by_ref> , <https://w3id.org/lmodel/attack/encapsulates_refs> , <https://w3id.org/lmodel/attack/encryption_algorithm> , <https://w3id.org/lmodel/attack/end> , <https://w3id.org/lmodel/attack/entropy> , <https://w3id.org/lmodel/attack/environment_variables> , <https://w3id.org/lmodel/attack/exif_tags> , <https://w3id.org/lmodel/attack/explanation> , <https://w3id.org/lmodel/attack/extended_key_usage> , <https://w3id.org/lmodel/attack/extension_properties> , <https://w3id.org/lmodel/attack/extension_type> , <https://w3id.org/lmodel/attack/extension_types> , <https://w3id.org/lmodel/attack/extensions> , <https://w3id.org/lmodel/attack/external_id> , <https://w3id.org/lmodel/attack/external_references> , <https://w3id.org/lmodel/attack/field> , <https://w3id.org/lmodel/attack/file_alignment> , <https://w3id.org/lmodel/attack/file_header_hashes> , <https://w3id.org/lmodel/attack/first_observed> , <https://w3id.org/lmodel/attack/first_seen> , <https://w3id.org/lmodel/attack/from_ref> , <https://w3id.org/lmodel/attack/gid> , <https://w3id.org/lmodel/attack/goals> , <https://w3id.org/lmodel/attack/granular_markings> , <https://w3id.org/lmodel/attack/group_name> , <https://w3id.org/lmodel/attack/groups> , <https://w3id.org/lmodel/attack/hashes> , <https://w3id.org/lmodel/attack/home_dir> , <https://w3id.org/lmodel/attack/host_vm_ref> , <https://w3id.org/lmodel/attack/icmp_code_hex> , <https://w3id.org/lmodel/attack/icmp_type_hex> , <https://w3id.org/lmodel/attack/id> , <https://w3id.org/lmodel/attack/identity_class> , <https://w3id.org/lmodel/attack/image_base> , <https://w3id.org/lmodel/attack/image_height> , <https://w3id.org/lmodel/attack/image_ref> , <https://w3id.org/lmodel/attack/image_width> , <https://w3id.org/lmodel/attack/imphash> , <https://w3id.org/lmodel/attack/implementation_languages> , <https://w3id.org/lmodel/attack/indicator_types> , <https://w3id.org/lmodel/attack/infrastructure_types> , <https://w3id.org/lmodel/attack/inhibit_any_policy> , <https://w3id.org/lmodel/attack/installed_software_refs> , <https://w3id.org/lmodel/attack/integrity_level> , <https://w3id.org/lmodel/attack/ipfix> , <https://w3id.org/lmodel/attack/is_active> , <https://w3id.org/lmodel/attack/is_blocking> , <https://w3id.org/lmodel/attack/is_disabled> , <https://w3id.org/lmodel/attack/is_family> , <https://w3id.org/lmodel/attack/is_hidden> , <https://w3id.org/lmodel/attack/is_listening> , <https://w3id.org/lmodel/attack/is_multipart> , <https://w3id.org/lmodel/attack/is_optimized> , <https://w3id.org/lmodel/attack/is_privileged> , <https://w3id.org/lmodel/attack/is_self_signed> , <https://w3id.org/lmodel/attack/is_service_account> , <https://w3id.org/lmodel/attack/issuer> , <https://w3id.org/lmodel/attack/issuer_alternative_name> , <https://w3id.org/lmodel/attack/key> , <https://w3id.org/lmodel/attack/key_usage> , <https://w3id.org/lmodel/attack/kill_chain_name> , <https://w3id.org/lmodel/attack/kill_chain_phases> , <https://w3id.org/lmodel/attack/labels> , <https://w3id.org/lmodel/attack/lang> , <https://w3id.org/lmodel/attack/languages> , <https://w3id.org/lmodel/attack/last_observed> , <https://w3id.org/lmodel/attack/last_seen> , <https://w3id.org/lmodel/attack/latitude> , <https://w3id.org/lmodel/attack/loader_flags_hex> , <https://w3id.org/lmodel/attack/longitude> , <https://w3id.org/lmodel/attack/machine_hex> , <https://w3id.org/lmodel/attack/magic_hex> , <https://w3id.org/lmodel/attack/magic_number_hex> , <https://w3id.org/lmodel/attack/major_image_version> , <https://w3id.org/lmodel/attack/major_linker_version> , <https://w3id.org/lmodel/attack/major_os_version> , <https://w3id.org/lmodel/attack/major_subsystem_version> , <https://w3id.org/lmodel/attack/malware_types> , <https://w3id.org/lmodel/attack/marking_ref> , <https://w3id.org/lmodel/attack/message_body_data_ref> , <https://w3id.org/lmodel/attack/message_body_length> , <https://w3id.org/lmodel/attack/message_id> , <https://w3id.org/lmodel/attack/mime_type> , <https://w3id.org/lmodel/attack/minor_image_version> , <https://w3id.org/lmodel/attack/minor_linker_version> , <https://w3id.org/lmodel/attack/minor_os_version> , <https://w3id.org/lmodel/attack/minor_subsystem_version> , <https://w3id.org/lmodel/attack/modified> , <https://w3id.org/lmodel/attack/modified_time> , <https://w3id.org/lmodel/attack/modules> , <https://w3id.org/lmodel/attack/mtime> , <https://w3id.org/lmodel/attack/name> , <https://w3id.org/lmodel/attack/name_constraints> , <https://w3id.org/lmodel/attack/name_enc> , <https://w3id.org/lmodel/attack/number> , <https://w3id.org/lmodel/attack/number_observed> , <https://w3id.org/lmodel/attack/number_of_rva_and_sizes> , <https://w3id.org/lmodel/attack/number_of_sections> , <https://w3id.org/lmodel/attack/number_of_subkeys> , <https://w3id.org/lmodel/attack/number_of_symbols> , <https://w3id.org/lmodel/attack/object_marking_refs> , <https://w3id.org/lmodel/attack/object_modified> , <https://w3id.org/lmodel/attack/object_ref> , <https://w3id.org/lmodel/attack/object_refs> , <https://w3id.org/lmodel/attack/objective> , <https://w3id.org/lmodel/attack/objects> , <https://w3id.org/lmodel/attack/observed_data_refs> , <https://w3id.org/lmodel/attack/opened_connection_refs> , <https://w3id.org/lmodel/attack/operating_system_ref> , <https://w3id.org/lmodel/attack/operating_system_refs> , <https://w3id.org/lmodel/attack/opinion> , <https://w3id.org/lmodel/attack/optional_header> , <https://w3id.org/lmodel/attack/options> , <https://w3id.org/lmodel/attack/owner_sid> , <https://w3id.org/lmodel/attack/parent_directory_ref> , <https://w3id.org/lmodel/attack/parent_ref> , <https://w3id.org/lmodel/attack/path> , <https://w3id.org/lmodel/attack/path_enc> , <https://w3id.org/lmodel/attack/pattern> , <https://w3id.org/lmodel/attack/pattern_type> , <https://w3id.org/lmodel/attack/pattern_version> , <https://w3id.org/lmodel/attack/payload_bin> , <https://w3id.org/lmodel/attack/pdfid0> , <https://w3id.org/lmodel/attack/pdfid1> , <https://w3id.org/lmodel/attack/pe_type> , <https://w3id.org/lmodel/attack/personal_motivations> , <https://w3id.org/lmodel/attack/phase_name> , <https://w3id.org/lmodel/attack/pid> , <https://w3id.org/lmodel/attack/pointer_to_symbol_table_hex> , <https://w3id.org/lmodel/attack/policy_constraints> , <https://w3id.org/lmodel/attack/policy_mappings> , <https://w3id.org/lmodel/attack/postal_code> , <https://w3id.org/lmodel/attack/precision> , <https://w3id.org/lmodel/attack/primary_motivation> , <https://w3id.org/lmodel/attack/priority> , <https://w3id.org/lmodel/attack/private_key_usage_period_not_after> , <https://w3id.org/lmodel/attack/private_key_usage_period_not_before> , <https://w3id.org/lmodel/attack/product> , <https://w3id.org/lmodel/attack/protocols> , <https://w3id.org/lmodel/attack/published> , <https://w3id.org/lmodel/attack/raw_email_ref> , <https://w3id.org/lmodel/attack/received_lines> , <https://w3id.org/lmodel/attack/region> , <https://w3id.org/lmodel/attack/related_asset_sectors> , <https://w3id.org/lmodel/attack/relationship_type> , <https://w3id.org/lmodel/attack/report_types> , <https://w3id.org/lmodel/attack/request_header> , <https://w3id.org/lmodel/attack/request_method> , <https://w3id.org/lmodel/attack/request_value> , <https://w3id.org/lmodel/attack/request_version> , <https://w3id.org/lmodel/attack/resolves_to_refs> , <https://w3id.org/lmodel/attack/resource_level> , <https://w3id.org/lmodel/attack/result> , <https://w3id.org/lmodel/attack/result_name> , <https://w3id.org/lmodel/attack/revoked> , <https://w3id.org/lmodel/attack/rir> , <https://w3id.org/lmodel/attack/roles> , <https://w3id.org/lmodel/attack/sample_ref> , <https://w3id.org/lmodel/attack/sample_refs> , <https://w3id.org/lmodel/attack/schema> , <https://w3id.org/lmodel/attack/secondary_motivations> , <https://w3id.org/lmodel/attack/section_alignment> , <https://w3id.org/lmodel/attack/sections> , <https://w3id.org/lmodel/attack/sectors> , <https://w3id.org/lmodel/attack/selectors> , <https://w3id.org/lmodel/attack/sender_ref> , <https://w3id.org/lmodel/attack/serial_number> , <https://w3id.org/lmodel/attack/service_dll_refs> , <https://w3id.org/lmodel/attack/service_name> , <https://w3id.org/lmodel/attack/service_status> , <https://w3id.org/lmodel/attack/service_type> , <https://w3id.org/lmodel/attack/shell> , <https://w3id.org/lmodel/attack/sid> , <https://w3id.org/lmodel/attack/sighting_of_ref> , <https://w3id.org/lmodel/attack/signature_algorithm> , <https://w3id.org/lmodel/attack/size> , <https://w3id.org/lmodel/attack/size_of_code> , <https://w3id.org/lmodel/attack/size_of_headers> , <https://w3id.org/lmodel/attack/size_of_heap_commit> , <https://w3id.org/lmodel/attack/size_of_heap_reserve> , <https://w3id.org/lmodel/attack/size_of_image> , <https://w3id.org/lmodel/attack/size_of_initialized_data> , <https://w3id.org/lmodel/attack/size_of_optional_header> , <https://w3id.org/lmodel/attack/size_of_stack_commit> , <https://w3id.org/lmodel/attack/size_of_stack_reserve> , <https://w3id.org/lmodel/attack/size_of_uninitialized_data> , <https://w3id.org/lmodel/attack/socket_descriptor> , <https://w3id.org/lmodel/attack/socket_handle> , <https://w3id.org/lmodel/attack/socket_type> , <https://w3id.org/lmodel/attack/sophistication> , <https://w3id.org/lmodel/attack/source_name> , <https://w3id.org/lmodel/attack/source_ref> , <https://w3id.org/lmodel/attack/spec_version> , <https://w3id.org/lmodel/attack/src_byte_count> , <https://w3id.org/lmodel/attack/src_flags_hex> , <https://w3id.org/lmodel/attack/src_packets> , <https://w3id.org/lmodel/attack/src_payload_ref> , <https://w3id.org/lmodel/attack/src_port> , <https://w3id.org/lmodel/attack/src_ref> , <https://w3id.org/lmodel/attack/start> , <https://w3id.org/lmodel/attack/start_time> , <https://w3id.org/lmodel/attack/start_type> , <https://w3id.org/lmodel/attack/startup_info> , <https://w3id.org/lmodel/attack/statement> , <https://w3id.org/lmodel/attack/stop_time> , <https://w3id.org/lmodel/attack/street_address> , <https://w3id.org/lmodel/attack/subject> , <https://w3id.org/lmodel/attack/subject_alternative_name> , <https://w3id.org/lmodel/attack/subject_directory_attributes> , <https://w3id.org/lmodel/attack/subject_key_identifier> , <https://w3id.org/lmodel/attack/subject_public_key_algorithm> , <https://w3id.org/lmodel/attack/subject_public_key_exponent> , <https://w3id.org/lmodel/attack/subject_public_key_modulus> , <https://w3id.org/lmodel/attack/submitted> , <https://w3id.org/lmodel/attack/subsystem_hex> , <https://w3id.org/lmodel/attack/summary> , <https://w3id.org/lmodel/attack/swid> , <https://w3id.org/lmodel/attack/tactic_refs> , <https://w3id.org/lmodel/attack/target_ref> , <https://w3id.org/lmodel/attack/threat_actor_types> , <https://w3id.org/lmodel/attack/time_date_stamp> , <https://w3id.org/lmodel/attack/tlp> , <https://w3id.org/lmodel/attack/to_refs> , <https://w3id.org/lmodel/attack/tool_types> , <https://w3id.org/lmodel/attack/tool_version> , <https://w3id.org/lmodel/attack/type> , <https://w3id.org/lmodel/attack/url> , <https://w3id.org/lmodel/attack/user_id> , <https://w3id.org/lmodel/attack/valid_from> , <https://w3id.org/lmodel/attack/valid_until> , <https://w3id.org/lmodel/attack/validity_not_after> , <https://w3id.org/lmodel/attack/validity_not_before> , <https://w3id.org/lmodel/attack/value> , <https://w3id.org/lmodel/attack/values> , <https://w3id.org/lmodel/attack/vendor> , <https://w3id.org/lmodel/attack/version> , <https://w3id.org/lmodel/attack/where_sighted_refs> , <https://w3id.org/lmodel/attack/win32_version_value_hex> , <https://w3id.org/lmodel/attack/window_title> , <https://w3id.org/lmodel/attack/x509_v3_extensions> , <https://w3id.org/lmodel/attack/x_mitre_aliases> , <https://w3id.org/lmodel/attack/x_mitre_analytic_refs> , <https://w3id.org/lmodel/attack/x_mitre_attack_spec_version> , <https://w3id.org/lmodel/attack/x_mitre_collection_layers> , <https://w3id.org/lmodel/attack/x_mitre_contents> , <https://w3id.org/lmodel/attack/x_mitre_contributors> , <https://w3id.org/lmodel/attack/x_mitre_data_component_ref> , <https://w3id.org/lmodel/attack/x_mitre_data_source_ref> , <https://w3id.org/lmodel/attack/x_mitre_data_sources> , <https://w3id.org/lmodel/attack/x_mitre_defense_bypassed> , <https://w3id.org/lmodel/attack/x_mitre_deprecated> , <https://w3id.org/lmodel/attack/x_mitre_detection> , <https://w3id.org/lmodel/attack/x_mitre_domains> , <https://w3id.org/lmodel/attack/x_mitre_effective_permissions> , <https://w3id.org/lmodel/attack/x_mitre_first_seen_citation> , <https://w3id.org/lmodel/attack/x_mitre_impact_type> , <https://w3id.org/lmodel/attack/x_mitre_is_subtechnique> , <https://w3id.org/lmodel/attack/x_mitre_last_seen_citation> , <https://w3id.org/lmodel/attack/x_mitre_log_source_references> , <https://w3id.org/lmodel/attack/x_mitre_log_sources> , <https://w3id.org/lmodel/attack/x_mitre_modified_by_ref> , <https://w3id.org/lmodel/attack/x_mitre_mutable_elements> , <https://w3id.org/lmodel/attack/x_mitre_network_requirements> , <https://w3id.org/lmodel/attack/x_mitre_old_attack_id> , <https://w3id.org/lmodel/attack/x_mitre_permissions_required> , <https://w3id.org/lmodel/attack/x_mitre_platforms> , <https://w3id.org/lmodel/attack/x_mitre_related_assets> , <https://w3id.org/lmodel/attack/x_mitre_remote_support> , <https://w3id.org/lmodel/attack/x_mitre_sectors> , <https://w3id.org/lmodel/attack/x_mitre_shortname> , <https://w3id.org/lmodel/attack/x_mitre_system_requirements> , <https://w3id.org/lmodel/attack/x_mitre_tactic_type> , <https://w3id.org/lmodel/attack/x_mitre_version> ;
 	linkml:source_file "attack.yaml" ;
-	linkml:source_file_date "2026-11-07T02:03:56"^^xsd:dateTime ;
+	linkml:source_file_date "2026-11-30T21:47:08"^^xsd:dateTime ;
 	linkml:source_file_size 43467 ;
 	linkml:types <https://w3id.org/lmodel/attack/boolean> , <https://w3id.org/lmodel/attack/curie> , <https://w3id.org/lmodel/attack/date> , <https://w3id.org/lmodel/attack/date_or_datetime> , <https://w3id.org/lmodel/attack/datetime> , <https://w3id.org/lmodel/attack/decimal> , <https://w3id.org/lmodel/attack/double> , <https://w3id.org/lmodel/attack/float> , <https://w3id.org/lmodel/attack/integer> , <https://w3id.org/lmodel/attack/jsonpath> , <https://w3id.org/lmodel/attack/jsonpointer> , <https://w3id.org/lmodel/attack/ncname> , <https://w3id.org/lmodel/attack/nodeidentifier> , <https://w3id.org/lmodel/attack/objectidentifier> , <https://w3id.org/lmodel/attack/sparqlpath> , <https://w3id.org/lmodel/attack/stix_binary> , <https://w3id.org/lmodel/attack/stix_hex> , <https://w3id.org/lmodel/attack/stix_identifier> , <https://w3id.org/lmodel/attack/stix_timestamp> , <https://w3id.org/lmodel/attack/stix_timestamp_millis> , <https://w3id.org/lmodel/attack/stix_timestamp_seconds> , <https://w3id.org/lmodel/attack/string> , <https://w3id.org/lmodel/attack/time> , <https://w3id.org/lmodel/attack/uri> , <https://w3id.org/lmodel/attack/uriorcurie> .
 <https://w3id.org/lmodel/attack/attributed-to> linkml:description "A campaign is attributed to a group." .
@@ -7234,7 +7234,7 @@
 <https://w3id.org/lmodel/attack/context> a linkml:SlotDefinition ;
 	skos:inScheme "https://w3id.org/lmodel/stix/stix_sdo"^^xsd:anyURI ;
 	skos:mappingRelation "https://w3id.org/lmodel/stix/context"^^xsd:anyURI ;
-	linkml:any_of _:c14n321 , _:c14n394 ;
+	linkml:any_of _:c14n321 , _:c14n395 ;
 	linkml:definition_uri "https://w3id.org/lmodel/stix/context"^^xsd:anyURI ;
 	linkml:description "A short description of the particular context shared by the content referenced by the Grouping." ;
 	linkml:domain_of <https://w3id.org/lmodel/attack/StixGrouping> ;
@@ -7607,7 +7607,7 @@
 <https://w3id.org/lmodel/attack/dst_ref> a linkml:SlotDefinition ;
 	skos:inScheme "https://w3id.org/lmodel/stix/stix_sco"^^xsd:anyURI ;
 	skos:mappingRelation "https://w3id.org/lmodel/stix/dst_ref"^^xsd:anyURI ;
-	linkml:any_of _:c14n134 , _:c14n261 , _:c14n400 , _:c14n5 ;
+	linkml:any_of _:c14n134 , _:c14n261 , _:c14n401 , _:c14n5 ;
 	linkml:definition_uri "https://w3id.org/lmodel/stix/dst_ref"^^xsd:anyURI ;
 	linkml:description "Specifies the destination of the network traffic, as a reference to an Observable Object." ;
 	linkml:domain_of <https://w3id.org/lmodel/attack/StixNetworkTraffic> ;
@@ -7980,7 +7980,7 @@
 <https://w3id.org/lmodel/attack/identity_class> a linkml:SlotDefinition ;
 	skos:inScheme "https://w3id.org/lmodel/stix/stix_core"^^xsd:anyURI ;
 	skos:mappingRelation "https://w3id.org/lmodel/stix/identity_class"^^xsd:anyURI ;
-	linkml:any_of _:c14n101 , _:c14n434 ;
+	linkml:any_of _:c14n101 , _:c14n435 ;
 	linkml:definition_uri "https://w3id.org/lmodel/stix/identity_class"^^xsd:anyURI ;
 	linkml:description "The kind of entity the identity describes, such as an individual or an organization." ;
 	linkml:domain_of <https://w3id.org/lmodel/attack/StixIdentity> ;
@@ -8945,7 +8945,7 @@
 <https://w3id.org/lmodel/attack/pattern_type> a linkml:SlotDefinition ;
 	skos:inScheme "https://w3id.org/lmodel/stix/stix_sdo"^^xsd:anyURI ;
 	skos:mappingRelation "https://w3id.org/lmodel/stix/pattern_type"^^xsd:anyURI ;
-	linkml:any_of _:c14n464 , _:c14n504 ;
+	linkml:any_of _:c14n465 , _:c14n505 ;
 	linkml:definition_uri "https://w3id.org/lmodel/stix/pattern_type"^^xsd:anyURI ;
 	linkml:description "The type of pattern used in this indicator." ;
 	linkml:domain_of <https://w3id.org/lmodel/attack/StixIndicator> ;
@@ -9005,7 +9005,7 @@
 <https://w3id.org/lmodel/attack/personal_motivations> a linkml:SlotDefinition ;
 	skos:inScheme "https://w3id.org/lmodel/stix/stix_sdo"^^xsd:anyURI ;
 	skos:mappingRelation "https://w3id.org/lmodel/stix/personal_motivations"^^xsd:anyURI ;
-	linkml:any_of _:c14n483 , _:c14n98 ;
+	linkml:any_of _:c14n484 , _:c14n98 ;
 	linkml:definition_uri "https://w3id.org/lmodel/stix/personal_motivations"^^xsd:anyURI ;
 	linkml:description "The threat actor's personal reasons or motivations, apart from its organization's goals." ;
 	linkml:domain_of <https://w3id.org/lmodel/attack/StixThreatActor> ;
@@ -9175,7 +9175,7 @@
 <https://w3id.org/lmodel/attack/region> a linkml:SlotDefinition ;
 	skos:inScheme "https://w3id.org/lmodel/stix/stix_sdo"^^xsd:anyURI ;
 	skos:mappingRelation "https://w3id.org/lmodel/stix/region"^^xsd:anyURI ;
-	linkml:any_of _:c14n172 , _:c14n458 ;
+	linkml:any_of _:c14n172 , _:c14n459 ;
 	linkml:definition_uri "https://w3id.org/lmodel/stix/region"^^xsd:anyURI ;
 	linkml:description "The region that this Location describes." ;
 	linkml:domain_of <https://w3id.org/lmodel/attack/StixLocation> ;
@@ -9209,7 +9209,7 @@
 <https://w3id.org/lmodel/attack/report_types> a linkml:SlotDefinition ;
 	skos:inScheme "https://w3id.org/lmodel/stix/stix_sdo"^^xsd:anyURI ;
 	skos:mappingRelation "https://w3id.org/lmodel/stix/report_types"^^xsd:anyURI ;
-	linkml:any_of _:c14n42 , _:c14n459 ;
+	linkml:any_of _:c14n42 , _:c14n460 ;
 	linkml:definition_uri "https://w3id.org/lmodel/stix/report_types"^^xsd:anyURI ;
 	linkml:description "The primary subjects of the report, such as threat-actor." ;
 	linkml:domain_of <https://w3id.org/lmodel/attack/StixReport> ;
@@ -9271,7 +9271,7 @@
 <https://w3id.org/lmodel/attack/resource_level> a linkml:SlotDefinition ;
 	skos:inScheme "https://w3id.org/lmodel/stix/stix_sdo"^^xsd:anyURI ;
 	skos:mappingRelation "https://w3id.org/lmodel/stix/resource_level"^^xsd:anyURI ;
-	linkml:any_of _:c14n14 , _:c14n374 ;
+	linkml:any_of _:c14n14 , _:c14n375 ;
 	linkml:definition_uri "https://w3id.org/lmodel/stix/resource_level"^^xsd:anyURI ;
 	linkml:description "The organizational level at which the actor typically works." ;
 	linkml:domain_of <https://w3id.org/lmodel/attack/StixIntrusionSet> , <https://w3id.org/lmodel/attack/StixThreatActor> ;
@@ -9281,7 +9281,7 @@
 <https://w3id.org/lmodel/attack/result> a linkml:SlotDefinition ;
 	skos:inScheme "https://w3id.org/lmodel/stix/stix_sdo"^^xsd:anyURI ;
 	skos:mappingRelation "https://w3id.org/lmodel/stix/result"^^xsd:anyURI ;
-	linkml:any_of _:c14n423 , _:c14n522 ;
+	linkml:any_of _:c14n424 , _:c14n522 ;
 	linkml:definition_uri "https://w3id.org/lmodel/stix/result"^^xsd:anyURI ;
 	linkml:description "The classification result as determined by the scanner or tool analysis process." ;
 	linkml:domain_of <https://w3id.org/lmodel/attack/StixMalwareAnalysis> ;
@@ -9342,7 +9342,7 @@
 <https://w3id.org/lmodel/attack/sample_refs> a linkml:SlotDefinition ;
 	skos:inScheme "https://w3id.org/lmodel/stix/stix_sdo"^^xsd:anyURI ;
 	skos:mappingRelation "https://w3id.org/lmodel/stix/sample_refs"^^xsd:anyURI ;
-	linkml:any_of _:c14n364 , _:c14n62 ;
+	linkml:any_of _:c14n365 , _:c14n62 ;
 	linkml:definition_uri "https://w3id.org/lmodel/stix/sample_refs"^^xsd:anyURI ;
 	linkml:description "The sample_refs property specifies a list of identifiers of the SCO file or artifact objects associated with this malware instance(s) or family." ;
 	linkml:domain_of <https://w3id.org/lmodel/attack/StixMalware> ;
@@ -9364,7 +9364,7 @@
 <https://w3id.org/lmodel/attack/secondary_motivations> a linkml:SlotDefinition ;
 	skos:inScheme "https://w3id.org/lmodel/stix/stix_sdo"^^xsd:anyURI ;
 	skos:mappingRelation "https://w3id.org/lmodel/stix/secondary_motivations"^^xsd:anyURI ;
-	linkml:any_of _:c14n192 , _:c14n397 ;
+	linkml:any_of _:c14n192 , _:c14n398 ;
 	linkml:definition_uri "https://w3id.org/lmodel/stix/secondary_motivations"^^xsd:anyURI ;
 	linkml:description "The secondary reasons, motivations or purposes behind the activity." ;
 	linkml:domain_of <https://w3id.org/lmodel/attack/StixIntrusionSet> , <https://w3id.org/lmodel/attack/StixThreatActor> ;
@@ -9698,7 +9698,7 @@
 	skos:closeMatch "https://ontology.unifiedcyberontology.org/uco/core/source"^^xsd:anyURI ;
 	skos:inScheme "https://w3id.org/lmodel/stix/stix_sro"^^xsd:anyURI ;
 	skos:mappingRelation "https://w3id.org/lmodel/stix/source_ref"^^xsd:anyURI ;
-	linkml:any_of _:c14n317 , _:c14n496 ;
+	linkml:any_of _:c14n317 , _:c14n497 ;
 	linkml:definition_uri "https://w3id.org/lmodel/stix/source_ref"^^xsd:anyURI ;
 	linkml:description "The ID of the source (from) object." ;
 	linkml:domain_of <https://w3id.org/lmodel/attack/StixRelationship> ;
@@ -9777,7 +9777,7 @@
 <https://w3id.org/lmodel/attack/src_ref> a linkml:SlotDefinition ;
 	skos:inScheme "https://w3id.org/lmodel/stix/stix_sco"^^xsd:anyURI ;
 	skos:mappingRelation "https://w3id.org/lmodel/stix/src_ref"^^xsd:anyURI ;
-	linkml:any_of _:c14n218 , _:c14n221 , _:c14n406 , _:c14n72 ;
+	linkml:any_of _:c14n218 , _:c14n221 , _:c14n407 , _:c14n72 ;
 	linkml:definition_uri "https://w3id.org/lmodel/stix/src_ref"^^xsd:anyURI ;
 	linkml:description "Specifies the source of the network traffic, as a reference to an Observable Object." ;
 	linkml:domain_of <https://w3id.org/lmodel/attack/StixNetworkTraffic> ;
@@ -10104,7 +10104,7 @@
 <https://w3id.org/lmodel/attack/tool_types> a linkml:SlotDefinition ;
 	skos:inScheme "https://w3id.org/lmodel/stix/stix_sdo"^^xsd:anyURI ;
 	skos:mappingRelation "https://w3id.org/lmodel/stix/tool_types"^^xsd:anyURI ;
-	linkml:any_of _:c14n391 , _:c14n53 ;
+	linkml:any_of _:c14n392 , _:c14n53 ;
 	linkml:definition_uri "https://w3id.org/lmodel/stix/tool_types"^^xsd:anyURI ;
 	linkml:description "The kinds of tool, such as remote-access." ;
 	linkml:domain_of <https://w3id.org/lmodel/attack/StixTool> ;
@@ -10395,7 +10395,7 @@
 <https://w3id.org/lmodel/attack/x_mitre_data_sources> a linkml:SlotDefinition ;
 	skos:inScheme "https://w3id.org/lmodel/attack"^^xsd:anyURI ;
 	skos:mappingRelation "https://w3id.org/lmodel/attack/x_mitre_data_sources"^^xsd:anyURI ;
-	linkml:annotations _:c14n471 ;
+	linkml:annotations _:c14n472 ;
 	linkml:definition_uri "https://w3id.org/lmodel/attack/x_mitre_data_sources"^^xsd:anyURI ;
 	linkml:deprecated "The ADM deprecates it in ATT&CK specification 3.3.0 and removes it in 4.0.0; detection strategies and analytics take its place." ;
 	linkml:description "The data that can reveal the technique, each as \"Data Source Name: Data Component Name\"." ;
@@ -10409,7 +10409,7 @@
 <https://w3id.org/lmodel/attack/x_mitre_defense_bypassed> a linkml:SlotDefinition ;
 	skos:inScheme "https://w3id.org/lmodel/attack"^^xsd:anyURI ;
 	skos:mappingRelation "https://w3id.org/lmodel/attack/x_mitre_defense_bypassed"^^xsd:anyURI ;
-	linkml:annotations _:c14n320 , _:c14n490 ;
+	linkml:annotations _:c14n320 , _:c14n491 ;
 	linkml:definition_uri "https://w3id.org/lmodel/attack/x_mitre_defense_bypassed"^^xsd:anyURI ;
 	linkml:deprecated "The ADM deprecates it in ATT&CK specification 3.3.0 and removes it in 4.0.0." ;
 	linkml:description "The defenses a defense-evasion technique can get past." ;
@@ -10477,7 +10477,7 @@
 <https://w3id.org/lmodel/attack/x_mitre_impact_type> a linkml:SlotDefinition ;
 	skos:inScheme "https://w3id.org/lmodel/attack"^^xsd:anyURI ;
 	skos:mappingRelation "https://w3id.org/lmodel/attack/x_mitre_impact_type"^^xsd:anyURI ;
-	linkml:annotations _:c14n501 , _:c14n511 ;
+	linkml:annotations _:c14n502 , _:c14n511 ;
 	linkml:definition_uri "https://w3id.org/lmodel/attack/x_mitre_impact_type"^^xsd:anyURI ;
 	linkml:description "Whether an impact technique attacks integrity, availability or both." ;
 	linkml:domain_of <https://w3id.org/lmodel/attack/AttackTechnique> ;
@@ -10577,7 +10577,7 @@
 <https://w3id.org/lmodel/attack/x_mitre_permissions_required> a linkml:SlotDefinition ;
 	skos:inScheme "https://w3id.org/lmodel/attack"^^xsd:anyURI ;
 	skos:mappingRelation "https://w3id.org/lmodel/attack/x_mitre_permissions_required"^^xsd:anyURI ;
-	linkml:annotations _:c14n202 , _:c14n449 ;
+	linkml:annotations _:c14n202 , _:c14n450 ;
 	linkml:definition_uri "https://w3id.org/lmodel/attack/x_mitre_permissions_required"^^xsd:anyURI ;
 	linkml:deprecated "The ADM deprecates it in ATT&CK specification 3.3.0 and removes it in 4.0.0." ;
 	linkml:description "The lowest level of permission a privilege-escalation technique needs on a system." ;
@@ -10614,7 +10614,7 @@
 <https://w3id.org/lmodel/attack/x_mitre_remote_support> a linkml:SlotDefinition ;
 	skos:inScheme "https://w3id.org/lmodel/attack"^^xsd:anyURI ;
 	skos:mappingRelation "https://w3id.org/lmodel/attack/x_mitre_remote_support"^^xsd:anyURI ;
-	linkml:annotations _:c14n118 , _:c14n452 ;
+	linkml:annotations _:c14n118 , _:c14n453 ;
 	linkml:definition_uri "https://w3id.org/lmodel/attack/x_mitre_remote_support"^^xsd:anyURI ;
 	linkml:deprecated "The ADM deprecates it in ATT&CK specification 3.3.0 and removes it in 4.0.0." ;
 	linkml:description "Whether an execution technique can run something on a remote system." ;
@@ -10659,7 +10659,7 @@
 <https://w3id.org/lmodel/attack/x_mitre_tactic_type> a linkml:SlotDefinition ;
 	skos:inScheme "https://w3id.org/lmodel/attack"^^xsd:anyURI ;
 	skos:mappingRelation "https://w3id.org/lmodel/attack/x_mitre_tactic_type"^^xsd:anyURI ;
-	linkml:annotations _:c14n478 ;
+	linkml:annotations _:c14n479 ;
 	linkml:definition_uri "https://w3id.org/lmodel/attack/x_mitre_tactic_type"^^xsd:anyURI ;
 	linkml:description "Whether a Mobile technique needs access to the device." ;
 	linkml:domain_of <https://w3id.org/lmodel/attack/AttackTechnique> ;
@@ -11098,7 +11098,7 @@ _:c14n299 a linkml:ClassRule ;
 _:c14n3 sh:namespace "https://w3id.org/lmodel/attack/"^^xsd:anyURI ;
 	sh:prefix "attack" .
 _:c14n30 a linkml:ClassRule ;
-	sh:condition _:c14n442 ;
+	sh:condition _:c14n443 ;
 	linkml:description "A latitude needs a longitude." ;
 	linkml:postconditions _:c14n133 .
 _:c14n300 a linkml:Annotation ;
@@ -11224,7 +11224,7 @@ _:c14n356 a linkml:AnonymousClassExpression ;
 _:c14n357 a linkml:ClassRule ;
 	sh:condition _:c14n618 ;
 	linkml:description "A detection strategy, or a data component as before detection strategies, detects a technique." ;
-	linkml:postconditions _:c14n626 .
+	linkml:postconditions _:c14n627 .
 _:c14n358 a linkml:AnonymousClassExpression ;
 	linkml:slot_conditions <https://w3id.org/lmodel/attack/file_alignment> .
 _:c14n36 skos:example "7.2.1" ;
@@ -11234,310 +11234,310 @@ _:c14n360 a linkml:AnonymousClassExpression ;
 _:c14n361 a linkml:Annotation ;
 	skos:example "x-mitre-matrix" ;
 	linkml:tag "stix_type"^^xsd:anyURI .
-_:c14n362 a linkml:AnonymousSlotExpression ;
+_:c14n362 skos:example "5bbae6aa5bf4197aa7abd44b4864d8043d4fed98" ;
+	linkml:tag "attack_stix_data_commit"^^xsd:anyURI .
+_:c14n363 a linkml:AnonymousSlotExpression ;
 	linkml:range <https://w3id.org/lmodel/attack/StixIcmpExtension> .
-_:c14n363 a linkml:AnonymousClassExpression ;
+_:c14n364 a linkml:AnonymousClassExpression ;
 	linkml:slot_conditions <https://w3id.org/lmodel/attack/inhibit_any_policy> .
-_:c14n364 a linkml:AnonymousSlotExpression ;
+_:c14n365 a linkml:AnonymousSlotExpression ;
 	linkml:range <https://w3id.org/lmodel/attack/StixArtifact> .
-_:c14n365 a linkml:ClassRule ;
+_:c14n366 a linkml:ClassRule ;
 	sh:condition _:c14n617 ;
 	linkml:description "A group, a campaign or software uses a technique or software." ;
-	linkml:postconditions _:c14n629 .
-_:c14n367 a linkml:AnonymousClassExpression ;
+	linkml:postconditions _:c14n626 .
+_:c14n368 a linkml:AnonymousClassExpression ;
 	linkml:slot_conditions <https://w3id.org/lmodel/attack/opened_connection_refs> .
-_:c14n368 a linkml:Annotation ;
+_:c14n369 a linkml:Annotation ;
 	skos:example "ntfs-ext" ;
 	linkml:tag "stix_extension_name"^^xsd:anyURI .
-_:c14n369 a linkml:AnonymousClassExpression ;
-	linkml:slot_conditions <https://w3id.org/lmodel/attack/size_of_image> .
 _:c14n37 a linkml:Annotation ;
 	skos:example "x-mitre-collection" ;
 	linkml:tag "stix_type"^^xsd:anyURI .
-_:c14n370 skos:example "2.1" ;
+_:c14n370 a linkml:AnonymousClassExpression ;
+	linkml:slot_conditions <https://w3id.org/lmodel/attack/size_of_image> .
+_:c14n371 skos:example "2.1" ;
 	linkml:tag "stix_version"^^xsd:anyURI .
-_:c14n371 a linkml:AnonymousSlotExpression ;
-	linkml:range <https://w3id.org/lmodel/attack/StixArchiveExtension> .
 _:c14n372 a linkml:AnonymousSlotExpression ;
+	linkml:range <https://w3id.org/lmodel/attack/StixArchiveExtension> .
+_:c14n373 a linkml:AnonymousSlotExpression ;
 	linkml:range <https://w3id.org/lmodel/attack/StixRasterImageExtension> .
-_:c14n373 a linkml:AnonymousClassExpression ;
+_:c14n374 a linkml:AnonymousClassExpression ;
 	linkml:slot_conditions <https://w3id.org/lmodel/attack/group_name> .
-_:c14n374 a linkml:AnonymousSlotExpression ;
+_:c14n375 a linkml:AnonymousSlotExpression ;
 	linkml:range <https://w3id.org/lmodel/attack/string> .
-_:c14n375 a linkml:AnonymousClassExpression ;
-	linkml:slot_conditions <https://w3id.org/lmodel/attack/win32_version_value_hex> .
 _:c14n376 a linkml:AnonymousClassExpression ;
+	linkml:slot_conditions <https://w3id.org/lmodel/attack/win32_version_value_hex> .
+_:c14n377 a linkml:AnonymousClassExpression ;
 	linkml:slot_conditions <https://w3id.org/lmodel/attack/encryption_algorithm> .
-_:c14n377 a linkml:Annotation ;
+_:c14n378 a linkml:Annotation ;
 	skos:example "email-addr" ;
 	linkml:tag "stix_type"^^xsd:anyURI .
-_:c14n379 a linkml:AnonymousSlotExpression ;
-	linkml:any_of _:c14n22 , _:c14n613 , _:c14n66 .
 _:c14n38 a linkml:AnonymousClassExpression ;
 	linkml:slot_conditions <https://w3id.org/lmodel/attack/hashes> .
-_:c14n380 skos:example "windows-registry-datatype-enum" ;
+_:c14n380 a linkml:AnonymousSlotExpression ;
+	linkml:any_of _:c14n22 , _:c14n613 , _:c14n66 .
+_:c14n381 skos:example "windows-registry-datatype-enum" ;
 	linkml:tag "stix_vocabulary"^^xsd:anyURI .
-_:c14n381 a linkml:AnonymousClassExpression ;
+_:c14n382 a linkml:AnonymousClassExpression ;
 	linkml:slot_conditions <https://w3id.org/lmodel/attack/crl_distribution_points> .
-_:c14n382 a linkml:ExtraSlotsExpression ;
+_:c14n383 a linkml:ExtraSlotsExpression ;
 	linkml:range_expression _:c14n615 .
-_:c14n385 a linkml:AnonymousClassExpression ;
+_:c14n386 a linkml:AnonymousClassExpression ;
 	linkml:slot_conditions <https://w3id.org/lmodel/attack/created_time> .
-_:c14n386 skos:example "10.9" ;
+_:c14n387 skos:example "10.9" ;
 	linkml:tag "stix_section"^^xsd:anyURI .
-_:c14n387 a linkml:AnonymousClassExpression ;
+_:c14n388 a linkml:AnonymousClassExpression ;
 	linkml:slot_conditions <https://w3id.org/lmodel/attack/validity_not_before> .
-_:c14n388 a linkml:Annotation ;
+_:c14n389 a linkml:Annotation ;
 	skos:example "x-mitre-tactic" ;
 	linkml:tag "stix_type"^^xsd:anyURI .
-_:c14n389 skos:example "windows-service-start-type-enum" ;
-	linkml:tag "stix_vocabulary"^^xsd:anyURI .
 _:c14n39 skos:example "windows-service-status-enum" ;
 	linkml:tag "stix_vocabulary"^^xsd:anyURI .
-_:c14n390 a linkml:AnonymousClassExpression ;
+_:c14n390 skos:example "windows-service-start-type-enum" ;
+	linkml:tag "stix_vocabulary"^^xsd:anyURI .
+_:c14n391 a linkml:AnonymousClassExpression ;
 	linkml:slot_conditions <https://w3id.org/lmodel/attack/account_expires> .
-_:c14n391 a linkml:AnonymousSlotExpression ;
-	linkml:range <https://w3id.org/lmodel/attack/string> .
 _:c14n392 a linkml:AnonymousSlotExpression ;
+	linkml:range <https://w3id.org/lmodel/attack/string> .
+_:c14n393 a linkml:AnonymousSlotExpression ;
 	linkml:range <https://w3id.org/lmodel/attack/StixAccountType> .
-_:c14n393 a linkml:AnonymousClassExpression ;
+_:c14n394 a linkml:AnonymousClassExpression ;
 	linkml:slot_conditions <https://w3id.org/lmodel/attack/major_linker_version> .
-_:c14n394 a linkml:AnonymousSlotExpression ;
+_:c14n395 a linkml:AnonymousSlotExpression ;
 	linkml:range <https://w3id.org/lmodel/attack/StixGroupingContext> .
-_:c14n395 a linkml:AnonymousClassExpression ;
+_:c14n396 a linkml:AnonymousClassExpression ;
 	linkml:slot_conditions <https://w3id.org/lmodel/attack/major_os_version> .
-_:c14n396 a linkml:ClassRule ;
+_:c14n397 a linkml:ClassRule ;
 	sh:condition _:c14n151 ;
 	linkml:description "A longitude needs a latitude." ;
 	linkml:postconditions _:c14n119 .
-_:c14n397 a linkml:AnonymousSlotExpression ;
+_:c14n398 a linkml:AnonymousSlotExpression ;
 	linkml:range <https://w3id.org/lmodel/attack/StixAttackMotivation> .
-_:c14n398 skos:example "10.27" ;
+_:c14n399 skos:example "10.27" ;
 	linkml:tag "stix_section"^^xsd:anyURI .
-_:c14n399 a linkml:AnonymousClassExpression ;
-	linkml:slot_conditions <https://w3id.org/lmodel/attack/minor_os_version> .
 _:c14n4 a linkml:Annotation ;
 	skos:example "relationship" ;
 	linkml:tag "stix_type"^^xsd:anyURI .
 _:c14n40 a linkml:AnonymousClassExpression ;
 	linkml:slot_conditions <https://w3id.org/lmodel/attack/magic_hex> .
-_:c14n400 a linkml:AnonymousSlotExpression ;
-	linkml:range <https://w3id.org/lmodel/attack/StixMacAddress> .
+_:c14n400 a linkml:AnonymousClassExpression ;
+	linkml:slot_conditions <https://w3id.org/lmodel/attack/minor_os_version> .
 _:c14n401 a linkml:AnonymousSlotExpression ;
-	linkml:range <https://w3id.org/lmodel/attack/StixMarkingDefinitionType> .
-_:c14n402 a linkml:AnonymousSlotExpression ;
-	linkml:range <https://w3id.org/lmodel/attack/string> .
-_:c14n403 skos:example "attack-resource-level-ov" ;
-	linkml:tag "stix_vocabulary"^^xsd:anyURI .
-_:c14n404 a linkml:AnonymousClassExpression ;
-	linkml:slot_conditions <https://w3id.org/lmodel/attack/basic_constraints> .
-_:c14n406 a linkml:AnonymousSlotExpression ;
 	linkml:range <https://w3id.org/lmodel/attack/StixMacAddress> .
-_:c14n407 a linkml:AnonymousClassExpression ;
-	linkml:slot_conditions <https://w3id.org/lmodel/attack/subject_directory_attributes> .
-_:c14n408 skos:example "threat-actor-type-ov" ;
+_:c14n402 a linkml:AnonymousSlotExpression ;
+	linkml:range <https://w3id.org/lmodel/attack/StixMarkingDefinitionType> .
+_:c14n403 a linkml:AnonymousSlotExpression ;
+	linkml:range <https://w3id.org/lmodel/attack/string> .
+_:c14n404 skos:example "attack-resource-level-ov" ;
 	linkml:tag "stix_vocabulary"^^xsd:anyURI .
-_:c14n409 skos:example "tool-type-ov" ;
+_:c14n405 a linkml:AnonymousClassExpression ;
+	linkml:slot_conditions <https://w3id.org/lmodel/attack/basic_constraints> .
+_:c14n407 a linkml:AnonymousSlotExpression ;
+	linkml:range <https://w3id.org/lmodel/attack/StixMacAddress> .
+_:c14n408 a linkml:AnonymousClassExpression ;
+	linkml:slot_conditions <https://w3id.org/lmodel/attack/subject_directory_attributes> .
+_:c14n409 skos:example "threat-actor-type-ov" ;
 	linkml:tag "stix_vocabulary"^^xsd:anyURI .
 _:c14n41 a linkml:AnonymousClassExpression ;
 	linkml:slot_conditions <https://w3id.org/lmodel/attack/aslr_enabled> .
-_:c14n410 a linkml:Annotation ;
+_:c14n410 skos:example "tool-type-ov" ;
+	linkml:tag "stix_vocabulary"^^xsd:anyURI .
+_:c14n411 a linkml:Annotation ;
 	skos:example "^(enterprise|mobile|ics)-attack$" ;
 	linkml:tag "attack_id_pattern"^^xsd:anyURI .
-_:c14n412 a linkml:AnonymousSlotExpression ;
+_:c14n413 a linkml:AnonymousSlotExpression ;
 	linkml:range <https://w3id.org/lmodel/attack/StixWindowsPeBinaryType> .
-_:c14n414 a linkml:ClassRule ;
-	sh:condition _:c14n476 ;
+_:c14n415 a linkml:ClassRule ;
+	sh:condition _:c14n477 ;
 	linkml:description "Software uses techniques, not other software." ;
 	linkml:postconditions _:c14n331 .
-_:c14n415 a linkml:AnonymousClassExpression ;
-	linkml:slot_conditions <https://w3id.org/lmodel/attack/payload_bin> .
 _:c14n416 a linkml:AnonymousClassExpression ;
+	linkml:slot_conditions <https://w3id.org/lmodel/attack/payload_bin> .
+_:c14n417 a linkml:AnonymousClassExpression ;
 	linkml:slot_conditions <https://w3id.org/lmodel/attack/version> .
-_:c14n417 skos:example "10.2" ;
+_:c14n418 skos:example "10.2" ;
 	linkml:tag "stix_section"^^xsd:anyURI .
-_:c14n418 skos:example "10.4" ;
+_:c14n419 skos:example "10.4" ;
 	linkml:tag "stix_section"^^xsd:anyURI .
-_:c14n419 a linkml:AnonymousClassExpression ;
-	linkml:slot_conditions <https://w3id.org/lmodel/attack/name> .
 _:c14n42 a linkml:AnonymousSlotExpression ;
 	linkml:range <https://w3id.org/lmodel/attack/string> .
-_:c14n420 a linkml:ClassRule ;
+_:c14n420 a linkml:AnonymousClassExpression ;
+	linkml:slot_conditions <https://w3id.org/lmodel/attack/name> .
+_:c14n421 a linkml:ClassRule ;
 	sh:condition _:c14n634 ;
 	linkml:description "body and body_raw_ref exclude each other." ;
 	linkml:postconditions _:c14n232 .
-_:c14n423 a linkml:AnonymousSlotExpression ;
+_:c14n424 a linkml:AnonymousSlotExpression ;
 	linkml:range <https://w3id.org/lmodel/attack/StixMalwareResult> .
-_:c14n424 a linkml:Annotation ;
+_:c14n425 a linkml:Annotation ;
 	skos:example "vulnerability" ;
 	linkml:tag "stix_type"^^xsd:anyURI .
-_:c14n425 a linkml:Annotation ;
+_:c14n426 a linkml:Annotation ;
 	skos:example "x-mitre-data-component" ;
 	linkml:tag "stix_type"^^xsd:anyURI .
-_:c14n426 a linkml:AnonymousClassExpression ;
-	linkml:slot_conditions <https://w3id.org/lmodel/attack/external_id> .
 _:c14n427 a linkml:AnonymousClassExpression ;
+	linkml:slot_conditions <https://w3id.org/lmodel/attack/external_id> .
+_:c14n428 a linkml:AnonymousClassExpression ;
 	linkml:slot_conditions <https://w3id.org/lmodel/attack/policy_mappings> .
-_:c14n428 a linkml:Annotation ;
+_:c14n429 a linkml:Annotation ;
 	skos:example "bundle" ;
 	linkml:tag "stix_type"^^xsd:anyURI .
-_:c14n429 a linkml:ExtraSlotsExpression ;
-	linkml:range_expression _:c14n277 .
 _:c14n43 skos:example "10.7" ;
 	linkml:tag "stix_section"^^xsd:anyURI .
-_:c14n430 skos:example "10.1" ;
+_:c14n430 a linkml:ExtraSlotsExpression ;
+	linkml:range_expression _:c14n277 .
+_:c14n431 skos:example "10.1" ;
 	linkml:tag "stix_section"^^xsd:anyURI .
-_:c14n431 a linkml:AnonymousClassExpression ;
+_:c14n432 a linkml:AnonymousClassExpression ;
 	linkml:slot_conditions <https://w3id.org/lmodel/attack/private_key_usage_period_not_after> .
-_:c14n432 a linkml:Annotation ;
+_:c14n433 a linkml:Annotation ;
 	skos:example "x-mitre-asset" ;
 	linkml:tag "stix_type"^^xsd:anyURI .
-_:c14n433 a linkml:AnonymousClassExpression ;
+_:c14n434 a linkml:AnonymousClassExpression ;
 	linkml:slot_conditions <https://w3id.org/lmodel/attack/latitude> , <https://w3id.org/lmodel/attack/longitude> .
-_:c14n434 a linkml:AnonymousSlotExpression ;
-	linkml:range <https://w3id.org/lmodel/attack/string> .
 _:c14n435 a linkml:AnonymousSlotExpression ;
+	linkml:range <https://w3id.org/lmodel/attack/string> .
+_:c14n436 a linkml:AnonymousSlotExpression ;
 	linkml:range <https://w3id.org/lmodel/attack/StixDomainName> .
-_:c14n436 a linkml:AnonymousClassExpression ;
-	linkml:slot_conditions <https://w3id.org/lmodel/attack/machine_hex> .
 _:c14n437 a linkml:AnonymousClassExpression ;
+	linkml:slot_conditions <https://w3id.org/lmodel/attack/machine_hex> .
+_:c14n438 a linkml:AnonymousClassExpression ;
 	linkml:slot_conditions <https://w3id.org/lmodel/attack/alternate_data_streams> .
 _:c14n44 a linkml:Annotation ;
 	skos:example "domain-name" ;
 	linkml:tag "stix_type"^^xsd:anyURI .
-_:c14n440 skos:example "10.12" ;
+_:c14n441 skos:example "10.12" ;
 	linkml:tag "stix_section"^^xsd:anyURI .
-_:c14n441 a linkml:AnonymousClassExpression ;
-	linkml:slot_conditions <https://w3id.org/lmodel/attack/service_status> .
 _:c14n442 a linkml:AnonymousClassExpression ;
+	linkml:slot_conditions <https://w3id.org/lmodel/attack/service_status> .
+_:c14n443 a linkml:AnonymousClassExpression ;
 	linkml:slot_conditions <https://w3id.org/lmodel/attack/latitude> .
-_:c14n443 a linkml:ClassRule ;
+_:c14n444 a linkml:ClassRule ;
 	sh:condition _:c14n176 ;
 	linkml:description "A precision needs a latitude and a longitude." ;
 	linkml:postconditions _:c14n356 .
-_:c14n444 a linkml:AnonymousClassExpression ;
+_:c14n445 a linkml:AnonymousClassExpression ;
 	linkml:slot_conditions <https://w3id.org/lmodel/attack/can_escalate_privs> .
-_:c14n446 a linkml:Annotation ;
+_:c14n447 a linkml:Annotation ;
 	skos:example "campaign" ;
 	linkml:tag "stix_type"^^xsd:anyURI .
-_:c14n447 skos:example "10.10" ;
+_:c14n448 skos:example "10.10" ;
 	linkml:tag "stix_section"^^xsd:anyURI .
-_:c14n448 a linkml:Annotation ;
+_:c14n449 a linkml:Annotation ;
 	skos:example "autonomous-system" ;
 	linkml:tag "stix_type"^^xsd:anyURI .
-_:c14n449 a linkml:Annotation ;
-	skos:example "privilege-escalation" ;
-	linkml:tag "attack_tactic"^^xsd:anyURI .
 _:c14n45 a linkml:AnonymousClassExpression ;
 	linkml:slot_conditions <https://w3id.org/lmodel/attack/certificate_policies> .
-_:c14n450 a linkml:AnonymousClassExpression ;
+_:c14n450 a linkml:Annotation ;
+	skos:example "privilege-escalation" ;
+	linkml:tag "attack_tactic"^^xsd:anyURI .
+_:c14n451 a linkml:AnonymousClassExpression ;
 	linkml:slot_conditions <https://w3id.org/lmodel/attack/sections> .
-_:c14n452 a linkml:Annotation ;
+_:c14n453 a linkml:Annotation ;
 	skos:example "execution" ;
 	linkml:tag "attack_tactic"^^xsd:anyURI .
-_:c14n453 a linkml:ExtraSlotsExpression ;
+_:c14n454 a linkml:ExtraSlotsExpression ;
 	linkml:allowed true .
-_:c14n454 a linkml:AnonymousClassExpression ;
+_:c14n455 a linkml:AnonymousClassExpression ;
 	linkml:slot_conditions <https://w3id.org/lmodel/attack/validity_not_after> .
-_:c14n455 skos:example "windows-integrity-level-enum" ;
+_:c14n456 skos:example "windows-integrity-level-enum" ;
 	linkml:tag "stix_vocabulary"^^xsd:anyURI .
-_:c14n456 skos:example "extension-type-enum" ;
+_:c14n457 skos:example "extension-type-enum" ;
 	linkml:tag "stix_vocabulary"^^xsd:anyURI .
-_:c14n457 skos:example "implementation-language-ov" ;
+_:c14n458 skos:example "implementation-language-ov" ;
 	linkml:tag "stix_vocabulary"^^xsd:anyURI .
-_:c14n458 a linkml:AnonymousSlotExpression ;
-	linkml:range <https://w3id.org/lmodel/attack/StixRegion> .
 _:c14n459 a linkml:AnonymousSlotExpression ;
-	linkml:range <https://w3id.org/lmodel/attack/StixReportType> .
+	linkml:range <https://w3id.org/lmodel/attack/StixRegion> .
 _:c14n46 a linkml:AnonymousClassExpression ;
 	linkml:slot_conditions <https://w3id.org/lmodel/attack/start_type> .
-_:c14n461 a linkml:AnonymousSlotExpression ;
+_:c14n460 a linkml:AnonymousSlotExpression ;
+	linkml:range <https://w3id.org/lmodel/attack/StixReportType> .
+_:c14n462 a linkml:AnonymousSlotExpression ;
 	linkml:range <https://w3id.org/lmodel/attack/StixFile> .
-_:c14n463 skos:example "grouping-context-ov" ;
+_:c14n464 skos:example "grouping-context-ov" ;
 	linkml:tag "stix_vocabulary"^^xsd:anyURI .
-_:c14n464 a linkml:AnonymousSlotExpression ;
+_:c14n465 a linkml:AnonymousSlotExpression ;
 	linkml:range <https://w3id.org/lmodel/attack/string> .
-_:c14n466 skos:example "processor-architecture-ov" ;
+_:c14n467 skos:example "processor-architecture-ov" ;
 	linkml:tag "stix_vocabulary"^^xsd:anyURI .
-_:c14n467 a linkml:AnonymousClassExpression ;
+_:c14n468 a linkml:AnonymousClassExpression ;
 	linkml:slot_conditions <https://w3id.org/lmodel/attack/service_name> .
-_:c14n468 skos:example "v4.11.7" ;
+_:c14n469 skos:example "v4.11.7" ;
 	linkml:tag "attack_data_model_release"^^xsd:anyURI .
-_:c14n469 a linkml:AnonymousClassExpression ;
-	linkml:slot_conditions <https://w3id.org/lmodel/attack/credential_last_changed> .
 _:c14n47 skos:example "report-type-ov" ;
 	linkml:tag "stix_vocabulary"^^xsd:anyURI .
-_:c14n471 a linkml:Annotation ;
+_:c14n470 a linkml:AnonymousClassExpression ;
+	linkml:slot_conditions <https://w3id.org/lmodel/attack/credential_last_changed> .
+_:c14n472 a linkml:Annotation ;
 	skos:example "mobile-attack" ;
 	linkml:tag "attack_excluded_domains"^^xsd:anyURI .
-_:c14n473 a linkml:AnonymousClassExpression ;
+_:c14n474 a linkml:AnonymousClassExpression ;
 	linkml:slot_conditions <https://w3id.org/lmodel/attack/cwd> .
-_:c14n475 a linkml:AnonymousClassExpression ;
-	linkml:slot_conditions <https://w3id.org/lmodel/attack/subject_public_key_exponent> .
 _:c14n476 a linkml:AnonymousClassExpression ;
+	linkml:slot_conditions <https://w3id.org/lmodel/attack/subject_public_key_exponent> .
+_:c14n477 a linkml:AnonymousClassExpression ;
 	linkml:slot_conditions <https://w3id.org/lmodel/attack/relationship_type> , <https://w3id.org/lmodel/attack/source_ref> .
-_:c14n478 a linkml:Annotation ;
+_:c14n479 a linkml:Annotation ;
 	skos:example "mobile-attack" ;
 	linkml:tag "attack_domains"^^xsd:anyURI .
-_:c14n479 a linkml:ExtraSlotsExpression ;
-	linkml:range_expression _:c14n608 .
 _:c14n48 a linkml:AnonymousSlotExpression ;
-	linkml:any_of _:c14n327 , _:c14n362 , _:c14n548 , _:c14n560 , _:c14n614 .
-_:c14n480 a linkml:AnonymousSlotExpression ;
+	linkml:any_of _:c14n327 , _:c14n363 , _:c14n548 , _:c14n560 , _:c14n614 .
+_:c14n480 a linkml:ExtraSlotsExpression ;
+	linkml:range_expression _:c14n608 .
+_:c14n481 a linkml:AnonymousSlotExpression ;
 	linkml:range <https://w3id.org/lmodel/attack/StixDirectory> .
-_:c14n482 a linkml:AnonymousClassExpression ;
+_:c14n483 a linkml:AnonymousClassExpression ;
 	linkml:slot_conditions <https://w3id.org/lmodel/attack/definition> , <https://w3id.org/lmodel/attack/definition_type> .
-_:c14n483 a linkml:AnonymousSlotExpression ;
+_:c14n484 a linkml:AnonymousSlotExpression ;
 	linkml:range <https://w3id.org/lmodel/attack/StixAttackMotivation> .
-_:c14n485 a linkml:AnonymousClassExpression ;
-	linkml:slot_conditions <https://w3id.org/lmodel/attack/name> .
 _:c14n486 a linkml:AnonymousClassExpression ;
-	linkml:slot_conditions <https://w3id.org/lmodel/attack/image_width> .
+	linkml:slot_conditions <https://w3id.org/lmodel/attack/name> .
 _:c14n487 a linkml:AnonymousClassExpression ;
+	linkml:slot_conditions <https://w3id.org/lmodel/attack/image_width> .
+_:c14n488 a linkml:AnonymousClassExpression ;
 	linkml:slot_conditions <https://w3id.org/lmodel/attack/size_of_stack_commit> .
-_:c14n488 a linkml:ExtraSlotsExpression ;
-	linkml:range_expression _:c14n379 .
-_:c14n489 a linkml:AnonymousSlotExpression ;
-	linkml:range <https://w3id.org/lmodel/attack/string> .
+_:c14n489 a linkml:ExtraSlotsExpression ;
+	linkml:range_expression _:c14n380 .
 _:c14n49 a linkml:ExtraSlotsExpression ;
 	linkml:range_expression _:c14n519 .
-_:c14n490 a linkml:Annotation ;
+_:c14n490 a linkml:AnonymousSlotExpression ;
+	linkml:range <https://w3id.org/lmodel/attack/string> .
+_:c14n491 a linkml:Annotation ;
 	skos:example "enterprise-attack" ;
 	linkml:tag "attack_domains"^^xsd:anyURI .
-_:c14n492 a linkml:AnonymousClassExpression ;
+_:c14n493 a linkml:AnonymousClassExpression ;
 	linkml:slot_conditions <https://w3id.org/lmodel/attack/extensions> .
-_:c14n494 a linkml:Annotation ;
+_:c14n495 a linkml:Annotation ;
 	skos:example "tool" ;
 	linkml:tag "stix_type"^^xsd:anyURI .
-_:c14n495 a linkml:AnonymousClassExpression ;
+_:c14n496 a linkml:AnonymousClassExpression ;
 	linkml:slot_conditions <https://w3id.org/lmodel/attack/size_of_code> .
-_:c14n496 a linkml:AnonymousSlotExpression ;
+_:c14n497 a linkml:AnonymousSlotExpression ;
 	linkml:range <https://w3id.org/lmodel/attack/StixDomainObject> .
-_:c14n499 a linkml:Annotation ;
-	skos:example "grouping" ;
-	linkml:tag "stix_type"^^xsd:anyURI .
 _:c14n5 a linkml:AnonymousSlotExpression ;
 	linkml:range <https://w3id.org/lmodel/attack/StixDomainName> .
 _:c14n50 a linkml:AnonymousClassExpression ;
 	linkml:slot_conditions <https://w3id.org/lmodel/attack/subject_public_key_algorithm> .
 _:c14n500 a linkml:Annotation ;
-	skos:example "language-content" ;
+	skos:example "grouping" ;
 	linkml:tag "stix_type"^^xsd:anyURI .
 _:c14n501 a linkml:Annotation ;
+	skos:example "language-content" ;
+	linkml:tag "stix_type"^^xsd:anyURI .
+_:c14n502 a linkml:Annotation ;
 	skos:example "enterprise-attack" ;
 	linkml:tag "attack_domains"^^xsd:anyURI .
-_:c14n502 a linkml:AnonymousClassExpression ;
+_:c14n503 a linkml:AnonymousClassExpression ;
 	linkml:slot_conditions <https://w3id.org/lmodel/attack/user_id> .
-_:c14n504 a linkml:AnonymousSlotExpression ;
+_:c14n505 a linkml:AnonymousSlotExpression ;
 	linkml:range <https://w3id.org/lmodel/attack/StixPatternType> .
-_:c14n505 skos:example "10.24" ;
+_:c14n506 skos:example "10.24" ;
 	linkml:tag "stix_section"^^xsd:anyURI .
-_:c14n506 a linkml:AnonymousClassExpression ;
+_:c14n507 a linkml:AnonymousClassExpression ;
 	linkml:slot_conditions <https://w3id.org/lmodel/attack/body_raw_ref> .
-_:c14n507 skos:example "10.26" ;
+_:c14n508 skos:example "10.26" ;
 	linkml:tag "stix_section"^^xsd:anyURI .
-_:c14n508 skos:example "20664a889568dce884a1dac0ec7b12ae3a199f51" ;
-	linkml:tag "attack_stix_data_commit"^^xsd:anyURI .
 _:c14n509 a linkml:AnonymousSlotExpression ;
 	linkml:range <https://w3id.org/lmodel/attack/StixCyberObservableObject> .
 _:c14n51 a linkml:AnonymousClassExpression ;
@@ -11570,7 +11570,7 @@ _:c14n522 a linkml:AnonymousSlotExpression ;
 _:c14n523 a linkml:ClassRule ;
 	sh:condition _:c14n225 ;
 	linkml:description "Without extensions, a marking definition states its definition and definition type." ;
-	linkml:postconditions _:c14n482 .
+	linkml:postconditions _:c14n483 .
 _:c14n524 a linkml:AnonymousSlotExpression ;
 	linkml:range <https://w3id.org/lmodel/attack/StixArtifact> .
 _:c14n525 skos:example "threat-actor-sophistication-ov" ;
@@ -11584,7 +11584,7 @@ _:c14n529 a linkml:Annotation ;
 _:c14n53 a linkml:AnonymousSlotExpression ;
 	linkml:range <https://w3id.org/lmodel/attack/StixToolType> .
 _:c14n532 a linkml:ClassRule ;
-	sh:condition _:c14n415 ;
+	sh:condition _:c14n416 ;
 	linkml:description "payload_bin and url exclude each other." ;
 	linkml:postconditions _:c14n112 .
 _:c14n533 a linkml:AnonymousClassExpression ;
@@ -11690,7 +11690,7 @@ _:c14n580 a linkml:AnonymousClassExpression ;
 _:c14n581 a linkml:ClassRule ;
 	sh:condition _:c14n620 ;
 	linkml:description "A mitigation mitigates a technique." ;
-	linkml:postconditions _:c14n627 .
+	linkml:postconditions _:c14n628 .
 _:c14n582 a linkml:AnonymousSlotExpression ;
 	linkml:range <https://w3id.org/lmodel/attack/StixDomainObject> .
 _:c14n583 a linkml:AnonymousSlotExpression ;
@@ -11731,7 +11731,7 @@ _:c14n601 a linkml:AnonymousClassExpression ;
 _:c14n603 a linkml:AnonymousSlotExpression ;
 	linkml:range <https://w3id.org/lmodel/attack/integer> .
 _:c14n604 a linkml:AnonymousSlotExpression ;
-	linkml:any_of _:c14n136 , _:c14n18 , _:c14n349 , _:c14n371 , _:c14n372 , _:c14n612 .
+	linkml:any_of _:c14n136 , _:c14n18 , _:c14n349 , _:c14n372 , _:c14n373 , _:c14n612 .
 _:c14n605 skos:example "malware-capabilities-ov" ;
 	linkml:tag "stix_vocabulary"^^xsd:anyURI .
 _:c14n606 a linkml:AnonymousClassExpression ;
@@ -11790,7 +11790,7 @@ _:c14n629 a linkml:AnonymousClassExpression ;
 _:c14n63 a linkml:ClassRule ;
 	sh:condition _:c14n271 ;
 	linkml:description "A decryption key needs an encryption algorithm." ;
-	linkml:postconditions _:c14n376 .
+	linkml:postconditions _:c14n377 .
 _:c14n630 a linkml:AnonymousClassExpression ;
 	linkml:slot_conditions <https://w3id.org/lmodel/attack/source_ref> , <https://w3id.org/lmodel/attack/target_ref> .
 _:c14n631 a linkml:AnonymousClassExpression ;
@@ -11818,7 +11818,7 @@ _:c14n70 a linkml:AnonymousSlotExpression ;
 _:c14n71 a linkml:ClassRule ;
 	sh:condition _:c14n619 ;
 	linkml:description "A sub-technique belongs to a technique." ;
-	linkml:postconditions _:c14n628 .
+	linkml:postconditions _:c14n629 .
 _:c14n72 a linkml:AnonymousSlotExpression ;
 	linkml:range <https://w3id.org/lmodel/attack/StixIpv6Address> .
 _:c14n73 skos:example "windows-pebinary-type-ov" ;

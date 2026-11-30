@@ -7,7 +7,7 @@
     },
     {
       "tag": "attack_stix_data_commit",
-      "value": "20664a889568dce884a1dac0ec7b12ae3a199f51"
+      "value": "5bbae6aa5bf4197aa7abd44b4864d8043d4fed98"
     },
     {
       "tag": "attack_spec_version",
@@ -23038,7 +23038,7 @@
   ],
   "metamodel_version": "1.12.0",
   "source_file": "attack.yaml",
-  "source_file_date": "2026-10-31T10:34:34",
+  "source_file_date": "2026-11-30T21:47:08",
   "source_file_size": 43467,
   "@type": "SchemaDefinition",
   "@context": [
