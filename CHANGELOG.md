@@ -6,6 +6,10 @@ The `v0.0.0` tag is a baseline, not a release: it marks where versioning starts 
 
 ## [Unreleased]
 
+### Fixed
+
+- **The pinned ATT&CK v20.0 bundles match MITRE's data again**: MITRE moved the `v20.0` tag to a commit that corrects each collection's `created` timestamp, so `tests/data/attack-stix-data/manifest.json` and the schema's `attack_stix_data_commit` now name that commit.
+
 ## [0.2.3] - 2026-11-16
 
 ### Fixed
