@@ -75,7 +75,7 @@ linkml_meta = LinkMLMeta({'annotations': {'attack_data_model_commit': {'tag': 'a
                      'attack_spec_version': {'tag': 'attack_spec_version',
                                              'value': '3.3.0'},
                      'attack_stix_data_commit': {'tag': 'attack_stix_data_commit',
-                                                 'value': '20664a889568dce884a1dac0ec7b12ae3a199f51'},
+                                                 'value': '5bbae6aa5bf4197aa7abd44b4864d8043d4fed98'},
                      'stix_version': {'tag': 'stix_version', 'value': '2.1'}},
      'comments': ['The version is the ATT&CK release the schema renders, and '
                   'source is that release of mitre-attack/attack-stix-data, at the '

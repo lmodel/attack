@@ -17,7 +17,7 @@ see_also:
 - https://mitre-attack.github.io/attack-data-model/schemas/
 annotations:
   attack_release_date: '2026-10-13'
-  attack_stix_data_commit: 20664a889568dce884a1dac0ec7b12ae3a199f51
+  attack_stix_data_commit: 5bbae6aa5bf4197aa7abd44b4864d8043d4fed98
   attack_spec_version: 3.3.0
   attack_data_model_release: v4.11.7
   attack_data_model_commit: 99558689a7efecbb9eec74b1b1a5b6fbfad25f8a

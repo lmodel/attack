@@ -29,7 +29,7 @@ xsd:string a rdfs:Datatype ;
 	attack:attack_data_model_release "v4.11.7" ;
 	attack:attack_release_date "2026-10-13" ;
 	attack:attack_spec_version "3.3.0" ;
-	attack:attack_stix_data_commit "20664a889568dce884a1dac0ec7b12ae3a199f51" ;
+	attack:attack_stix_data_commit "5bbae6aa5bf4197aa7abd44b4864d8043d4fed98" ;
 	attack:stix_version "2.1" .
 attack:AttackAnalytic a owl:Class ;
 	rdfs:label "AttackAnalytic" ;
