@@ -10,15 +10,24 @@ try {
   Object.assign(prefs, JSON.parse(localStorage.getItem("ktl-display") || "{}"));
 } catch {}
 
+function savePrefs() {
+  try {
+    localStorage.setItem("ktl-display", JSON.stringify(prefs));
+  } catch {}
+}
+
 function applyPrefs() {
   root.dataset.theme = prefs.theme;
   root.dataset.size = prefs.size;
-  // A figure with a dark version, and the code colours, follow the choice too.
+  // A figure with a dark version, and the code colours, follow the choice too. The light code colours apply
+  // wherever the dark ones do not.
   const media = { auto: "(prefers-color-scheme: dark)", dark: "all", light: "not all" }[prefs.theme];
   for (const el of document.querySelectorAll('source[media*="prefers-color-scheme"], source[data-dark], #code-dark')) {
     el.dataset.dark = "";
     el.media = media;
   }
+  const light = document.getElementById("code-light");
+  if (light) light.media = { auto: "not all and (prefers-color-scheme: dark)", dark: "not all", light: "all" }[prefs.theme];
   // The graph page draws on a canvas, which takes its colours again on this.
   document.dispatchEvent(new Event("displaychange"));
 }
@@ -36,9 +45,7 @@ addEventListener("DOMContentLoaded", () => {
     input.checked = prefs[input.name] === input.value;
     input.addEventListener("change", () => {
       prefs[input.name] = input.value;
-      try {
-        localStorage.setItem("ktl-display", JSON.stringify(prefs));
-      } catch {}
+      savePrefs();
       applyPrefs();
     });
     // A choice made by pointer closes the menu. One made with the arrow keys leaves it open, since each key press chooses, and Escape closes it.
@@ -47,14 +54,38 @@ addEventListener("DOMContentLoaded", () => {
   // Again now the page is read, for its figures and for a choice that fell back.
   applyPrefs();
 
+  // The schema's lead on the home page stays folded away, or open, as the reader left it.
+  const exhibit = document.querySelector("details.hero");
+  if (exhibit) {
+    exhibit.open = prefs.exhibit !== "closed";
+    exhibit.addEventListener("toggle", () => {
+      prefs.exhibit = exhibit.open ? "open" : "closed";
+      savePrefs();
+    });
+  }
+
   // The navigation is built once per group, so the current page's link is marked here.
-  // A page that retells another has no link of its own, and the page it retells is marked.
+  // A page with no link of its own, such as a retelling, marks the link its main names in data-retells,
+  // as the current item and not the current page.
   const links = [...document.querySelectorAll("#nav a")].filter((a) => !a.hash);
   const here = [location.pathname, new URL(document.getElementById("main").dataset.retells ?? "", location).pathname];
-  for (const a of links.filter((a) => a.pathname === here.find((path) => links.some((link) => link.pathname === path)))) {
-    a.setAttribute("aria-current", "page");
+  const current = here.find((path) => links.some((link) => link.pathname === path));
+  for (const a of links.filter((a) => a.pathname === current)) {
+    a.setAttribute("aria-current", current === location.pathname ? "page" : "true");
     a.scrollIntoView({ block: "nearest" });
   }
+
+  // A table wider than its page scrolls sideways. While it does, it takes the keyboard's focus, so the arrow keys scroll it.
+  const tables = [...document.querySelectorAll(".prose table")];
+  const reach = () => {
+    for (const table of tables) {
+      if (table.scrollWidth > table.clientWidth) table.setAttribute("tabindex", "0");
+      else table.removeAttribute("tabindex");
+    }
+  };
+  reach();
+  // A table's width follows the window, the Text size and the page's fonts, which load last.
+  for (const [target, type] of [[window, "resize"], [window, "load"], [document, "displaychange"]]) target.addEventListener(type, reach);
 
   // A Copy button on each code block.
   for (const pre of document.querySelectorAll(".prose pre:not(.mermaid)")) {
@@ -120,18 +151,21 @@ addEventListener("DOMContentLoaded", () => {
   }
 
   // A Mermaid diagram moves into the same window, where the wheel or the buttons zoom it and a drag moves it.
-  // Mermaid draws it after the page loads, so the drawing is looked for on each click, not now.
-  for (const pre of document.querySelectorAll(".prose .mermaid")) {
-    Object.assign(pre, { tabIndex: 0, title: "Show the diagram at full size" });
-    pre.setAttribute("role", "button");
-    pre.classList.add("figure");
+  // The Enlarge button beside it opens it there, and so does a click on the drawing away from a link. The
+  // drawing is no button itself, since a link may not sit inside one, and a schema class's diagram links each
+  // class it names. Mermaid draws it after the page loads, so the drawing is looked for on each click, not now.
+  for (const box of document.querySelectorAll(".prose .diagram")) {
+    const pre = box.querySelector(".mermaid");
     const open = () => {
       const svg = pre.querySelector("svg");
       if (svg?.viewBox.baseVal?.width) enlarge(svg, "The diagram at full size", diagramView(svg, pre));
     };
-    pre.addEventListener("click", open);
-    pre.addEventListener("keydown", (event) => {
-      if (event.key === "Enter" || event.key === " ") (event.preventDefault(), open());
+    const button = Object.assign(document.createElement("button"), { type: "button", className: "enlarge", textContent: "Enlarge" });
+    button.addEventListener("click", open);
+    box.append(button);
+    pre.classList.add("figure");
+    pre.addEventListener("click", (event) => {
+      if (!event.target.closest("a")) open();
     });
   }
 
