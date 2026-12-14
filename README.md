@@ -5,7 +5,7 @@
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/lmodel/attack/badge)](https://scorecard.dev/viewer/?uri=github.com/lmodel/attack)
 [![KTL scorecard](https://img.shields.io/endpoint?url=https://lmodel.github.io/attack/badge.json)](https://lmodel.github.io/attack/health/)
 
-MITRE ATT&CK v20.0 (LinkML)
+MITRE ATT&CK v20.1 (LinkML)
 
 > **Only want to ask?** Install `ktl-docent` into any agent you use, by a route from [the install page](https://w3id.org/ktl/docs/install/), and ask it about this project. It answers from the bundle and says how far each answer has been checked.
 >
@@ -17,7 +17,7 @@ MITRE ATT&CK v20.0 (LinkML)
 
 ## What it models
 
-The schema models [MITRE ATT&CK®](https://attack.mitre.org) release v20.0 of 13 October 2026, as The MITRE Corporation (MITRE) publishes it in STIX 2.1 in [mitre-attack/attack-stix-data](https://github.com/mitre-attack/attack-stix-data/releases/tag/v20.0), with the STIX extensions of the [ATT&CK Data Model](https://mitre-attack.github.io/attack-data-model/schemas/) (ADM) v4.11.7. ATT&CK® is a registered trademark of The MITRE Corporation.
+The schema models [MITRE ATT&CK®](https://attack.mitre.org) release v20.1 of 5 November 2026, as The MITRE Corporation (MITRE) publishes it in STIX 2.1 in [mitre-attack/attack-stix-data](https://github.com/mitre-attack/attack-stix-data/releases/tag/v20.1), with the STIX extensions of the [ATT&CK Data Model](https://mitre-attack.github.io/attack-data-model/schemas/) (ADM) v4.11.7. ATT&CK® is a registered trademark of The MITRE Corporation.
 
 Each class extends the [lmodel/stix](https://github.com/lmodel/stix) class it builds on, from the stix modules copied under `src/attack/schema/stix/`. ATT&CK's own properties keep the keys MITRE's data writes, so a bundle validates unchanged. Where the data departs from the ADM, the schema follows the data, and `tests/test_upstream.py` lists each departure.
 
@@ -29,7 +29,7 @@ None of its own: ATT&CK's classes are STIX's, and the stix modules carry the map
 
 ## Not modelled here
 
-* ATT&CK releases other than v20.0, and its STIX 2.0 form in [mitre/cti](https://github.com/mitre/cti).
+* ATT&CK releases other than v20.1, and its STIX 2.0 form in [mitre/cti](https://github.com/mitre/cti).
 * The collection index, `index.json`, which lists the releases of each domain.
 * ATT&CK's other data, such as Navigator layers and the mappings MITRE keeps to other frameworks outside the bundles.
 * The ADM's rules that no validator checks, which [docs/index.md](docs/index.md) lists and the tests apply.

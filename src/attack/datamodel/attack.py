@@ -59,7 +59,7 @@ from linkml_runtime.linkml_model.types import Boolean, Float, Integer, String, U
 from linkml_runtime.utils.metamodelcore import Bool, URI
 
 metamodel_version = "1.12.0"
-version = "20.0"
+version = "20.1"
 
 # Namespaces
 ATTACK = CurieNamespace('attack', 'https://w3id.org/lmodel/attack/')
@@ -1312,7 +1312,6 @@ class AttackDetectionStrategy(StixDomainObject):
     x_mitre_version: str = None
     x_mitre_domains: Union[Union[str, "AttackDomain"], list[Union[str, "AttackDomain"]]] = None
     x_mitre_modified_by_ref: Union[str, StixIdentityId] = None
-    x_mitre_analytic_refs: Union[Union[str, AttackAnalyticId], list[Union[str, AttackAnalyticId]]] = None
     type: str = None
     created_by_ref: Union[str, StixIdentityId] = None
     object_marking_refs: Union[Union[str, StixMarkingDefinitionId], list[Union[str, StixMarkingDefinitionId]]] = None
@@ -1320,6 +1319,7 @@ class AttackDetectionStrategy(StixDomainObject):
     x_mitre_deprecated: Optional[Union[bool, Bool]] = None
     x_mitre_old_attack_id: Optional[str] = None
     x_mitre_contributors: Optional[Union[str, list[str]]] = empty_list()
+    x_mitre_analytic_refs: Optional[Union[Union[str, AttackAnalyticId], list[Union[str, AttackAnalyticId]]]] = empty_list()
 
     def __post_init__(self, *_: str, **kwargs: Any):
         if self._is_empty(self.id):
@@ -1353,12 +1353,6 @@ class AttackDetectionStrategy(StixDomainObject):
         if not isinstance(self.x_mitre_modified_by_ref, StixIdentityId):
             self.x_mitre_modified_by_ref = StixIdentityId(self.x_mitre_modified_by_ref)
 
-        if self._is_empty(self.x_mitre_analytic_refs):
-            self.MissingRequiredField("x_mitre_analytic_refs")
-        if not isinstance(self.x_mitre_analytic_refs, list):
-            self.x_mitre_analytic_refs = [self.x_mitre_analytic_refs] if self.x_mitre_analytic_refs is not None else []
-        self.x_mitre_analytic_refs = [v if isinstance(v, AttackAnalyticId) else AttackAnalyticId(v) for v in self.x_mitre_analytic_refs]
-
         if self._is_empty(self.type):
             self.MissingRequiredField("type")
         if not isinstance(self.type, str):
@@ -1388,6 +1382,10 @@ class AttackDetectionStrategy(StixDomainObject):
         if not isinstance(self.x_mitre_contributors, list):
             self.x_mitre_contributors = [self.x_mitre_contributors] if self.x_mitre_contributors is not None else []
         self.x_mitre_contributors = [v if isinstance(v, str) else str(v) for v in self.x_mitre_contributors]
+
+        if not isinstance(self.x_mitre_analytic_refs, list):
+            self.x_mitre_analytic_refs = [self.x_mitre_analytic_refs] if self.x_mitre_analytic_refs is not None else []
+        self.x_mitre_analytic_refs = [v if isinstance(v, AttackAnalyticId) else AttackAnalyticId(v) for v in self.x_mitre_analytic_refs]
 
         super().__post_init__(**kwargs)
 
@@ -9148,7 +9146,7 @@ slots.AttackDetectionStrategy_x_mitre_modified_by_ref = Slot(uri=ATTACK.x_mitre_
                    pattern=re.compile(r'^identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5$'))
 
 slots.AttackDetectionStrategy_x_mitre_analytic_refs = Slot(uri=ATTACK.x_mitre_analytic_refs, name="AttackDetectionStrategy_x_mitre_analytic_refs", curie=ATTACK.curie('x_mitre_analytic_refs'),
-                   model_uri=ATTACK.AttackDetectionStrategy_x_mitre_analytic_refs, domain=AttackDetectionStrategy, range=Union[Union[str, AttackAnalyticId], list[Union[str, AttackAnalyticId]]],
+                   model_uri=ATTACK.AttackDetectionStrategy_x_mitre_analytic_refs, domain=AttackDetectionStrategy, range=Optional[Union[Union[str, AttackAnalyticId], list[Union[str, AttackAnalyticId]]]],
                    pattern=re.compile(r'^x-mitre-analytic--[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-5][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$'))
 
 slots.AttackAnalytic_id = Slot(uri=STIX.id, name="AttackAnalytic_id", curie=STIX.curie('id'),

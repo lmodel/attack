@@ -30,7 +30,7 @@ from pydantic import (
 
 
 metamodel_version = "1.12.0"
-version = "20.0"
+version = "20.1"
 
 
 class ConfiguredBaseModel(BaseModel):
@@ -71,11 +71,11 @@ linkml_meta = LinkMLMeta({'annotations': {'attack_data_model_commit': {'tag': 'a
                      'attack_data_model_release': {'tag': 'attack_data_model_release',
                                                    'value': 'v4.11.7'},
                      'attack_release_date': {'tag': 'attack_release_date',
-                                             'value': '2026-10-13'},
+                                             'value': '2026-11-05'},
                      'attack_spec_version': {'tag': 'attack_spec_version',
                                              'value': '3.3.0'},
                      'attack_stix_data_commit': {'tag': 'attack_stix_data_commit',
-                                                 'value': '5bbae6aa5bf4197aa7abd44b4864d8043d4fed98'},
+                                                 'value': 'f59b03ecf828579d5f9e93683ce25b7e2e5fd9d7'},
                      'stix_version': {'tag': 'stix_version', 'value': '2.1'}},
      'comments': ['The version is the ATT&CK release the schema renders, and '
                   'source is that release of mitre-attack/attack-stix-data, at the '
@@ -88,8 +88,8 @@ linkml_meta = LinkMLMeta({'annotations': {'attack_data_model_commit': {'tag': 'a
                   'release of its v4.11 line as a pre-release, published under '
                   "npm's next tag, while npm's latest is v4.10.1. The schema "
                   'follows v4.11.7 all the same, because the schema fixes of '
-                  'v4.11.1 to v4.11.6 match the v20.0 data, which post-dates them.',
-                  'The schema follows the data MITRE publishes. Where the v20.0 '
+                  'v4.11.1 to v4.11.6 match the v20.1 data, which post-dates them.',
+                  'The schema follows the data MITRE publishes. Where the v20.1 '
                   'data departs from the ADM, the schema accepts the data, and '
                   'tests/test_upstream.py lists each departure with its reason.',
                   "Some of the ADM's rules are beyond the validator, such as the "
@@ -127,7 +127,7 @@ linkml_meta = LinkMLMeta({'annotations': {'attack_data_model_commit': {'tag': 'a
      'see_also': ['https://lmodel.github.io/attack',
                   'https://attack.mitre.org/resources/versions/',
                   'https://mitre-attack.github.io/attack-data-model/schemas/'],
-     'source': 'https://github.com/mitre-attack/attack-stix-data/releases/tag/v20.0',
+     'source': 'https://github.com/mitre-attack/attack-stix-data/releases/tag/v20.1',
      'source_file': 'src/attack/schema/attack.yaml',
      'title': 'MITRE ATT&CK'} )
 
@@ -12518,7 +12518,7 @@ class AttackDataSource(StixDomainObject):
                                        'value': 'x-mitre-data-source'}},
          'deprecated': 'The ADM deprecates data sources in ATT&CK specification 3.3.0, '
                        'in favour of detection strategies, and removes them in 4.0.0. '
-                       'Every data source of the v20.0 data is deprecated.',
+                       'Every data source of the v20.1 data is deprecated.',
          'from_schema': 'https://w3id.org/lmodel/attack',
          'slot_usage': {'created_by_ref': {'name': 'created_by_ref', 'required': True},
                         'description': {'name': 'description', 'required': True},
@@ -13245,8 +13245,18 @@ class AttackDetectionStrategy(StixDomainObject):
                                                 'required': True},
                         'type': {'equals_string': 'x-mitre-detection-strategy',
                                  'name': 'type'},
-                        'x_mitre_analytic_refs': {'name': 'x_mitre_analytic_refs',
-                                                  'required': True},
+                        'x_mitre_analytic_refs': {'comments': ['The ADM requires at '
+                                                               'least one. Two '
+                                                               'deprecated ICS '
+                                                               'detection strategies '
+                                                               'of the v20.1 data have '
+                                                               'none, so the schema '
+                                                               'does not require it, '
+                                                               'and '
+                                                               'tests/attack_rules.py '
+                                                               'asks it of the '
+                                                               'others.'],
+                                                  'name': 'x_mitre_analytic_refs'},
                         'x_mitre_attack_spec_version': {'name': 'x_mitre_attack_spec_version',
                                                         'required': True},
                         'x_mitre_domains': {'name': 'x_mitre_domains',
@@ -13403,7 +13413,10 @@ class AttackDetectionStrategy(StixDomainObject):
                        'AttackDataSource',
                        'AttackDetectionStrategy'],
          'slot_uri': 'attack:x_mitre_contributors'} })
-    x_mitre_analytic_refs: list[str] = Field(default=..., description="""The analytics that carry out the detection strategy, each named once.""", min_length=1, json_schema_extra = { "linkml_meta": {'domain_of': ['AttackDetectionStrategy'],
+    x_mitre_analytic_refs: Optional[list[str]] = Field(default=None, description="""The analytics that carry out the detection strategy, each named once.""", min_length=1, json_schema_extra = { "linkml_meta": {'comments': ['The ADM requires at least one. Two deprecated ICS detection '
+                      'strategies of the v20.1 data have none, so the schema does not '
+                      'require it, and tests/attack_rules.py asks it of the others.'],
+         'domain_of': ['AttackDetectionStrategy'],
          'slot_uri': 'attack:x_mitre_analytic_refs'} })
     created_by_ref: str = Field(default=..., description="""A reference to the identity of the object's creator.""", json_schema_extra = { "linkml_meta": {'close_mappings': ['uco-core:createdBy'],
          'domain_of': ['StixCommonObject', 'StixMarkingDefinition'],
@@ -13967,7 +13980,7 @@ class AttackRelationship(StixRelationship):
                                                                           'pattern': '^x-mitre-asset--'}}},
                     'preconditions': {'slot_conditions': {'relationship_type': {'equals_string': 'targets',
                                                                                 'name': 'relationship_type'}}}},
-                   {'comments': ['The ADM asks for one of the same type; the v20.0 '
+                   {'comments': ['The ADM asks for one of the same type; the v20.1 '
                                  'data has a malware revoked by a tool, so the rule '
                                  'does not.'],
                     'description': 'An object that can be revoked is replaced by '

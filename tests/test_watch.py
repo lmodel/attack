@@ -54,7 +54,7 @@ def _answers(watch, latest, adm_releases=ADM_RELEASES):
     folders = {}
     for name, pin in watch.MANIFEST["fetched"].items():
         folder, _, base = name.rpartition("/")
-        older = base.replace("-20.0.json", "-19.0.json")
+        older = base.replace("-20.1.json", "-20.0.json")
         folders[folder] = [
             {"name": base, "type": "file", "sha": pin["git_blob"]},
             {"name": older, "type": "file", "sha": "0" * 40},
@@ -148,7 +148,7 @@ def test_a_release_that_changes_or_drops_a_bundle(watch, tmp_path):
     answers = _answers(watch, NEWER)
     data = f"{watch.API}/{watch.DATA_REPO}"
     answers[f"{data}/contents/ics-attack?ref={NEWER}"] = [
-        {"name": "ics-attack-20.0.json", "type": "file", "sha": "3" * 40}
+        {"name": "ics-attack-20.1.json", "type": "file", "sha": "3" * 40}
     ]
     answers[f"{data}/contents/enterprise-attack?ref={NEWER}"] = [
         {"name": "enterprise-attack-21.0.json", "type": "file", "sha": "2" * 40}
@@ -157,9 +157,9 @@ def test_a_release_that_changes_or_drops_a_bundle(watch, tmp_path):
     _stub(watch, answers)
     code, text = _run(watch, tmp_path)
     assert code == 1
-    assert f"**`{NEWER}` changes `ics-attack/ics-attack-20.0.json`.**" in text
+    assert f"**`{NEWER}` changes `ics-attack/ics-attack-20.1.json`.**" in text
     assert (
-        f"**`{NEWER}` no longer holds `enterprise-attack/enterprise-attack-20.0.json`.**"
+        f"**`{NEWER}` no longer holds `enterprise-attack/enterprise-attack-20.1.json`.**"
         in text
     )
     assert f"**`{NEWER}` no longer holds `mobile-attack/`.**" in text
@@ -173,13 +173,13 @@ def test_a_pinned_file_that_is_not_the_pinned_blob(watch, tmp_path):
         f"{watch.API}/{watch.DATA_REPO}/contents/ics-attack?ref={watch.PINNED_COMMIT}"
     )
     answers[folder] = [
-        {"name": "ics-attack-20.0.json", "type": "file", "sha": "7" * 40}
+        {"name": "ics-attack-20.1.json", "type": "file", "sha": "7" * 40}
     ]
     _stub(watch, answers)
     code, text = _run(watch, tmp_path)
     assert code == 1
     assert (
-        f"**`ics-attack/ics-attack-20.0.json` at commit `{watch.PINNED_COMMIT[:12]}` "
+        f"**`ics-attack/ics-attack-20.1.json` at commit `{watch.PINNED_COMMIT[:12]}` "
         "is not the pinned blob.**" in text
     )
 

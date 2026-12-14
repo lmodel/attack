@@ -9,9 +9,9 @@ MITRE ATT&CK
 ------------
 
 src/attack/schema/attack.yaml, src/attack/datamodel/ and project/ model
-MITRE ATT&CK, version 20.0 (13 October 2026), as The MITRE Corporation
+MITRE ATT&CK, version 20.1 (5 November 2026), as The MITRE Corporation
 (MITRE) publishes it in STIX 2.1 at
-https://github.com/mitre-attack/attack-stix-data (tag v20.0). They are
+https://github.com/mitre-attack/attack-stix-data (tag v20.1). They are
 this project's rendering, written in its own words; they are not MITRE's,
 and their use does not imply endorsement by MITRE. ATT&CK® is a
 registered trademark of The MITRE Corporation.

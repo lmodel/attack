@@ -10,6 +10,11 @@ The `v0.0.0` tag is a baseline, not a release: it marks where versioning starts 
 
 - **The shell lint runs the runner image's shellcheck instead of downloading one.**
 
+### Changed
+
+- **The schema and the pinned bundles are at ATT&CK v20.1 of 5 November 2026.**
+- **A detection strategy validates without an analytic, since two deprecated ICS ones in v20.1 have none; the tests still ask the others for one.**
+
 ## [0.2.5] - 2026-11-30
 
 ### Fixed

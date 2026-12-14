@@ -3,11 +3,11 @@
   "annotations": {
     "attack_release_date": {
       "tag": "attack_release_date",
-      "value": "2026-10-13"
+      "value": "2026-11-05"
     },
     "attack_stix_data_commit": {
       "tag": "attack_stix_data_commit",
-      "value": "5bbae6aa5bf4197aa7abd44b4864d8043d4fed98"
+      "value": "f59b03ecf828579d5f9e93683ce25b7e2e5fd9d7"
     },
     "attack_spec_version": {
       "tag": "attack_spec_version",
@@ -30,18 +30,18 @@
   "title": "MITRE ATT&CK",
   "comments": [
     "The version is the ATT&CK release the schema renders, and source is that release of mitre-attack/attack-stix-data, at the commit in the annotations. tests/data/attack-stix-data/manifest.json pins its bundles by hash, and scripts/check_upstream_release.py reports a newer release.",
-    "The ATT&CK Data Model (ADM), mitre-attack/attack-data-model, defines the STIX extensions ATT&CK uses. MITRE marks every release of its v4.11 line as a pre-release, published under npm's next tag, while npm's latest is v4.10.1. The schema follows v4.11.7 all the same, because the schema fixes of v4.11.1 to v4.11.6 match the v20.0 data, which post-dates them.",
-    "The schema follows the data MITRE publishes. Where the v20.0 data departs from the ADM, the schema accepts the data, and tests/test_upstream.py lists each departure with its reason.",
+    "The ATT&CK Data Model (ADM), mitre-attack/attack-data-model, defines the STIX extensions ATT&CK uses. MITRE marks every release of its v4.11 line as a pre-release, published under npm's next tag, while npm's latest is v4.10.1. The schema follows v4.11.7 all the same, because the schema fixes of v4.11.1 to v4.11.6 match the v20.1 data, which post-dates them.",
+    "The schema follows the data MITRE publishes. Where the v20.1 data departs from the ADM, the schema accepts the data, and tests/test_upstream.py lists each departure with its reason.",
     "Some of the ADM's rules are beyond the validator, such as the order of a list or a rule across a bundle. tests/attack_rules.py checks them over the examples and the bundles, and docs/index.md lists them; the annotations attack_id_pattern, attack_domains, attack_excluded_domains and attack_tactic give the values those rules read."
   ],
-  "source": "https://github.com/mitre-attack/attack-stix-data/releases/tag/v20.0",
+  "source": "https://github.com/mitre-attack/attack-stix-data/releases/tag/v20.1",
   "see_also": [
     "https://lmodel.github.io/attack",
     "https://attack.mitre.org/resources/versions/",
     "https://mitre-attack.github.io/attack-data-model/schemas/"
   ],
   "id": "https://w3id.org/lmodel/attack",
-  "version": "20.0",
+  "version": "20.1",
   "license": "Apache-2.0",
   "prefixes": {
     "linkml": {
@@ -503,7 +503,7 @@
         "Office 365": {
           "text": "Office 365",
           "comments": [
-            "Not in the ADM's platform list. Three revoked Enterprise techniques of the v20.0 data still carry it."
+            "Not in the ADM's platform list. Three revoked Enterprise techniques of the v20.1 data still carry it."
           ]
         },
         "Office Suite": {
@@ -13245,7 +13245,7 @@
         }
       },
       "description": "A data source: a kind of information that can be collected to detect techniques, made of data components. Its ATT&CK ID is DS and four digits.",
-      "deprecated": "The ADM deprecates data sources in ATT&CK specification 3.3.0, in favour of detection strategies, and removes them in 4.0.0. Every data source of the v20.0 data is deprecated.",
+      "deprecated": "The ADM deprecates data sources in ATT&CK specification 3.3.0, in favour of detection strategies, and removes them in 4.0.0. Every data source of the v20.1 data is deprecated.",
       "from_schema": "https://w3id.org/lmodel/attack",
       "is_a": "StixDomainObject",
       "slots": [
@@ -14461,7 +14461,9 @@
         },
         "x_mitre_analytic_refs": {
           "name": "x_mitre_analytic_refs",
-          "required": true
+          "comments": [
+            "The ADM requires at least one. Two deprecated ICS detection strategies of the v20.1 data have none, so the schema does not require it, and tests/attack_rules.py asks it of the others."
+          ]
         }
       },
       "attributes": {
@@ -14701,6 +14703,9 @@
         "x_mitre_analytic_refs": {
           "name": "x_mitre_analytic_refs",
           "description": "The analytics that carry out the detection strategy, each named once.",
+          "comments": [
+            "The ADM requires at least one. Two deprecated ICS detection strategies of the v20.1 data have none, so the schema does not require it, and tests/attack_rules.py asks it of the others."
+          ],
           "from_schema": "https://w3id.org/lmodel/attack",
           "slot_uri": "attack:x_mitre_analytic_refs",
           "owner": "AttackDetectionStrategy",
@@ -14708,7 +14713,6 @@
             "AttackDetectionStrategy"
           ],
           "range": "AttackAnalytic",
-          "required": true,
           "multivalued": true,
           "pattern": "^x-mitre-analytic--[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-5][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
           "minimum_cardinality": 1
@@ -16181,7 +16185,7 @@
           },
           "description": "An object that can be revoked is replaced by another such object.",
           "comments": [
-            "The ADM asks for one of the same type; the v20.0 data has a malware revoked by a tool, so the rule does not."
+            "The ADM asks for one of the same type; the v20.1 data has a malware revoked by a tool, so the rule does not."
           ]
         }
       ]

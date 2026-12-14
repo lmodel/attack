@@ -12,7 +12,7 @@ tests check that:
 - NOTICE reproduces MITRE's copyright designation and licence, as the
   licence asks of every copy.
 
-They also list where the v20.0 data departs from the ADM, in one object and
+They also list where the v20.1 data departs from the ADM, in one object and
 across a bundle.
 """
 
@@ -37,9 +37,9 @@ SCHEMA = ROOT / "src" / "attack" / "schema" / "attack.yaml"
 
 @dataclass(frozen=True)
 class Departure:
-    """A place where MITRE's v20.0 data departs from the ADM: the rule of
+    """A place where MITRE's v20.1 data departs from the ADM: the rule of
     tests/attack_rules.py it breaks, which breaches it covers, and how many
-    objects of the v20.0 bundles it covers."""
+    objects of the v20.1 bundles it covers."""
 
     rule: str
     covers: Callable[[dict, str], bool]
@@ -50,10 +50,10 @@ def _retired(obj):
     return bool(obj.get("revoked") or obj.get("x_mitre_deprecated"))
 
 
-# Where the v20.0 data departs from the ADM v4.11.7, the schema follows the
+# Where the v20.1 data departs from the ADM v4.11.7, the schema follows the
 # data, and each departure excuses the breaches it covers. The extract holds a
 # witness of each (test_each_departure_has_a_witness), and
-# tests/test_attack_data.py holds each to its count over the v20.0 bundles, so
+# tests/test_attack_data.py holds each to its count over the v20.1 bundles, so
 # a release that changes one fails until this list follows it.
 KNOWN_DEPARTURES = {
     # Enterprise's tactics TA0005 and TA0112 have the short names stealth and
@@ -103,6 +103,13 @@ KNOWN_DEPARTURES = {
     "a malware revoked by a tool": Departure(
         "revoked-by type", lambda obj, what: what == "malware revoked by tool", 1
     ),
+    # Two deprecated ICS detection strategies (DET0735 and DET0760) have no
+    # analytic, where the ADM asks every detection strategy for at least one.
+    # The schema does not require one; the rule holds for every detection
+    # strategy that is not deprecated.
+    "deprecated detection strategies without an analytic": Departure(
+        "analytic refs", lambda obj, what: obj.get("x_mitre_deprecated") is True, 2
+    ),
 }
 
 
@@ -120,7 +127,7 @@ def excused(obj, rule, what):
 
 @dataclass(frozen=True)
 class BundleDeparture:
-    """A place where MITRE's v20.0 data breaks a statement of the ADM's
+    """A place where MITRE's v20.1 data breaks a statement of the ADM's
     documentation that holds across a bundle: the rule of
     `bundle_breaches` in tests/attack_rules.py, and the key of each breach.
     A key is a sub-technique's ATT&CK ID, or an analytic's and the index of
@@ -130,9 +137,9 @@ class BundleDeparture:
     keys: frozenset[str]
 
 
-# The ADM's documentation says more than its code checks. Where the v20.0
+# The ADM's documentation says more than its code checks. Where the v20.1
 # data breaks such a statement, the breaches are listed here, each group with
-# its reason. tests/test_attack_data.py holds the list to the v20.0 bundles
+# its reason. tests/test_attack_data.py holds the list to the v20.1 bundles
 # exactly, so a release that adds a breach or mends a listed one fails until
 # this list follows it.
 KNOWN_BUNDLE_DEPARTURES = {
@@ -180,43 +187,20 @@ KNOWN_BUNDLE_DEPARTURES = {
             }
         ),
     ),
-    # Seven references, four in Enterprise and three in ICS, name a log their
+    # Six references, three in Enterprise and three in ICS, name a log their
     # data component does not list, or a channel the component words
-    # otherwise. The logs include `linus:syslog` for `linux:syslog`,
-    # `device:cli` and a bare `WinEventLog`, and a channel is `EventCode=13`
-    # beside the component's `EventCode=13, 14`.
+    # otherwise. The logs include `device:cli` and a bare `WinEventLog`, and a
+    # channel is `EventCode=13` beside the component's `EventCode=13, 14`.
     "log source references to a log the data component lacks": BundleDeparture(
         "log source",
         frozenset(
             {
-                "AN0272/1",
                 "AN0580/2",
                 "AN0861/3",
                 "AN1331/1",
                 "AN2085/0",
                 "AN2090/0",
                 "AN2091/1",
-            }
-        ),
-    ),
-    # Twelve ICS references name one of four Enterprise data components
-    # (DC0035, DC0051, DC0053 and DC0079), which the ICS bundle does not hold.
-    "ICS references to an Enterprise data component": BundleDeparture(
-        "log source component",
-        frozenset(
-            {
-                "AN1855/2",
-                "AN1899/0",
-                "AN1932/0",
-                "AN2154/0",
-                "AN2167/1",
-                "AN2261/1",
-                "AN2264/0",
-                "AN2266/0",
-                "AN2267/0",
-                "AN2269/0",
-                "AN2272/0",
-                "AN2279/0",
             }
         ),
     ),

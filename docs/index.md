@@ -1,6 +1,6 @@
 # attack
 
-This project is a LinkML model of MITRE ATT&CK v20.0 as The MITRE
+This project is a LinkML model of MITRE ATT&CK v20.1 as The MITRE
 Corporation (MITRE) publishes it in STIX 2.1, with the extensions the ATT&CK
 Data Model (ADM) v4.11.7 defines. It covers the techniques, tactics, groups,
 campaigns, software, mitigations, assets, detection strategies, analytics,
@@ -46,7 +46,8 @@ in `just test-attack-data`, every object of the bundles:
   of one of those domains, one with `attack_excluded_domains` never on an
   object of those, and one with `attack_tactic` only beside a kill chain
   phase of that tactic;
-- a technique has at least one kill chain phase;
+- a technique has at least one kill chain phase, and a detection strategy at
+  least one analytic;
 - no text of an object, such as a name, a description or an external
   reference's source, is empty or only whitespace;
 - a list of platforms, analytics, log sources, log source references or
