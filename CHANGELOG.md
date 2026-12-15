@@ -9,6 +9,7 @@ The `v0.0.0` tag is a baseline, not a release: it marks where versioning starts 
 ### Fixed
 
 - **The shell lint runs the runner image's shellcheck instead of downloading one.**
+- **The upstream watch lists the ATT&CK Data Model's pre-release v4.12.0, read and not followed, for information instead of failing on it.**
 
 ### Changed
 
