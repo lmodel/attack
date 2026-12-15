@@ -26,9 +26,9 @@ bundle. It prints a Markdown report and exits 1 when:
   pinned bundle;
 - the licence at the latest release or on the default branch is not the
   pinned one, or the copy of it differs;
-- the ADM has a newer stable release, of any version, or a pre-release on
-  the pinned major line that is newer than ``ADM_PRERELEASE_READ``, the
-  newest one read and not followed, such as a 4.12.1 after 4.12.0.
+- the ADM has a newer stable release, of any version, or a newer
+  pre-release on the pinned major line, such as a 4.11.8 after 4.11.7,
+  unless ``ADM_PRERELEASES_READ`` names it as read and not followed.
   GitHub's pre-release flag and the version decide, not the form of the
   tag: MITRE marks its v4.11 line as pre-releases although their tags
   carry no suffix. A pre-release of another major line, such as a 5.0.0
@@ -39,8 +39,8 @@ bundle. It prints a Markdown report and exits 1 when:
   ``MAX_BYTES``.
 
 A bundle that a newer release adds beside the pinned ones is listed for
-information, and so is a pre-release on the pinned major line that is newer
-than the pin but no newer than ``ADM_PRERELEASE_READ``. Text the API chose, such as a tag name or an error, is quoted as
+information, and so is a newer pre-release that ``ADM_PRERELEASES_READ``
+names. Text the API chose, such as a tag name or an error, is quoted as
 code, so the issue the workflow opens cannot mention anyone. Set
 ``GITHUB_TOKEN`` to raise the API rate limit; the token goes to
 api.github.com alone and never on to a redirect. Usage::
@@ -92,14 +92,15 @@ ADM_REPO = "mitre-attack/attack-data-model"
 PINNED_ADM_TAG = "v4.11.7"
 PINNED_ADM_COMMIT = "99558689a7efecbb9eec74b1b1a5b6fbfad25f8a"
 
-# The newest pre-release on the pinned line that was read, on 2026-12-14, and
-# not followed. Against v4.11.7, v4.12.0 adds the platform AI, which no object
-# of the v20.1 data carries; its other changes move a link in a description
-# and an import. A pre-release up to this one is listed for information. A
-# newer one sets attention, and so does any newer stable release, v4.12.0
-# among them once MITRE promotes it. Move it when a newer pre-release is read
-# and not followed.
-ADM_PRERELEASE_READ = "v4.12.0"
+# The pre-releases on the pinned line that were read and not followed, by
+# their exact tags; each is listed for information. v4.12.0 was read on
+# 2026-12-14: against v4.11.7 it adds the platform AI, which no object of the
+# v20.1 data carries, and its other changes move a link in a description and
+# an import. Any other newer pre-release on the line sets attention, a later
+# backport such as a v4.11.8 among them, and so does any newer stable
+# release, v4.12.0 among them once MITRE promotes it. Add a tag when its
+# pre-release is read and not followed.
+ADM_PRERELEASES_READ = {"v4.12.0"}
 
 
 def _get(url: str) -> bytes:
@@ -278,9 +279,9 @@ def check_data() -> tuple[list[str], bool]:
 def check_adm() -> tuple[list[str], bool]:
     """Report a newer ADM release, and whether the pinned tag still names the
     pinned commit. A newer stable release of any version counts, and so does
-    a pre-release on the pinned major line that is newer than
-    ADM_PRERELEASE_READ. One no newer than that is listed for information,
-    and a pre-release of another major line is left out."""
+    a newer pre-release on the pinned major line, unless ADM_PRERELEASES_READ
+    names it, which lists it for information; a pre-release of another major
+    line does not."""
     report = [
         f"- Pinned ATT&CK Data Model: {ADM_REPO} {PINNED_ADM_TAG}, commit "
         f"`{PINNED_ADM_COMMIT[:12]}`."
@@ -297,14 +298,14 @@ def check_adm() -> tuple[list[str], bool]:
         for r in newer
         if r["prerelease"] and _version_key(r["tag_name"])[0] == pinned[0]
     ]
-    read_up_to = _version_key(ADM_PRERELEASE_READ)
-    read = [tag for tag in on_line if _version_key(tag) <= read_up_to]
-    on_line = [tag for tag in on_line if _version_key(tag) > read_up_to]
-    if read:
+    read = sorted(
+        (tag for tag in on_line if tag in ADM_PRERELEASES_READ), key=_version_key
+    )
+    on_line = [tag for tag in on_line if tag not in ADM_PRERELEASES_READ]
+    for tag in read:
         report.append(
             f"- For information, {ADM_REPO} has a newer pre-release on the pinned "
-            f"{pinned[0]}.x line, {_code(max(read, key=_version_key))}, which was "
-            "read and not followed."
+            f"{pinned[0]}.x line, {_code(tag)}, which was read and not followed."
         )
     if stable:
         problems.append(
@@ -321,8 +322,8 @@ def check_adm() -> tuple[list[str], bool]:
         )
     if not stable and not on_line:
         report.append(
-            f"- No newer stable release, and no newer pre-release on the {pinned[0]}.x "
-            + ("line than that one." if read else "line.")
+            f"- No newer stable release, and no {'other ' if read else ''}newer "
+            f"pre-release on the {pinned[0]}.x line."
         )
     return report + problems, bool(problems)
 

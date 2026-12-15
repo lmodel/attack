@@ -217,10 +217,10 @@ def test_a_copied_licence_that_differs(watch, tmp_path):
 @pytest.mark.parametrize(
     "release, found",
     [
-        (("v4.12.1", True), "a newer pre-release on the pinned 4.x line, `v4.12.1`"),
+        (("v4.11.8", True), "a newer pre-release on the pinned 4.x line, `v4.11.8`"),
         (
-            ("v4.13.0-rc.1", True),
-            "a newer pre-release on the pinned 4.x line, `v4.13.0-rc.1`",
+            ("v4.12.0-rc.1", True),
+            "a newer pre-release on the pinned 4.x line, `v4.12.0-rc.1`",
         ),
         (("v5.0.0-beta.4", True), None),
         (("v4.10.2", False), None),
@@ -230,11 +230,10 @@ def test_a_copied_licence_that_differs(watch, tmp_path):
 )
 def test_a_newer_data_model_release(watch, tmp_path, release, found):
     """GitHub's pre-release flag and the version decide, not the tag's form.
-    A newer stable release of any version is reported, and so is a
-    pre-release on the pinned 4.x line newer than the one read and not
-    followed, such as a 4.12.1, although its tag carries no suffix. A beta of
-    another major line, and a stable release older than the pin, are left
-    out."""
+    A newer stable release of any version is reported, and so is a newer
+    pre-release on the pinned 4.x line, such as a 4.11.8, although its tag
+    carries no suffix. A beta of another major line, and a stable release
+    older than the pin, are left out."""
     _stub(watch, _answers(watch, watch.PINNED_TAG, [release, *ADM_RELEASES]))
     code, text = _run(watch, tmp_path)
     if found is None:
@@ -253,14 +252,19 @@ def test_a_newer_data_model_release(watch, tmp_path, release, found):
             [("v4.12.1", True), ("v4.12.0", True)],
             "a newer pre-release on the pinned 4.x line, `v4.12.1`",
         ),
+        (
+            [("v4.12.0", True), ("v4.11.8", True)],
+            "a newer pre-release on the pinned 4.x line, `v4.11.8`",
+        ),
         ([("v4.12.0", False)], "a newer stable release, `v4.12.0`"),
     ],
 )
 def test_a_pre_release_read_and_not_followed(watch, tmp_path, releases, found):
-    """ADM_PRERELEASE_READ names v4.12.0, a pre-release read and not followed.
-    It is listed for information and leaves the exit code alone, but a newer
-    pre-release, or v4.12.0 once MITRE promotes it to a stable release, still
-    sets attention."""
+    """ADM_PRERELEASES_READ names v4.12.0, a pre-release read and not
+    followed. It is listed for information and leaves the exit code alone,
+    but any other newer pre-release on the line still sets attention, a later
+    backport such as a v4.11.8 among them, and so does v4.12.0 once MITRE
+    promotes it to a stable release."""
     _stub(watch, _answers(watch, watch.PINNED_TAG, [*releases, *ADM_RELEASES]))
     code, text = _run(watch, tmp_path)
     if found is None:
@@ -270,8 +274,8 @@ def test_a_pre_release_read_and_not_followed(watch, tmp_path, releases, found):
             "pinned 4.x line, `v4.12.0`, which was read and not followed." in text
         )
         assert (
-            "No newer stable release, and no newer pre-release on the 4.x line "
-            "than that one." in text
+            "No newer stable release, and no other newer pre-release on the 4.x "
+            "line." in text
         )
     else:
         assert code == 1
