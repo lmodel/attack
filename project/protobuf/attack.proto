@@ -1,7 +1,7 @@
 syntax = "proto3";
 package attack;
 // metamodel_version: 1.12.0
-// version: 20.0
+// version: 20.1
 // An analytic: detection logic for one platform, with the logs it reads and the parts a defender may tune. Its ATT&CK ID is AN and four digits.
 message AttackAnalytic {
   // The granular markings that apply to parts of the object.

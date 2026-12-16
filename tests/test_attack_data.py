@@ -1,4 +1,4 @@
-"""Validates the full ATT&CK v20.0 bundles, one object at a time.
+"""Validates the full ATT&CK v20.1 bundles, one object at a time.
 
 The bundles are too large for git. `just fetch-attack-data` downloads them into
 tmp/attack-stix-data/ and checks their hashes, and `just test-attack-data`

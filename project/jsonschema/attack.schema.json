@@ -1632,7 +1632,10 @@
                         "type": "string"
                     },
                     "minItems": 1,
-                    "type": "array"
+                    "type": [
+                        "array",
+                        "null"
+                    ]
                 },
                 "x_mitre_attack_spec_version": {
                     "description": "The version of the ATT&CK specification the object follows, as MAJOR.MINOR.PATCH. Without it, an object is read as version 2.0.0.",
@@ -1691,7 +1694,6 @@
                 "x_mitre_version",
                 "x_mitre_domains",
                 "x_mitre_modified_by_ref",
-                "x_mitre_analytic_refs",
                 "created_by_ref",
                 "created",
                 "modified",
@@ -16053,5 +16055,5 @@
     ],
     "title": "attack",
     "type": "object",
-    "version": "20.0"
+    "version": "20.1"
 }

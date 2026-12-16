@@ -12,7 +12,7 @@ title = "attack"
 
 [params]
 # One sentence, for search engines and link previews.
-description = "MITRE ATT&CK v20.0 (LinkML)"
+description = "MITRE ATT&CK v20.1 (LinkML)"
 # The repository. Links to files that are not pages go here.
 repo = "https://github.com/lmodel/attack"
 

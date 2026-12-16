@@ -31,7 +31,7 @@ with its copyright designation and licence, as NOTICE gives them.
 
 ## Where the data departs from the ADM
 
-The schema follows the data MITRE publishes. In the v20.0 data:
+The schema follows the data MITRE publishes. In the v20.1 data:
 
 - Enterprise's tactics TA0005 and TA0112 have short names the ADM lacks
   (`stealth` and `defense-impairment`);
@@ -39,7 +39,8 @@ The schema follows the data MITRE publishes. In the v20.0 data:
 - fourteen revoked Mobile techniques have no kill chain phase;
 - 26 retired techniques name their domain's own source for their ATT&CK ID;
 - 224 deprecated mitigations carry a technique's ID;
-- one malware is revoked by a tool.
+- one malware is revoked by a tool;
+- two deprecated ICS detection strategies have no analytic.
 
 `tests/test_upstream.py` gives each departure's reason. Across a bundle, the
 data also breaks three statements of the ADM's documentation, and the same
@@ -47,14 +48,12 @@ file lists each breach by ATT&CK ID:
 
 - 16 retired Enterprise sub-techniques have no parent;
 - 9 current sub-techniques name a platform their parent lacks;
-- 7 log source references name a log and channel their data component does
-  not list;
-- 12 ICS log source references name an Enterprise data component, which
-  the ICS bundle does not hold.
+- 6 log source references name a log and channel their data component does
+  not list.
 
 ## What is left out
 
-- ATT&CK releases other than v20.0, and its STIX 2.0 form;
+- ATT&CK releases other than v20.1, and its STIX 2.0 form;
 - the collection index, `index.json`;
 - Navigator layers and the other files MITRE publishes beside the bundles;
 - the cyber-observable objects, which come with the stix modules but which
@@ -63,6 +62,6 @@ file lists each breach by ATT&CK ID:
 ## Reference
 
 - [ATT&CK's versions](https://attack.mitre.org/resources/versions/)
-- [The v20.0 release of attack-stix-data](https://github.com/mitre-attack/attack-stix-data/releases/tag/v20.0)
+- [The v20.1 release of attack-stix-data](https://github.com/mitre-attack/attack-stix-data/releases/tag/v20.1)
 - [The ATT&CK Data Model's schemas](https://mitre-attack.github.io/attack-data-model/schemas/)
 - [STIX Version 2.1](https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html)

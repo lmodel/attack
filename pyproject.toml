@@ -6,7 +6,7 @@ build-backend = "hatchling.build"
 # Named like lmodel/slsa's slsa-linkml, so the PyPI name says what it holds;
 # the import package stays attack. PyPI publishing is off.
 name = "attack-linkml"
-description = "MITRE ATT&CK v20.0 (LinkML)"
+description = "MITRE ATT&CK v20.1 (LinkML)"
 authors = [
   {name = "Noel McLoughlin", email = "noel.mcloughlin@gmail.com"},
 ]

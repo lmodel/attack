@@ -1,6 +1,6 @@
 # attack
 
-> MITRE ATT&CK v20.0 (LinkML)
+> MITRE ATT&CK v20.1 (LinkML)
 
 ## Agent context
 

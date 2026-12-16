@@ -46,7 +46,9 @@ def definitions():
 
 def errors(instance, class_name):
     schema = {"$ref": f"#/$defs/{class_name}", "$defs": definitions()}
-    return list(jsonschema.validators.validator_for(schema)(schema).iter_errors(instance))
+    return list(
+        jsonschema.validators.validator_for(schema)(schema).iter_errors(instance)
+    )
 
 
 def pointer(error):
@@ -205,6 +207,7 @@ def test_each_rule_finds_its_breach():
         | {"external_references": [{"source_name": "capec", "external_id": "T0001"}]}
     )
     assert "kill chain phases" in rules(technique | {"kill_chain_phases": []})
+    assert "analytic refs" in rules({"type": "x-mitre-detection-strategy"})
     assert "domain" in rules(
         technique | {"x_mitre_tactic_type": ["Post-Adversary Device Access"]}
     )

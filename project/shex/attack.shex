@@ -1,5 +1,5 @@
 # metamodel_version: 1.12.0
-# version: 20.0
+# version: 20.1
 BASE <https://w3id.org/lmodel/attack/>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
@@ -290,7 +290,7 @@ stix:StixBinary xsd:base64Binary
           + ;
           <x_mitre_modified_by_ref> @stix:StixIdentity ;
           <x_mitre_contributors> @linkml:String * ;
-          <x_mitre_analytic_refs> @<AttackAnalytic> + ;
+          <x_mitre_analytic_refs> @<AttackAnalytic> * ;
           stix:type @linkml:String ;
           stix:created_by_ref @stix:StixIdentity ;
           stix:object_marking_refs @stix:StixMarkingDefinition + ;

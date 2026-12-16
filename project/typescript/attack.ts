@@ -2628,7 +2628,7 @@ export interface AttackDetectionStrategy extends StixDomainObject {
     /** The people and organizations who contributed to the object. */
     x_mitre_contributors?: string[],
     /** The analytics that carry out the detection strategy, each named once. */
-    x_mitre_analytic_refs: AttackAnalyticId[],
+    x_mitre_analytic_refs?: AttackAnalyticId[],
 }
 
 

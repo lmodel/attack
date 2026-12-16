@@ -4547,7 +4547,7 @@ CREATE INDEX "ix_AttackDetectionStrategy_x_mitre_contributors_AttackDetectionStr
 
 CREATE TABLE "AttackDetectionStrategy_x_mitre_analytic_refs" (
 	"AttackDetectionStrategy_id" TEXT,
-	x_mitre_analytic_refs_id TEXT NOT NULL,
+	x_mitre_analytic_refs_id TEXT,
 	PRIMARY KEY ("AttackDetectionStrategy_id", x_mitre_analytic_refs_id),
 	FOREIGN KEY("AttackDetectionStrategy_id") REFERENCES "AttackDetectionStrategy" (id),
 	FOREIGN KEY(x_mitre_analytic_refs_id) REFERENCES "AttackAnalytic" (id)

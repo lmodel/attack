@@ -10,7 +10,7 @@ that belong to one domain or tactic. Two of the patterns go further than the
 ADM, which asks a matrix's and a data component's first external reference
 for no ATT&CK ID; MITRE's data gives one all the same, and the tests ask for it.
 
-Where MITRE's v20.0 data departs from the ADM, the schema follows the data:
+Where MITRE's v20.1 data departs from the ADM, the schema follows the data:
 tests/test_upstream.py lists each departure, which excuses the problems it
 names, with its reason.
 """
@@ -23,7 +23,7 @@ from linkml_runtime import SchemaView
 
 SCHEMA = Path(__file__).parent.parent / "src" / "attack" / "schema" / "attack.yaml"
 
-# The ADM's lists, where the schema's enums also hold values of the v20.0
+# The ADM's lists, where the schema's enums also hold values of the v20.1
 # data that the ADM lacks (tests/test_upstream.py's KNOWN_DEPARTURES).
 ADM_PLATFORMS = {
     "Android",
@@ -139,6 +139,8 @@ def problems(obj):
         found.append(("attack id source", refs[0].get("source_name")))
     if kind == "attack-pattern" and not obj.get("kill_chain_phases"):
         found.append(("kill chain phases", "a technique without a kill chain phase"))
+    if kind == "x-mitre-detection-strategy" and not obj.get("x_mitre_analytic_refs"):
+        found.append(("analytic refs", "a detection strategy without an analytic"))
     for key in ("aliases", "x_mitre_aliases"):
         if obj.get(key) and obj.get("name") and obj[key][0] != obj["name"]:
             found.append(("first alias", f"{key} starts with {obj[key][0]!r}"))
@@ -261,7 +263,7 @@ def bundle_problems(bundle):
 
 def bundle_breaches(bundle):
     """The breaches in a bundle of three statements that the ADM's
-    documentation makes and MITRE's v20.0 data breaks in known places. Each
+    documentation makes and MITRE's v20.1 data breaks in known places. Each
     breach is a triple: the statement's rule, a key that names the object,
     and what is wrong. tests/test_upstream.py lists the known ones. The
     statements:

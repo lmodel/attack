@@ -54,7 +54,7 @@ def _answers(watch, latest, adm_releases=ADM_RELEASES):
     folders = {}
     for name, pin in watch.MANIFEST["fetched"].items():
         folder, _, base = name.rpartition("/")
-        older = base.replace("-20.0.json", "-19.0.json")
+        older = base.replace("-20.1.json", "-20.0.json")
         folders[folder] = [
             {"name": base, "type": "file", "sha": pin["git_blob"]},
             {"name": older, "type": "file", "sha": "0" * 40},
@@ -148,7 +148,7 @@ def test_a_release_that_changes_or_drops_a_bundle(watch, tmp_path):
     answers = _answers(watch, NEWER)
     data = f"{watch.API}/{watch.DATA_REPO}"
     answers[f"{data}/contents/ics-attack?ref={NEWER}"] = [
-        {"name": "ics-attack-20.0.json", "type": "file", "sha": "3" * 40}
+        {"name": "ics-attack-20.1.json", "type": "file", "sha": "3" * 40}
     ]
     answers[f"{data}/contents/enterprise-attack?ref={NEWER}"] = [
         {"name": "enterprise-attack-21.0.json", "type": "file", "sha": "2" * 40}
@@ -157,9 +157,9 @@ def test_a_release_that_changes_or_drops_a_bundle(watch, tmp_path):
     _stub(watch, answers)
     code, text = _run(watch, tmp_path)
     assert code == 1
-    assert f"**`{NEWER}` changes `ics-attack/ics-attack-20.0.json`.**" in text
+    assert f"**`{NEWER}` changes `ics-attack/ics-attack-20.1.json`.**" in text
     assert (
-        f"**`{NEWER}` no longer holds `enterprise-attack/enterprise-attack-20.0.json`.**"
+        f"**`{NEWER}` no longer holds `enterprise-attack/enterprise-attack-20.1.json`.**"
         in text
     )
     assert f"**`{NEWER}` no longer holds `mobile-attack/`.**" in text
@@ -173,13 +173,13 @@ def test_a_pinned_file_that_is_not_the_pinned_blob(watch, tmp_path):
         f"{watch.API}/{watch.DATA_REPO}/contents/ics-attack?ref={watch.PINNED_COMMIT}"
     )
     answers[folder] = [
-        {"name": "ics-attack-20.0.json", "type": "file", "sha": "7" * 40}
+        {"name": "ics-attack-20.1.json", "type": "file", "sha": "7" * 40}
     ]
     _stub(watch, answers)
     code, text = _run(watch, tmp_path)
     assert code == 1
     assert (
-        f"**`ics-attack/ics-attack-20.0.json` at commit `{watch.PINNED_COMMIT[:12]}` "
+        f"**`ics-attack/ics-attack-20.1.json` at commit `{watch.PINNED_COMMIT[:12]}` "
         "is not the pinned blob.**" in text
     )
 
@@ -242,6 +242,45 @@ def test_a_newer_data_model_release(watch, tmp_path, release, found):
     else:
         assert code == 1
         assert f"**{watch.ADM_REPO} has {found}.**" in text
+
+
+@pytest.mark.parametrize(
+    "releases, found",
+    [
+        ([("v4.12.0", True)], None),
+        (
+            [("v4.12.1", True), ("v4.12.0", True)],
+            "a newer pre-release on the pinned 4.x line, `v4.12.1`",
+        ),
+        (
+            [("v4.12.0", True), ("v4.11.8", True)],
+            "a newer pre-release on the pinned 4.x line, `v4.11.8`",
+        ),
+        ([("v4.12.0", False)], "a newer stable release, `v4.12.0`"),
+    ],
+)
+def test_a_pre_release_read_and_not_followed(watch, tmp_path, releases, found):
+    """ADM_PRERELEASES_READ names v4.12.0, a pre-release read and not
+    followed. It is listed for information and leaves the exit code alone,
+    but any other newer pre-release on the line still sets attention, a later
+    backport such as a v4.11.8 among them, and so does v4.12.0 once MITRE
+    promotes it to a stable release."""
+    _stub(watch, _answers(watch, watch.PINNED_TAG, [*releases, *ADM_RELEASES]))
+    code, text = _run(watch, tmp_path)
+    if found is None:
+        assert code == 0, text
+        assert (
+            f"- For information, {watch.ADM_REPO} has a newer pre-release on the "
+            "pinned 4.x line, `v4.12.0`, which was read and not followed." in text
+        )
+        assert (
+            "No newer stable release, and no other newer pre-release on the 4.x "
+            "line." in text
+        )
+    else:
+        assert code == 1
+        assert f"**{watch.ADM_REPO} has {found}.**" in text
+        assert "No newer stable release" not in text
 
 
 def test_a_draft_is_left_out(watch, tmp_path):
