@@ -77,7 +77,7 @@ esac
 # it is handed bare: it would count zero concepts and say nothing.
 bundle="$root/.lokf/knowledge"
 if [ -d "$bundle" ]; then
-  n="$(find "$bundle/" -name '*.md' -not -path '*/.obsidian/*' -not -name index.md -not -name log.md -not -path "$bundle/diataxis.md" | wc -l | tr -d ' ')"
+  n="$(find "$bundle/" -mindepth 1 -name '.*' -prune -o -name '*.md' -not -name index.md -not -name log.md -not -path "$bundle/diataxis.md" -print | wc -l | tr -d ' ')"
   door="$root/knowledge_bundle"
   if [ -L "$door" ]; then doorway="knowledge_bundle -> $(readlink "$door")"
   elif [ -d "$door" ]; then doorway="knowledge_bundle is a folder or junction"
@@ -129,9 +129,49 @@ if [ -d "$bundle" ]; then
   while IFS= read -r f; do
     [ "$(head -c 3 "$f" | od -An -tx1 | tr -d ' \n')" = "efbbbf" ] && bom_files=$((bom_files + 1))
     grep -q "$cr" "$f" 2>/dev/null && crlf_files=$((crlf_files + 1))
-  done < <(find "$bundle/" -name '*.md' -not -path '*/.obsidian/*')
+  done < <(find "$bundle/" -mindepth 1 -name '.*' -prune -o -name '*.md' -print)
   [ "$crlf_files" -gt 0 ] && warn endings "$crlf_files file(s) use CRLF - the conventions script reads them; other tools may not"
   [ "$bom_files" -gt 0 ] && warn endings "$bom_files file(s) start with a byte order mark - conventions rule 9 reports them"
+fi
+
+# ---- a revision that history no longer holds --------------------------------
+# A rebase, an amend or a squash replaces commits, and a `revision` that
+# named one then names nothing: the gate's rule 6 refuses it. Only the
+# frontmatter is read, and a shallow clone, which holds no history to ask, is
+# left to the conventions script.
+if [ -d "$bundle" ] && [ "$ingit" = 1 ] && [ "$(git -C "$root" rev-parse --is-shallow-repository 2>/dev/null)" != true ] && git -C "$root" rev-parse -q --verify HEAD >/dev/null 2>&1; then
+  pins="$(find "$bundle/" -mindepth 1 -name '.*' -prune -o -name '*.md' -exec awk '
+    FNR == 1 { front = ($0 == "---"); next }
+    front && $0 == "---" { front = 0 }
+    front && /^[ \t-]*revision:[ \t]*"?[0-9a-f]+"?[ \t]*$/ {
+      v = $0; sub(/^[ \t-]*revision:[ \t]*"?/, "", v); sub(/"?[ \t]*$/, "", v)
+      if (length(v) >= 7 && length(v) <= 40) print v
+    }' {} + 2>/dev/null | sort -u)"
+  if [ -n "$pins" ]; then
+    # One read of the history and one of the objects, however many pins.
+    lost="$( { git -C "$root" rev-list HEAD 2>/dev/null | sed 's/^/H /'
+               printf '%s\n' "$pins" | sed 's/$/^{commit}/' | git -C "$root" cat-file --batch-check 2>/dev/null | sed 's/^/C /'
+             } | awk '$1 == "H" { held[$2] = 1; next } { n++; if ($3 != "commit" || !($2 in held)) print n }')"
+    if [ -n "$lost" ]; then
+      names="$(printf '%s\n' "$pins" | awk -v lost="$lost" 'BEGIN { split(lost, at, "\n"); for (i in at) want[at[i]] = 1 } NR in want { if (++shown <= 3) out = out (out == "" ? "" : ", ") substr($0, 1, 10) } END { print out }')"
+      count="$(printf '%s\n' "$lost" | wc -l | tr -d ' ')"
+      warn revisions "$count revision value(s) name a commit that is not in the history of HEAD ($names$([ "$count" -gt 3 ] && printf ', ...')), as after a rebase, an amend or a squash - the gate refuses each; knowledge-conventions.sh names the concepts, and ktl-librarian repins them (references/gate.md in ktl-sidecar)"
+    fi
+  fi
+fi
+
+# ---- the rules of this repository for a commit ------------------------------
+# Its AI covenant, its contributing guide and its instructions to agents say
+# how a commit is made here and whether one may name an AI. A session reads
+# them before its first commit, since its own tool may add a line to each.
+rules=""; trailers=""
+for f in AI_COVENANT.md CONTRIBUTING.md .github/CONTRIBUTING.md docs/CONTRIBUTING.md AGENTS.md CLAUDE.md GEMINI.md .github/copilot-instructions.md; do
+  [ -f "$root/$f" ] || continue
+  rules="${rules}${rules:+, }$f"
+  if grep -qiE 'co-authored-by|generated with' "$root/$f" 2>/dev/null; then trailers="${trailers}${trailers:+, }$f"; fi
+done
+if [ -n "$rules" ]; then
+  info rules "$rules: the rules of this repository for a commit - read them before the first commit${trailers:+; a co-author trailer or a line a tool adds is spoken of in $trailers}. Where they and what your session adds to a commit disagree, make no commit: stop, and ask the person to commit"
 fi
 
 # ---- identity and signing --------------------------------------------------
@@ -233,8 +273,10 @@ if [ -z "$index" ]; then
 fi
 index="${index:-https://pypi.org/simple}"
 ihost="$(hostof "$index")"
+# The lokf floor a pyproject.toml names, with extras or without: <file>.
+lokf_floor_in() { sed -n 's/.*"lokf\(\[[a-z, ]*\]\)\{0,1\}>=\([0-9.]*\)".*/\2/p' "$1" 2>/dev/null | head -n 1; }
+floor="$(lokf_floor_in "$root/.lokf/pyproject.toml")"
 if have uv; then
-  floor="$(sed -n 's/.*"lokf\[[a-z, ]*\]>=\([0-9.]*\)".*/\1/p' "$root/.lokf/pyproject.toml" 2>/dev/null | head -n 1)"
   if [ -d "$root/.lokf/.venv" ]; then
     installed="$(cd "$root/.lokf" && uv run --no-sync lokf --version 2>/dev/null | sed -n 's/^lokf //p')"
     ok toolkit "uv $(uv --version 2>/dev/null | sed 's/^uv //'); lokf ${installed:-unknown} installed (floor >=${floor:-?})"
@@ -243,11 +285,6 @@ if have uv; then
   else
     info toolkit "uv $(uv --version 2>/dev/null | sed 's/^uv //') present; no .lokf/pyproject.toml yet"
   fi
-  # The recipes pass --check-excerpts, and --schema to convert and serve,
-  # which lokf 0.8.0 does not take.
-  case "${floor:-}" in
-    0.[0-8]|0.[0-8].*) warn toolkit "the floor is >=$floor and the justfile's recipes need lokf 0.9.0 - raise it to \"lokf[build,shacl]>=0.10.0\" in .lokf/pyproject.toml and run uv lock there" ;;
-  esac
   # The gate's recipe checks LOKF's SHACL shapes only where uv.lock holds
   # lokf's shacl extra.
   if [ -f "$root/.lokf/uv.lock" ] && ! grep -qx 'name = "pyshacl"' "$root/.lokf/uv.lock"; then
@@ -262,7 +299,7 @@ if have uv; then
   for core in .lokf/schema/lokf.yaml .lokf/lokf.yaml; do
     copy="$(sed -n 's/^version: *\([0-9.]*\).*/\1/p' "$root/$core" 2>/dev/null | head -n 1)"
     if [ -n "$copy" ] && [ -n "$pinned" ] && [ "$copy" != "$pinned" ]; then
-      warn core "$core is lokf $copy's schema and the toolkit is lokf $pinned - copy the installed package's lokf.yaml over it, as step 1 of ktl-librarian's domain-vocabulary.md shows"
+      warn core "$core is lokf $copy's schema and the toolkit is lokf $pinned - the next sync writes the pinned release's lokf.yaml over it, or copy the installed package's by hand, as step 1 of ktl-librarian's domain-vocabulary.md shows"
     fi
   done
   if have just; then ok just "just $(just --version 2>/dev/null | sed 's/^just //')"; else info just "just not installed - uvx --from rust-just just works the same"; fi
@@ -311,7 +348,21 @@ fi
 if [ -n "$loose" ]; then
   info schema "schema files at the root of .lokf/: $loose - git mv them into .lokf/schema/ and point the schema line and [tool.lokf] schema into schema/"
 fi
-
+# domain.yaml is the name the domain catalogue vocabulary had before. A domain
+# host that still names it, or holds it and names no catalogue.yaml, keeps
+# its build, and the sync adds no second vocabulary beside it, so the move to
+# catalogue.yaml is the host's to make.
+if [ -f "$root/.github/workflows/knowledge-federation.yaml" ]; then
+  if [ "${jschema##*/}" = domain.yaml ]; then
+    info schema "the justfile's schema line names $jschema, the name catalogue.yaml had before - a sync adds no second vocabulary beside it; move to catalogue.yaml by hand, as ktl-librarian's references/domain-vocabulary.md says"
+  elif [ ! -f "$root/.lokf/schema/catalogue.yaml" ]; then
+    for f in schema/domain.yaml domain.yaml; do
+      [ -f "$root/.lokf/$f" ] || continue
+      info schema ".lokf/$f is catalogue.yaml under the name it had before - a sync adds no second vocabulary beside it; move to catalogue.yaml by hand, as ktl-librarian's references/domain-vocabulary.md says"
+      break
+    done
+  fi
+fi
 # The gate, the release and the scheduled librarian install the toolkit with
 # `uv sync --locked`, which fails when git holds no lock to install from.
 if [ "$ingit" = 1 ] && [ "$tracked" = tracked ] && [ -f "$root/.lokf/pyproject.toml" ] && [ -f "$root/.github/workflows/knowledge-registrar.yaml" ] \
@@ -359,10 +410,12 @@ skill_md_body() {
        { lead = 0; print }' "$1"
 }
 # Two copies of a skill hold one release when every file matches, the
-# SKILL.md compared through skill_md_head and skill_md_body.
+# SKILL.md compared through skill_md_head and skill_md_body. The .ktl-release
+# file that ktl skills install leaves in a copy is passed over.
 same_skill() {
   local differ
-  differ="$(diff -rq "$1" "$2" 2>&1)" && return 0
+  differ="$(diff -rq "$1" "$2" 2>&1 | grep -vF .ktl-release)"
+  [ -z "$differ" ] && return 0
   [ "$differ" = "Files $1/SKILL.md and $2/SKILL.md differ" ] || return 1
   cmp -s <(skill_md_head "$1/SKILL.md") <(skill_md_head "$2/SKILL.md") && cmp -s <(skill_md_body "$1/SKILL.md") <(skill_md_body "$2/SKILL.md")
 }
@@ -390,7 +443,7 @@ if [ -n "$found" ]; then
       [ -d "$root/$dir/$s" ] || continue
       if [ -z "$first" ]; then first="$root/$dir/$s"
       elif [ "$(cd "$first" && pwd -P)" != "$(cd "$root/$dir/$s" && pwd -P)" ] && ! same_skill "$first" "$root/$dir/$s"; then
-        warn skills "two copies of $s differ: ${first#"$root"/} and $dir/$s - one is stale; reinstall or remove it"
+        warn skills "two copies of $s differ: ${first#"$root"/} and $dir/$s - one is stale; ktl skills update replaces it, or remove it"
       fi
     done
   done
@@ -429,15 +482,15 @@ fi
 if [ -d "$bundle" ] && [ ! -f "$root/.lokf/scripts/knowledge-report.sh" ]; then
   script_gaps="${script_gaps}${script_gaps:+, }.lokf/scripts/knowledge-report.sh missing, so ktl-curator and an earlier ktl-docent must work each trust label out by hand"
 fi
-# The copies compared are the `copy` lines of the templates' own
-# knowledge-sync.manifest, which knowledge-sync.sh holds at the release's
-# bytes.
+# The copies compared are the `copy` and `chosen` lines of the templates'
+# own knowledge-sync.manifest, which knowledge-sync.sh holds at the
+# release's bytes.
 if [ -n "$templates" ] && [ -d "$root/.lokf" ] && [ ! -f "$templates/knowledge-sync.manifest" ]; then
   warn copies "${templates#"$root"/} has no knowledge-sync.manifest, so the installed sidecar predates it and the host's copies were not compared; reinstall the sidecar at the release .lokf/pyproject.toml pins"
 elif [ -n "$templates" ] && [ -d "$root/.lokf" ]; then
   drift="$script_gaps"
   while read -r rule template copy _; do
-    [ "$rule" = copy ] || continue
+    case "$rule" in copy|chosen) ;; *) continue ;; esac
     src="$templates/$template"; dst="$root/$copy"
     [ -f "$dst" ] || continue
     [ -f "$src" ] || { drift="${drift}${drift:+, }$copy (the installed sidecar lists it and lacks it)"; continue; }
@@ -450,6 +503,28 @@ elif [ -n "$templates" ] && [ -d "$root/.lokf" ]; then
   fi
 elif [ -n "$script_gaps" ]; then
   warn copies "$script_gaps - the ktl-sidecar repair lays it down"
+fi
+# The README links LOKF's schema, for a reader without Python, at the commit
+# tagged with the lokf floor. Where the installed sidecar sets the same
+# floor, its template's link gives that commit. Under another floor, only
+# the version the link names is read.
+schema_link='(raw\.githubusercontent\.com/nicholsn/lokf|github\.com/nicholsn/lokf/blob)/([^/[:space:]<>()]+)/lokf\.yaml'
+rlink="$(grep -E "$schema_link" "$root/.lokf/README.md" 2>/dev/null | head -n 1)"
+if [ -n "$rlink" ] && [[ "$floor" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+  [[ "$rlink" =~ $schema_link ]]; rref="${BASH_REMATCH[2]}"; tref=""
+  if [ -n "$templates" ] && [ "$(lokf_floor_in "$templates/pyproject.toml")" = "$floor" ] \
+     && [[ "$(grep -E "$schema_link" "$templates/README.md" 2>/dev/null | head -n 1)" =~ $schema_link ]]; then
+    tref="${BASH_REMATCH[2]}"
+  fi
+  vre="v${floor//./[.]}([^0-9]|\$)"; why=""
+  if [ -n "$tref" ]; then
+    [ "$rref" = "$tref" ] || why="at ${rref:0:12}, where the installed sidecar's template links ${tref:0:12}"
+  elif ! [[ "$rref" =~ ^[0-9a-f]{40}$ ]]; then
+    why="at $rref, a tag or branch rather than a commit"
+  elif ! [[ "$rlink" =~ $vre ]]; then
+    why="on a line that does not name v$floor"
+  fi
+  [ -z "$why" ] || warn readme ".lokf/README.md links LOKF's schema $why - move the link to the commit tagged v$floor, the lokf floor, as ktl-librarian's references/audit.md shows; a sync to a release with that floor moves a list item of its own"
 fi
 
 # ---- scripts ---------------------------------------------------------------

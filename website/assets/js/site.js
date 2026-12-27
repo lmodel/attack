@@ -10,19 +10,50 @@ try {
   Object.assign(prefs, JSON.parse(localStorage.getItem("ktl-display") || "{}"));
 } catch {}
 
+function savePrefs() {
+  try {
+    localStorage.setItem("ktl-display", JSON.stringify(prefs));
+  } catch {}
+}
+
 function applyPrefs() {
   root.dataset.theme = prefs.theme;
   root.dataset.size = prefs.size;
-  // A figure with a dark version, and the code colours, follow the choice too.
+  // A figure with a dark version, and the code colours, follow the choice too. The light code colours apply
+  // wherever the dark ones do not.
   const media = { auto: "(prefers-color-scheme: dark)", dark: "all", light: "not all" }[prefs.theme];
   for (const el of document.querySelectorAll('source[media*="prefers-color-scheme"], source[data-dark], #code-dark')) {
     el.dataset.dark = "";
     el.media = media;
   }
+  const light = document.getElementById("code-light");
+  if (light) light.media = { auto: "not all and (prefers-color-scheme: dark)", dark: "not all", light: "all" }[prefs.theme];
   // The graph page draws on a canvas, which takes its colours again on this.
   document.dispatchEvent(new Event("displaychange"));
 }
 applyPrefs();
+
+// A page of the exhibit's own folder, the folder of the frame's first page: its full address, or null for any other.
+const exhibitPage = (first, place) => {
+  const url = URL.canParse(place, first) ? new URL(place, first) : null;
+  return url?.origin === first.origin && url.pathname.startsWith(first.pathname) ? url.href : null;
+};
+// The exhibit's frame starts on its first page as the parser meets it. A link that names another page sends the frame there at once,
+// before the first page loads, so the tool starts once. A link of the page itself, the skip link's or the menu's, names an element
+// of the page and no page of the exhibit.
+let exhibitSent = false;
+if (location.hash && /\/exhibit\/(index\.html)?$/.test(location.pathname)) {
+  const watch = new MutationObserver(() => {
+    const frame = document.querySelector(".exhibit__frame");
+    if (!frame) return;
+    watch.disconnect();
+    const place = location.hash.slice(1);
+    const page = document.getElementById(place) ? null : exhibitPage(new URL(frame.getAttribute("src"), location), place);
+    if (page) (frame.contentWindow.location.replace(page), (exhibitSent = true));
+  });
+  watch.observe(root, { childList: true, subtree: true });
+  addEventListener("DOMContentLoaded", () => watch.disconnect());
+}
 
 addEventListener("DOMContentLoaded", () => {
   const menu = document.getElementById("prefs");
@@ -36,9 +67,7 @@ addEventListener("DOMContentLoaded", () => {
     input.checked = prefs[input.name] === input.value;
     input.addEventListener("change", () => {
       prefs[input.name] = input.value;
-      try {
-        localStorage.setItem("ktl-display", JSON.stringify(prefs));
-      } catch {}
+      savePrefs();
       applyPrefs();
     });
     // A choice made by pointer closes the menu. One made with the arrow keys leaves it open, since each key press chooses, and Escape closes it.
@@ -47,14 +76,105 @@ addEventListener("DOMContentLoaded", () => {
   // Again now the page is read, for its figures and for a choice that fell back.
   applyPrefs();
 
+  // The schema's lead on the home page stays folded away, or open, as the reader left it.
+  const exhibit = document.querySelector("details.hero");
+  if (exhibit) {
+    exhibit.open = prefs.exhibit !== "closed";
+    exhibit.addEventListener("toggle", () => {
+      prefs.exhibit = exhibit.open ? "open" : "closed";
+      savePrefs();
+    });
+  }
+
+  // The exhibit's page keeps the place of its frame in its own address, after the #, so a reload or a shared link opens it again.
+  // Only a page of the exhibit's own folder is opened: any other address after the #, a script's among them, is left alone.
+  const [frame] = document.querySelectorAll(".exhibit__frame");
+  if (frame) {
+    const first = new URL(frame.getAttribute("src"), location);
+    const inside = (place) => exhibitPage(first, place);
+    // The browser's own page for an address the frame is refused belongs to no origin, and reading its address throws.
+    const at = () => { try { return frame.contentWindow.location.href; } catch { return "about:blank"; } };
+    // A link of this page itself, the skip link's or the menu's, names an element of the page and no page of the exhibit.
+    const open = () => {
+      const place = location.hash.slice(1);
+      const page = document.getElementById(place) ? null : inside(place);
+      if (!page || page === at()) return false;
+      frame.contentWindow.location.replace(page);
+      return true;
+    };
+    const keep = () => {
+      const page = inside(at());
+      if (!page) return;
+      const place = page.slice(first.href.length);
+      if (place !== location.hash.slice(1)) history.replaceState(null, "", place ? `#${place}` : location.pathname + location.search);
+      document.querySelector(".exhibit__bar a").href = page;
+    };
+    // Each page the frame loads is a new window to listen to. An app moves with no load. A move that leaves the exhibit, by a link
+    // or by a script, takes the whole window, since the frame may show the exhibit's pages alone: the Navigation API's navigate event
+    // catches each, and a link's target does so where a browser has no such API. A form sent to another site and a download are left
+    // to the browser.
+    // The Display menu's Light or Dark reaches a page of the exhibit that offers both schemes, as its own color-scheme, which its
+    // system colours and CSS's light-dark() follow. Its prefers-color-scheme still reads the system, since a browser does not pass a
+    // frame's scheme to it, and a page that offers one scheme, or does not say, is left as it is.
+    let offers = false, own = "";
+    const scheme = () => {
+      if (offers && inside(at())) frame.contentDocument.documentElement.style.colorScheme = prefs.theme === "auto" ? own : prefs.theme;
+    };
+    document.addEventListener("displaychange", scheme);
+    // A page that was complete when this ran may still tell of its load after, and a page is listened to once: a second
+    // reading would take the scheme set here for the page's own.
+    let followed = null;
+    const follow = () => {
+      const view = frame.contentWindow;
+      if (!inside(at()) || view.document === followed) return;
+      followed = view.document;
+      const html = view.document.documentElement;
+      const declared = view.getComputedStyle(html).colorScheme;
+      [offers, own] = [/\blight\b/.test(declared) && /\bdark\b/.test(declared), html.style.colorScheme];
+      scheme();
+      keep();
+      (view.navigation ?? view).addEventListener(view.navigation ? "currententrychange" : "hashchange", keep);
+      view.navigation?.addEventListener("navigate", (event) => {
+        const to = event.destination.url;
+        if (event.cancelable && !event.formData && event.downloadRequest == null && /^https?:/.test(to) && !inside(to)) (event.preventDefault(), (location.href = to));
+      });
+      view.document.addEventListener("click", (event) => {
+        const link = event.target.closest?.("a[href]");
+        if (link && !link.target && /^https?:$/.test(link.protocol) && !inside(link.href)) link.target = "_top";
+      }, true);
+    };
+    // A frame that loaded before this ran, the page it was sent to among them, tells of no load.
+    if (!(location.hash && !exhibitSent && open()) && frame.contentDocument?.readyState === "complete") follow();
+    frame.addEventListener("load", follow);
+    addEventListener("hashchange", open);
+  }
+
   // The navigation is built once per group, so the current page's link is marked here.
-  // A page that retells another has no link of its own, and the page it retells is marked.
+  // A page with no link of its own, such as a retelling, marks the link its main names in data-retells,
+  // as the current item and not the current page.
   const links = [...document.querySelectorAll("#nav a")].filter((a) => !a.hash);
   const here = [location.pathname, new URL(document.getElementById("main").dataset.retells ?? "", location).pathname];
-  for (const a of links.filter((a) => a.pathname === here.find((path) => links.some((link) => link.pathname === path)))) {
-    a.setAttribute("aria-current", "page");
-    a.scrollIntoView({ block: "nearest" });
+  const current = here.find((path) => links.some((link) => link.pathname === path));
+  // The navigation scrolls to the line by itself: scrollIntoView would move the browser's starting point for Tab to that line, so
+  // the first Tab stop would be the line after it and not Skip to content.
+  const nav = document.getElementById("nav");
+  for (const a of links.filter((a) => a.pathname === current)) {
+    a.setAttribute("aria-current", current === location.pathname ? "page" : "true");
+    const [line, box] = [a.getBoundingClientRect(), nav.getBoundingClientRect()];
+    nav.scrollTop += Math.max(0, line.bottom - box.bottom) - Math.max(0, box.top - line.top);
   }
+
+  // A table wider than its page scrolls sideways. While it does, it takes the keyboard's focus, so the arrow keys scroll it.
+  const tables = [...document.querySelectorAll(".prose table")];
+  const reach = () => {
+    for (const table of tables) {
+      if (table.scrollWidth > table.clientWidth) table.setAttribute("tabindex", "0");
+      else table.removeAttribute("tabindex");
+    }
+  };
+  reach();
+  // A table's width follows the window, the Text size and the page's fonts, which load last.
+  for (const [target, type] of [[window, "resize"], [window, "load"], [document, "displaychange"]]) target.addEventListener(type, reach);
 
   // A Copy button on each code block.
   for (const pre of document.querySelectorAll(".prose pre:not(.mermaid)")) {
@@ -120,18 +240,21 @@ addEventListener("DOMContentLoaded", () => {
   }
 
   // A Mermaid diagram moves into the same window, where the wheel or the buttons zoom it and a drag moves it.
-  // Mermaid draws it after the page loads, so the drawing is looked for on each click, not now.
-  for (const pre of document.querySelectorAll(".prose .mermaid")) {
-    Object.assign(pre, { tabIndex: 0, title: "Show the diagram at full size" });
-    pre.setAttribute("role", "button");
-    pre.classList.add("figure");
+  // The Enlarge button beside it opens it there, and so does a click on the drawing away from a link. The
+  // drawing is no button itself, since a link may not sit inside one, and a schema class's diagram links each
+  // class it names. Mermaid draws it after the page loads, so the drawing is looked for on each click, not now.
+  for (const box of document.querySelectorAll(".prose .diagram")) {
+    const pre = box.querySelector(".mermaid");
     const open = () => {
       const svg = pre.querySelector("svg");
       if (svg?.viewBox.baseVal?.width) enlarge(svg, "The diagram at full size", diagramView(svg, pre));
     };
-    pre.addEventListener("click", open);
-    pre.addEventListener("keydown", (event) => {
-      if (event.key === "Enter" || event.key === " ") (event.preventDefault(), open());
+    const button = Object.assign(document.createElement("button"), { type: "button", className: "enlarge", textContent: "Enlarge" });
+    button.addEventListener("click", open);
+    box.append(button);
+    pre.classList.add("figure");
+    pre.addEventListener("click", (event) => {
+      if (!event.target.closest("a")) open();
     });
   }
 

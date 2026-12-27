@@ -21,7 +21,7 @@
 #      another scheme, such as `urn:` or `doi:`, names a file or directory that
 #      exists, relative to the repository root: the nearest directory holding
 #      `.lokf/`, or else the bundle's parent. URLs are never fetched.
-#   6. A commit-shaped `revision` (lokf 0.9.0 and later), seven or more
+#   6. A commit-shaped `revision`, seven or more
 #      lower-case hex characters on any event, names a commit in the history of
 #      HEAD that holds the concept's local `resource`. With `--since <commit>`
 #      it does not name a commit made after that base: a squash merge or a
@@ -40,19 +40,20 @@
 #   9. Every concept is a file, not a symbolic link, and starts with a `---`
 #      frontmatter block that closes. It has no byte order mark or blank line in
 #      front of it, no space or tab after a `---` delimiter, and no other `---`
-#      inside it. Otherwise LOKF, or lokf before 0.10.0, reads more or less of
-#      the file as frontmatter than this script does.
+#      inside it. Otherwise LOKF reads more or less of the file as frontmatter
+#      than this script does.
 #  10. The fields the provenance gates read line by line are spelt so that a
-#      line reader and a parser read the same thing. They are `id`, `verified`,
-#      `generated`, and `by`, `at` and `revision` at any depth. Each has no
-#      quoted or explicit key, space before the colon, escape or block scalar,
-#      and none is given twice in one mapping. A value does not span lines or
-#      sit below its key, and a comment does not sit beside one, inside a flow
-#      form or between the events of a list. `resource` keeps the same
-#      spellings, though a comment may stand beside it, and `sources` and
-#      `exclusions` have no flow form. The whole block has no tag, anchor, alias
-#      or merge key, on any field or collection. The block is not indented whole
-#      or one flow mapping, and its only line break is the line feed.
+#      line reader and a parser agree: `id`, `verified`, `generated`, and `by`,
+#      `at` and `revision` at any depth. Each has no quoted or explicit key,
+#      space before the colon, escape or block scalar, and none is given twice
+#      in one mapping. A value does not span lines or sit below its key, and a
+#      comment does not sit beside one, inside a flow form or between events.
+#      Under `verified`, `generated` and `revised` a value stays on one line
+#      and an event is a mapping. `generated` and `revised` hold one.
+#      `resource` keeps the same spellings, though a comment may follow it, and
+#      `sources` and `exclusions` have no flow form. The block has no tag,
+#      anchor, alias, merge key or tab, and is not indented whole or one flow
+#      mapping. Its only line break is the line feed.
 #  11. No `at:` is later than the commit that first recorded it, or, before it
 #      is committed, than now. A time ahead of the clock, such as local time
 #      labelled `Z` or a round placeholder, sorts after the edits and
@@ -79,15 +80,15 @@
 #      `sources` list with an entry.
 #  16. A footnote joins a claim to a source. Each footnote in a body uses the
 #      `id` of one of the concept's `sources` entries, and each id is cited
-#      and defined. Its definition line holds that entry's `resource`. Across
-#      the bundle one id is one source node: it names one resource and at most
+#      and defined. Its definition line holds that entry's `resource`. Within
+#      a concept one id is one source node: it names one resource and at most
 #      one excerpt. An id holds what rule 8 allows in a path segment.
 #  17. A logged write has a file behind it: each `**Added**` and
 #      `**Deprecation**` bullet in log.md names a concept the bundle holds. The
 #      rule reads the bullets added since `--since <commit>`, or without it
 #      those under the newest day heading. A `**Removal**` bullet under the
 #      same or a newer day that names the same concept excuses one.
-#  18. Each `exclusions` entry (lokf 0.9.0 and later) gives a `reason` that is
+#  18. Each `exclusions` entry gives a `reason` that is
 #      not blank, and a material is not both a `sources` entry and an exclusion
 #      of one concept.
 #
@@ -353,7 +354,7 @@ END { print "Z" }
 '
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
-find "$bundle/" -name '*.md' -not -path '*/.obsidian/*' -type l > "$tmp/links"
+find "$bundle/" -mindepth 1 -name '.*' -prune -o -name '*.md' -type l -print > "$tmp/links"
 # The awk below reads files and links only: a folder whose name ends in .md
 # is no concept. Its last line is Z. An awk can stop early, as mawk does on
 # a file it cannot read, so the script exits 2 when that line is missing.
@@ -384,7 +385,7 @@ while IFS=$'\t' read -r kind n f val res; do
       ;;
     Z) read_all=1 ;;
   esac
-done < <(find "$bundle/" -name '*.md' -not -path '*/.obsidian/*' \( -type f -o -type l \) | sort \
+done < <(find "$bundle/" -mindepth 1 -name '.*' -prune -o -name '*.md' \( -type f -o -type l \) -print | sort \
   | KC_BUNDLE="$bundle" KC_ROOT="$root" KC_PREFIX="$kpfx" KC_LINKS="$tmp/links" KC_ATS="$tmp/ats" LC_ALL=C awk "$fields")
 if [ "$read_all" != 1 ]; then
   echo "the bundle could not be read to its end, so rules 5, 6, 8 and 11 were not checked - the error above names the file" >&2
