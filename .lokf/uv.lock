@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.11"
 resolution-markers = [
     "python_full_version >= '3.14'",
@@ -79,8 +79,8 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [
-    { name = "ktl", specifier = "==0.71.0" },
-    { name = "lokf", extras = ["build"], specifier = ">=0.9.0" },
+    { name = "ktl", specifier = "==0.80.0" },
+    { name = "lokf", extras = ["build"], specifier = ">=0.12.0" },
     { name = "rust-just", specifier = "==1.59.0" },
 ]
 
@@ -813,11 +813,11 @@ wheels = [
 
 [[package]]
 name = "ktl"
-version = "0.71.0"
+version = "0.80.0"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/08/ae/fd5b916f34cf3a0f00aca419fb10854ab25c93d430ca238354137d46c5d7/ktl-0.71.0.tar.gz", hash = "sha256:a707ed6d7e0acedf38a4bde8be8c910e3f2fa594376fbb9f3c575edd4b2664eb", size = 866277, upload-time = "2026-11-27T19:47:32.061Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/a1/49/73c2d11fac05b5818785c48ef9b3f03ad705739a1a5f87c9e30cfc9aacbf/ktl-0.80.0.tar.gz", hash = "sha256:b20cc8b1849ed78832df60dbef1b1231153467006c965ba24b709cc9398ea7d1", size = 985235, upload-time = "2026-12-27T00:32:49.329Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/22/b1/af63bf6f2d087cae51076482c4ad80ced4a60eb47ff5460246ba7d5d2207/ktl-0.71.0-py3-none-any.whl", hash = "sha256:242e2c9b356114bb22de53a2efff55d84efd9338519a20937eb574b67171f47d", size = 981304, upload-time = "2026-11-27T19:47:30.474Z" },
+    { url = "https://files.pythonhosted.org/packages/1b/95/498aee626e593bc57e750bff2f039fa092a15703d594d90d2c174c0fec10/ktl-0.80.0-py3-none-any.whl", hash = "sha256:f0df23c52e94fc251ef8f3486d3f6bfba7460335567752e8ad3c7fe0c4958165", size = 1109370, upload-time = "2026-12-27T00:32:47.631Z" },
 ]
 
 [[package]]
@@ -958,27 +958,29 @@ wheels = [
 
 [[package]]
 name = "lokf"
-version = "0.9.0"
+version = "0.12.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "curies" },
+    { name = "jsonschema" },
     { name = "linkml-runtime" },
+    { name = "markdown-it-py" },
     { name = "mcp" },
     { name = "pyoxigraph" },
     { name = "pyyaml" },
     { name = "rdflib" },
     { name = "ruamel-yaml" },
     { name = "typer" },
+    { name = "typing-extensions" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/18/7e/6fbfe6515951bb90965b3189587df943d3a6caef69ff1de037efef8a9ed6/lokf-0.9.0.tar.gz", hash = "sha256:1f7c2106f818600a40584569eb4d390c1de68c86085ce8df727d612a0ac0f4b3", size = 721300, upload-time = "2026-10-28T17:35:57.903Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/5a/8d/84671667a8dfa48f4db20f34ba4f847eda343296236a0915d5b4c2f07a8f/lokf-0.12.0.tar.gz", hash = "sha256:aa2a86ebc2fc344e4cbd873fc4a6e956a239cae862d904c1539e8df443e45b00", size = 878008, upload-time = "2026-12-12T15:13:59.869Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/74/c6/1866aaceb834d8796ec1e24b12a35f95d4dd649635a9bad859627d6212a7/lokf-0.9.0-py3-none-any.whl", hash = "sha256:a873562c432da49bf078c2f94845efe64bc7ec2d99518aab06f82b3092ac2d6a", size = 349393, upload-time = "2026-10-28T17:35:56.135Z" },
+    { url = "https://files.pythonhosted.org/packages/0d/ac/0f4527b22e73d13028420766c56e07f8e09162da52eee97c5a92519da9fa/lokf-0.12.0-py3-none-any.whl", hash = "sha256:ef51d97b8faeceebcb67aa2e94bff485d8322762a467b8f1ad48a069805d8904", size = 473117, upload-time = "2026-12-12T15:13:58.436Z" },
 ]
 
 [package.optional-dependencies]
 build = [
     { name = "linkml" },
-    { name = "markdown-it-py" },
 ]
 
 [[package]]

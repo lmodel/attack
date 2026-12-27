@@ -32,7 +32,12 @@
 #   - It exits 0 on success, whether or not it changed anything: the workflow
 #     diffs the working tree to decide on a pull request. When the caller
 #     allows a skip, a run that knowledge-report.sh finds quiet exits 0
-#     before the agent is called.
+#     before the agent is called. A run in which work waited, by that check
+#     or by KNOWLEDGE_WAITING, and the agent did not write a patch file
+#     exits 0 with a warning annotation.
+#   - An agent that exits with an error fails the run with that status, and
+#     nothing it wrote is applied. The status goes to the file
+#     KNOWLEDGE_AGENT_STATUS_OUT names, for the run record.
 #
 # Inputs (env):
 #   AGENT_CLI           command that runs the agent given a prompt via -p "<prompt>"
@@ -45,6 +50,9 @@
 #   KNOWLEDGE_SKIP_QUIET optional: "true" skips the agent when
 #                       knowledge-report.sh finds nothing waiting for it; set
 #                       on a scheduled run only
+#   KNOWLEDGE_WAITING   optional: "true" when the caller has asked
+#                       knowledge-report.sh itself and found work waiting,
+#                       as the workflow does in a step of its own
 #   KNOWLEDGE_DECLINED  optional: a file naming the changes a person declined
 #                       by closing a pull request of the workflow's unmerged.
 #                       knowledge-report.sh leaves them out of the quiet check
@@ -59,6 +67,8 @@
 #                       whether the index leads an agent to the concept behind
 #                       each question readers asked (one more agent call)
 #   KNOWLEDGE_RETRIEVAL_OUT  optional: a file to write that one score line to
+#   KNOWLEDGE_AGENT_STATUS_OUT  optional: a file to write the agent command's exit
+#                       status to once it returns, for the run record
 #
 set -euo pipefail
 
@@ -230,16 +240,18 @@ run_agent() {
 # allowed. The bundle is named twice, because a git pathspec does not
 # traverse a link. knowledge_bundle/ is usually the doorway link, where the
 # pathspec matches nothing, but on a host rearranged by hand it is the real
-# folder and .lokf/knowledge the link.
+# folder and .lokf/knowledge the link. Each untracked file is listed by name,
+# because git otherwise prints a folder of them as one line, which a new file
+# in that folder does not change.
 outside_bundle() {
-  git status --porcelain -- '.' \
+  git status --porcelain --untracked-files=all -- '.' \
     ':(exclude).lokf/knowledge' ':(exclude)knowledge_bundle' ':(exclude).lokf/feedback.md' ':(exclude).lokf/questions.md' \
     | cut -c4- | sort -u
 }
 # Every path git sees changed, the patch file apart: the agent's one output,
 # which .lokf/.gitignore keeps out of git anyway.
 changed_paths() {
-  git status --porcelain -- '.' ':(exclude).lokf/patch.yaml' | cut -c4- | sort -u
+  git status --porcelain --untracked-files=all -- '.' ':(exclude).lokf/patch.yaml' | cut -c4- | sort -u
 }
 
 # Snapshots of .git/config, .git/hooks/ and .git/info/ taken before each agent
@@ -415,7 +427,7 @@ on_exit() {
 # the agent returns.
 clear_outputs() {
   local out
-  for out in "${KNOWLEDGE_PATCH_OUT:-}" "${KNOWLEDGE_HANDOFF_OUT:-}" "${KNOWLEDGE_RETRIEVAL_OUT:-}"; do
+  for out in "${KNOWLEDGE_PATCH_OUT:-}" "${KNOWLEDGE_HANDOFF_OUT:-}" "${KNOWLEDGE_RETRIEVAL_OUT:-}" "${KNOWLEDGE_AGENT_STATUS_OUT:-}"; do
     [ -z "$out" ] || rm -f "$out"
   done
 }
@@ -425,14 +437,20 @@ main() {
   # agent is called. knowledge-report.sh decides, on the checkout before any
   # agent has touched it. Anything but a clear "quiet" runs the agent: work
   # waiting, no history, or a report script too old to know the command.
+  local waiting=""
   if [ "${KNOWLEDGE_SKIP_QUIET:-}" = true ] && [ -f .lokf/scripts/knowledge-report.sh ]; then
     local verdict rc=0
     verdict="$(bash .lokf/scripts/knowledge-report.sh quiet 2>/dev/null)" || rc=$?
     case "$rc" in
       0) echo "knowledge-librarian: $verdict - the agent is not run this time"; return 0 ;;
-      1) echo "knowledge-librarian: $verdict" ;;
+      1) echo "knowledge-librarian: $verdict"; waiting="$verdict" ;;
       *) echo "knowledge-librarian: knowledge-report.sh could not say whether this run is quiet, so the agent runs" ;;
     esac
+  fi
+  # A caller that made the quiet check itself says here that work waited, so
+  # the warning below does not depend on who asked.
+  if [ -z "$waiting" ] && [ "${KNOWLEDGE_WAITING:-}" = true ]; then
+    waiting="as the step before the agent found"
   fi
 
   # The checks below are only as good as the `git status` they read. An
@@ -469,14 +487,24 @@ main() {
   echo "knowledge-librarian: refreshing the .lokf/ bundle via AGENT_CLI"
   # The key reaches the agent through its environment, under the name it
   # reads, and never appears in a process's argument list.
+  local agent_rc=0
   (
     if [ -n "$key_name" ]; then export "$key_name=$agent_key"; fi
     run_agent "$prompt"
-  )
+  ) || agent_rc=$?
 
   # Restore before the checks below read git, not only at exit.
   restore_git_state
   clear_outputs
+
+  # The agent command's exit status, for the run record. An agent that failed
+  # hands nothing on, and the run fails with its status.
+  if [ -n "${KNOWLEDGE_AGENT_STATUS_OUT:-}" ]; then printf '%s\n' "$agent_rc" > "$KNOWLEDGE_AGENT_STATUS_OUT"; fi
+  if [ "$agent_rc" -ne 0 ]; then
+    echo "knowledge-librarian: the agent exited with status $agent_rc, so nothing it wrote is applied" >&2
+    rm -f .lokf/patch.yaml
+    exit "$agent_rc"
+  fi
 
   # The agent may not commit: a commit would move what the checks below
   # compare with.
@@ -524,6 +552,13 @@ main() {
     fi
   else
     echo "knowledge-librarian: the agent wrote no .lokf/patch.yaml, so the bundle is unchanged"
+    # The agent ran because work waited, and it left nothing, so the run
+    # ends green with nothing done. The annotation puts that on the run's
+    # summary page, where a denied file write would otherwise sit unread in
+    # the agent's reply above.
+    if [ -n "$waiting" ]; then
+      echo "::warning::knowledge-librarian: the agent wrote no .lokf/patch.yaml although work waited ($waiting). Its reply above says what stopped it; a denied file write means the agent's command lacks an allow rule for that file."
+    fi
   fi
 
   local stray
