@@ -35,8 +35,10 @@ bundle. It prints a Markdown report and exits 1 when:
   beta, is left out, so it does not report every week;
 - a pinned tag names another commit, or a pinned file is not the pinned blob
   at the pinned commit;
-- a check could not finish, which includes an answer larger than
-  ``MAX_BYTES``.
+- an answer is too large or of another shape.
+
+It exits 2 when nothing else needs a person but a source did not answer, as
+on a 403, a 503 or a timeout.
 
 A bundle that a newer release adds beside the pinned ones is listed for
 information, and so is a newer pre-release that ``ADM_PRERELEASES_READ``
@@ -332,13 +334,28 @@ def check_adm() -> tuple[list[str], bool]:
 CHECKS = (("ATT&CK data", check_data), ("ATT&CK Data Model", check_adm))
 
 
+def _unanswered(err: BaseException) -> bool:
+    """Whether a source did not answer: it refused, was busy or broke off.
+
+    A file that is gone, a refused redirect and an answer of another shape say
+    something about the source, so they need a person at once.
+    """
+    if isinstance(err, urllib.error.HTTPError):
+        return err.code in (403, 408, 429) or err.code >= 500
+    if isinstance(err, urllib.error.URLError):
+        return isinstance(err.reason, OSError)
+    return isinstance(
+        err, (ConnectionError, TimeoutError, EOFError, http.client.HTTPException)
+    )
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument(
         "--report", type=Path, help="Also write the Markdown report to this file"
     )
     args = parser.parse_args(argv)
-    lines, attention = [], False
+    lines, attention, unanswered = [], False, False
     for label, check in CHECKS:
         try:
             found, needs = check()
@@ -354,14 +371,17 @@ def main(argv: list[str] | None = None) -> int:
             TypeError,
         ) as err:
             found = [f"- **The {label} check could not finish: {_code(err)}.**"]
-            needs = True
+            needs = not _unanswered(err)
+            unanswered = unanswered or not needs
         lines += found
         attention = attention or needs
     text = "\n".join(lines) + "\n"
     print(text, end="")
     if args.report:
         args.report.write_text(text, encoding="utf-8")
-    return 1 if attention else 0
+    if attention:
+        return 1
+    return 2 if unanswered else 0
 
 
 if __name__ == "__main__":
