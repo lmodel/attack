@@ -1,0 +1,30 @@
+id: 52531782693-1
+workflow: knowledge-librarian
+trigger: schedule
+started_at: '2026-12-29T13:34:24Z'
+ended_at: '2026-12-29T13:51:30Z'
+commit: 211e75ec1db2eeee572b8602e2b746c4e7252995
+work_list: sha256:85c0642022e2fa9f01f05ad72b11bb187685133bfffe88b2e4706a1becd11a86
+patch_file: sha256:2cd2faa204d247145910834fa8851b710b65ff8e60b60307352ce8ffb6647d5e
+agents:
+- role: skill
+  name: ktl-librarian
+  version: 0.80.0
+- role: harness
+  name: npx -y @anthropic-ai/claude-code@2.1.281 --permission-mode dontAsk --allowedTools
+    Read,Edit(/.lokf/patch.yaml),Bash(git:*),Bash(uv:*),Bash(uvx:*),Bash(just:*),Bash(bash:*)
+agent_exit: 0
+checks:
+- name: write-scope
+  result: success
+- name: pen
+  result: success
+- name: lokf-validate
+  result: success
+- name: conventions
+  result: success
+- name: provenance
+  result: success
+outcome: changed
+pull_request: 51
+url: https://github.com/lmodel/attack/actions/runs/52531782693/attempts/1
