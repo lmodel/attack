@@ -11,7 +11,7 @@ sources:
     title: the project note and the section on agent automation
 generated:
   by: process:ktl-librarian
-  at: "2026-10-31T02:20:54Z"
+  at: "2026-12-29T13:50:35Z"
 status: draft
 ---
 
@@ -23,6 +23,6 @@ status: draft
 - the objects under `tests/data/attack-stix-data/` are upstream text, never edited to make a test pass;
 - the namespace is this project's, with ATT&CK's identifiers only as values.
 
-AI systems must not post comments in issues or discussions. The scheduled librarian commits as a labelled bot, proposes every change as a pull request a person approves, and runs without write credentials.
+AI systems must not post comments in issues or discussions. A scheduled agent such as the librarian commits as either a clearly labelled bot identity or the maintainer who invoked it interactively, never both, and proposes every change as a pull request a human maintainer approves, running with no git credentials on disk. A `verified: human:<id>` event must record only what that person actually said about that item in that session, never inferred, batched or supplied by the agent itself.
 
 [^ai_covenant.md]: AI_COVENANT.md, the project note and the section on agent automation

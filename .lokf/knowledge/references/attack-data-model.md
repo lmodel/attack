@@ -17,7 +17,7 @@ sources:
     title: the comment beside the ADM pins
 generated:
   by: process:ktl-librarian
-  at: "2026-10-31T02:18:54Z"
+  at: "2026-12-29T13:50:35Z"
 status: draft
 ---
 
@@ -25,7 +25,7 @@ status: draft
 
 The ATT&CK Data Model (ADM) defines, as Zod schemas, the objects and properties ATT&CK's STIX data uses, and documents them on its site.[^adm-schemas] The schema follows release v4.11.7, published on 12 May 2026.[^adm-v4.11.7]
 
-MITRE marks every release of the v4.11 line as a pre-release, published under npm's `next` tag, while npm's `latest` is v4.10.1. The watch's comment says the pin follows v4.11.7 all the same, because the schema fixes of v4.11.1 to v4.11.6 match the v20.0 data, which post-dates them.[^check_upstream_release.py] No code or text of the ADM is copied here.
+MITRE marks every release of the v4.11 line as a pre-release, published under npm's `next` tag, while npm's `latest` is v4.10.1. The watch's comment says the pin follows v4.11.7 all the same, because the schema fixes of v4.11.1 to v4.11.6 match the v20.1 data, which post-dates them.[^check_upstream_release.py] No code or text of the ADM is copied here.
 
 [^adm-schemas]: <https://mitre-attack.github.io/attack-data-model/schemas/>
 [^adm-v4.11.7]: <https://github.com/mitre-attack/attack-data-model/releases/tag/v4.11.7>
