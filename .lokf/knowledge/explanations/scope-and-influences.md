@@ -3,7 +3,7 @@ type: Explanation
 id: https://w3id.org/lmodel/attack/knowledge/explanations/scope-and-influences
 genre: explanation
 title: Scope, influences and mappings
-description: What the schema models (ATT&CK v20.0's objects across the Enterprise, Mobile and ICS domains), what it leaves out, what shaped it (ATT&CK and its data model alone) and why it maps nothing itself.
+description: What the schema models (ATT&CK v20.1's objects across the Enterprise, Mobile and ICS domains), what it leaves out, what shaped it (ATT&CK and its data model alone) and why it maps nothing itself.
 resource: README.md
 sources:
   - id: readme.md
@@ -14,13 +14,13 @@ sources:
     title: the What is left out section
 generated:
   by: process:ktl-librarian
-  at: "2026-10-31T02:18:54Z"
+  at: "2026-12-29T13:50:35Z"
 status: draft
 ---
 
 # Scope, influences and mappings
 
-The schema models ATT&CK v20.0 as MITRE publishes it in STIX 2.1:
+The schema models ATT&CK v20.1 as MITRE publishes it in STIX 2.1:
 
 - the knowledge: techniques, tactics, groups, campaigns, software, mitigations and assets;
 - detection: detection strategies, analytics, data components and the deprecated data sources;

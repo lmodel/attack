@@ -11,12 +11,12 @@ sources:
     title: the header comment, the on key and the jobs
 generated:
   by: process:ktl-librarian
-  at: "2026-10-31T02:22:16Z"
+  at: "2026-12-29T13:50:35Z"
 status: draft
 ---
 
 # Knowledge Registrar (knowledge-registrar.yaml)
 
-`.github/workflows/knowledge-registrar.yaml` is the workflow named "Knowledge Registrar", a copy of the ktl-sidecar template. It runs on a pull request that touches `.lokf/` or `knowledge_bundle/`, on Mondays at 06:00 UTC and by hand. Its `validate` job runs `lokf validate --check-refs` and the conventions script. Its `provenance` job, on a pull request, checks that each new confirmation by a person is backed by that person's approval or signed commit. None of its jobs can write to the repository.[^knowledge-registrar.yaml]
+`.github/workflows/knowledge-registrar.yaml` is the workflow named "Knowledge Registrar", a copy of the ktl-sidecar template. It runs on a pull request that touches `.lokf/` or `knowledge_bundle/`, on Mondays at 06:17 UTC and by hand. Its `validate` job runs `lokf validate --check-refs` and the conventions script. Its `provenance` job, on a pull request, checks that each new confirmation by a person is backed by that person's approval or signed commit. When a confirmation's verdict is `unbacked`, its `attestation` job runs in the environment the `KNOWLEDGE_CURATION_ENVIRONMENT` repository variable names, gated behind that environment's required reviewers. No job carries a write permission.[^knowledge-registrar.yaml]
 
 [^knowledge-registrar.yaml]: .github/workflows/knowledge-registrar.yaml, the header comment, the on key and the jobs

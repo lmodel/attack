@@ -1,5 +1,25 @@
 # Change Log
 
+## 2026-12-29
+
+* **Changed**: the attack LinkML schema now names ATT&CK v20.1; `src/attack/schema/attack.yaml`'s header moved with the data.
+* **Changed**: the pinned bundles moved to ATT&CK v20.1 (tag `v20.1`, commit `f59b03ec`), with new sizes and hashes from `tests/data/attack-stix-data/manifest.json`.
+* **Changed**: the extract now holds 99 objects of the v20.1 bundles (31 from ICS, not 29), and the departures it tests for are seven in one object and 31 across a bundle.
+* **Changed**: the v20.1 data adds a seventh departure, two deprecated ICS detection strategies without an analytic, and the bundle-wide breaches drop from 44 to 31 now that no ICS log source reference names an Enterprise data component.
+* **Changed**: the schema now models ATT&CK v20.1, not v20.0.
+* **Changed**: the schema renders ATT&CK v20.1 (5 November 2026, tag `v20.1`), not v20.0; NOTICE and the schema header now record this, so it is cited from them rather than from an unrefetched external page.
+* **Changed**: the ADM fixes the pin follows are now said to match the v20.1 data, not v20.0.
+* **Changed**: notes that a pre-release on the pinned ADM line may be read and not followed, via `ADM_PRERELEASES_READ`, instead of forcing a pin move.
+* **Changed**: the automation summary now says a scheduled agent commits as a bot identity or the invoking maintainer, never both, and adds the covenant's fourth automation rule on real verdicts, both of which the body previously left out.
+* **Changed**: Dependabot now watches three uv locks (root, `.lokf`, `website`) and one npm lock (`.release`); the website's package manager moved from npm to uv.
+* **Changed**: dropped the unsupported claim that the `v0.0.0` baseline tag push must be signed; `CONTRIBUTING.md` asks for no such thing, and a rule requiring signed commits is deliberately left off main.
+* **Changed**: the link check now runs lychee twice and tolerates a raw.githubusercontent.com 503 as a warning instead of a failure.
+* **Changed**: the job also reads `actions: read` so it can tolerate one unanswered week before opening an issue, and now closes that issue once the check passes again.
+* **Changed**: the workflow runs one weekday of seven, not just Monday, through six jobs instead of two, and the skill's version pin lives in `.lokf/pyproject.toml` (now 0.80.0), not a hard-coded v0.59.0 in this file.
+* **Changed**: the schedule is 06:17 UTC, not 06:00, and a third job, `attestation`, now runs behind the `KNOWLEDGE_CURATION_ENVIRONMENT` gate when a confirmation's verdict is unbacked.
+* **Changed**: the release also attaches an evidence table, `evidence-<tag>-attack.tsv`, alongside the bundle, the Copilot skill and the domain schema.
+* **Changed**: the workflow runs every day, not just Mondays, and tracks the `ktl` pin in `.lokf/pyproject.toml`, not a pin in `knowledge-librarian.yaml`.
+
 ## 2026-11-15
 
 * **Changed**: sources and text follow the move of `.github/release` to `.release`.

@@ -3,9 +3,9 @@ type: Dataset
 id: https://w3id.org/lmodel/attack/knowledge/datasets/attack-linkml-schema
 genre: reference
 title: attack LinkML schema
-description: "The LinkML schema of MITRE ATT&CK v20.0 in STIX 2.1, `src/attack/schema/attack.yaml` (schema id `https://w3id.org/lmodel/attack`): 24 classes with the Attack prefix, each object class extending a lmodel/stix class, 12 enums and 37 slots, most of them ATT&CK's `x_mitre_*` keys. Its `lokf adapt` copy `.lokf/schema/attack.yaml`, rooted on StixObject and StixBundle, is the bundle's domain schema."
+description: "The LinkML schema of MITRE ATT&CK v20.1 in STIX 2.1, `src/attack/schema/attack.yaml` (schema id `https://w3id.org/lmodel/attack`): 24 classes with the Attack prefix, each object class extending a lmodel/stix class, 12 enums and 37 slots, most of them ATT&CK's `x_mitre_*` keys. Its `lokf adapt` copy `.lokf/schema/attack.yaml`, rooted on StixObject and StixBundle, is the bundle's domain schema."
 resource: src/attack/schema/attack.yaml
-version: "20.0"
+version: "20.1"
 license: Apache-2.0
 derivedFrom:
   - https://w3id.org/lmodel/attack/knowledge/references/attack-stix-data
@@ -31,13 +31,13 @@ sources:
     title: the tool.lokf table
 generated:
   by: process:ktl-librarian
-  at: "2026-11-06T21:16:35Z"
+  at: "2026-12-29T13:50:35Z"
 status: draft
 ---
 
 # attack LinkML schema
 
-`src/attack/schema/attack.yaml` is the schema, titled "MITRE ATT&CK". Its header gives `version: "20.0"`, the ATT&CK release, and `source`, that release of mitre-attack/attack-stix-data. Its annotations name the data's commit, the ATT&CK specification 3.3.0, the ATT&CK Data Model (ADM) release v4.11.7 and its commit, and STIX 2.1. Its comments say why it follows v4.11.7, which MITRE marks as a pre-release, and that it follows MITRE's data where the data departs from the ADM.[^attack.yaml] It imports the six stix modules under `src/attack/schema/stix/`.
+`src/attack/schema/attack.yaml` is the schema, titled "MITRE ATT&CK". Its header gives `version: "20.1"`, the ATT&CK release, and `source`, that release of mitre-attack/attack-stix-data. Its annotations name the data's commit, the ATT&CK specification 3.3.0, the ATT&CK Data Model (ADM) release v4.11.7 and its commit, and STIX 2.1. Its comments say why it follows v4.11.7, which MITRE marks as a pre-release, and that it follows MITRE's data where the data departs from the ADM.[^attack.yaml] It imports the six stix modules under `src/attack/schema/stix/`.
 
 ## Classes
 

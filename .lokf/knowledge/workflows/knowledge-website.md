@@ -13,6 +13,9 @@ generated:
   by: process:ktl-librarian
   at: "2026-10-31T02:22:16Z"
 status: draft
+verified:
+  - by: process:ktl-librarian
+    at: "2026-12-29T13:50:35Z"
 ---
 
 # Knowledge website (knowledge-website.yaml)
